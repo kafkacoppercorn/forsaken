@@ -2,7 +2,7 @@
 
 ## Where we are
 
-**Prototype 13 — Blackletter spacing** opens with Forsaken in hand-drawn Gothic
+**Prototype 14 — Blackletter spacing** opens with Forsaken in hand-drawn Gothic
 lettering suspended in darkness.
 Walk forward through the letters, then follow the corridor into the hall.
 Z restarts the journey.
@@ -186,3 +186,7 @@ through the title.
 Tucked the o under the F flourish and brought the s closer to the
 narrow r. Smaller adjustments around k and e even out the second half
 of the word while preserving the original stroke width.
+
+### 20 — A closer fit
+
+Removed one more pixel of space between the a and k in Forsaken.
