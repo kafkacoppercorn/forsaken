@@ -4,8 +4,8 @@
 - Keep replies brief and ask one creative question at a time.
 - Check the current direction at the top of `GAME.md`.
 - Let the director playtest. Skip automated tests.
-- Update `GAME.md` and commit each prototype to local Git.
-- Use Git history for rollback.
+- Revise `GAME.md` in place when the direction changes. Commit each prototype to local Git.
+- Use Git for the prototype history and rollback.
 
 ## Files
 - `forsaken.p8` loads the Lua files. Preserve its voice, graphics, map and music data.
