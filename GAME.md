@@ -10,12 +10,10 @@ For now, walk straight to the altar. Z restarts the journey.
 
 ## How we iterate
 
-1. Agree on one question about how the game feels.
-2. Build the smallest playable change that lets us test it.
-3. Check it in PICO-8 and hand it over for a short play.
-4. Record the player's reaction separately from technical checks.
-5. Together, keep, revise, or drop the idea and pick one next experiment.
-   Commit every completed prototype to Git.
+1. Choose one change together.
+2. Build it and commit the prototype to Git.
+3. The director playtests and shares feedback.
+4. Keep, revise, or revert the change.
 
 ## Game brief
 
