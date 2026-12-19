@@ -2,7 +2,7 @@
 
 ## Where we are
 
-**Prototype 12 — Blackletter** opens with Forsaken in hand-drawn Gothic
+**Prototype 13 — Blackletter spacing** opens with Forsaken in hand-drawn Gothic
 lettering suspended in darkness.
 Walk forward through the letters, then follow the corridor into the hall.
 Z restarts the journey.
@@ -180,3 +180,9 @@ rest of the approach for the voice and the cathedral reveal.
 A flourished capital F leads seven narrow lowercase letters. Angular
 strokes and diamond-shaped feet catch the gold light as the monk walks
 through the title.
+
+### 19 — Blackletter spacing
+
+Tucked the o under the F flourish and brought the s closer to the
+narrow r. Smaller adjustments around k and e even out the second half
+of the word while preserving the original stroke width.
