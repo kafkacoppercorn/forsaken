@@ -12,7 +12,6 @@ function begin_move(key)
     local tile=mget(flr(py+vy),flr(px+vx))
     if tile>=64 then
       fall=1
-      hint=0
       music(-1,350)
     elseif tile>=16 then
       return
@@ -29,20 +28,7 @@ function begin_move(key)
   phase=1
 end
 
-function update_look()
-  local aim=77+look*54
-  if horizon!=aim then
-    horizon+=mid(-5,aim-horizon,5)
-    changed=true
-  end
-end
-
 function move_player()
-  if entered and btn(5) and not held[5] then
-    look=1-look
-    hint=0
-  end
-  held[5]=btn(5)
   -- buffer one fresh tap, never a key repeat
   local first=entered and 0 or 2
   for i=first,3 do

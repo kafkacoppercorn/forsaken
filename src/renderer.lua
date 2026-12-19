@@ -133,27 +133,16 @@ function view()
       elseif d<4 or tile!=level then
         local floor=flr(horizon+(eye-level*0.25)*s)
         if floor<bottom then
-          local c=1
-          if d>14 then c=1
-          elseif entered and oldy>=9 and oldy<=27 and oldy%2==1 then
-            c=mget(oldy,oldx)>=64 and 0 or (d<6 and 13 or 5)
-          elseif oldy>=30 and oldx>=11 and oldx<=13 then
-            c=1
-          elseif oldx>=11 and oldx<=13 and level<4 then
-            c=d<6 and 2 or 1
-          elseif d<3 and (oldx+oldy)%2==0 then c=5 end
-          rectfill(col,floor,col,bottom-1,c)
+          local gap=mget(oldy,oldx)>=64
+          rectfill(col,floor,col,bottom-1,gap and 0 or 2)
           if d<14 and floor+1<bottom then pset(col,floor,0) end
-          if edge and oldy<30 and d<6 and (max(oldx,x)==11 or max(oldx,x)==14) then
-            pset(col,floor,4)
-          end
           bottom=floor
         end
         if tile<16 and tile!=level then
           local lip=flr(horizon+(eye-tile*0.25)*s)
           if lip<bottom then
-            rectfill(col,lip,col,bottom-1,level<0 and 5 or 1)
-            pset(col,lip,d<10 and 13 or d<16 and 5 or 1)
+            rectfill(col,lip,col,bottom-1,1)
+            pset(col,lip,2)
             bottom=lip
           end
           level=tile
@@ -208,6 +197,18 @@ function view()
       if bottom>top then
         clip(col,top,1,bottom-top)
         sspr(u,0,1,96,col,head,1,foot-head)
+        -- Keep the altar light visible through the fog, inside the wall clip.
+        if tile>=32 and abs(u-41)<=8 then
+          fillp()
+          local center=head+(foot-head)*0.79
+          local radius=(foot-head)*0.08
+          local r=abs(u-41)
+          local glow=radius*sqrt(1-(r/9)^2)
+          if r>=4 then fillp(0xa5a5.8) end
+          line(col,center-glow,col,center+glow,r<4 and 10 or 9)
+          fillp()
+          if r<3 then line(col,center-glow*0.7,col,center+glow*0.7,7) end
+        end
         if u>=27 and u<=55 then candles_in_view=true end
         clip()
       end

@@ -2,17 +2,18 @@
 
 ## Where we are
 
-**Prototype 30 — The fall** starts against the back wall, facing the
+**Prototype 31 — Follow the light** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
 hall. Once the monk clears the tunnel, he hears “Follow the light.”
 The floor cycles through three patterns, changing every two seconds even
-when the monk stands still. Cross on pale stones, using level rows to move
+when the monk stands still. Cross on purple stones, using level rows to move
 sideways. A raised stone stays safe through the step and while occupied.
 Step into a gap and the monk falls into darkness, then wakes in the tunnel.
 Select “floor: timed” in the pause
 menu to compare the step-driven version, or “floor: steps” to switch back.
+A steady golden glow behind the altar guides the monk through the haze.
 Four large ivory candles flicker above a plain velvet altar runner.
 At the altar, his gaze slowly rises past the rose window toward the vaulted ceiling
 as the screen fades to white over six seconds.
@@ -49,4 +50,4 @@ A low tunnel hides the height of the nave until the monk
 crosses the threshold. The entrance closes behind him and a drone gives way
 to an organ hymn. He hears “Follow the light.” Through the haze he can just
 make out the rose window.
-X lets him look up during the walk. At the altar he lifts his gaze and hears “Welcome home, my child.”
+At the altar he lifts his gaze and hears “Welcome home, my child.”

@@ -4,8 +4,6 @@ function reset_view()
   phase=0
   fall=0
   queued=nil
-  look=0
-  hint=nil
   horizon=77
   if entered then build() end
   entered=false
@@ -77,17 +75,7 @@ function _update()
     home=true
     ending_horizon=horizon
     start_ending()
-    hint=0
     changed=true
-  else
-    update_look()
-  end
-  -- show once per walk, just beyond the tunnel mouth
-  if hint==nil and py<=29.5 then
-    hint=120
-  elseif hint and hint>0 then
-    hint-=1
-    if hint==0 then changed=true end
   end
 end
 
@@ -105,10 +93,6 @@ function _draw()
         fillp()
       end
       if ending_frame>0 then fade_to_white(ending_frame/fade_frames) end
-    end
-    if hint and hint>0 then
-      rectfill(52,114,75,124,0)
-      print("❎ ⬆️",54,117,10)
     end
     changed=false
   end
