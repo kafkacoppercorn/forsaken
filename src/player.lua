@@ -24,17 +24,20 @@ function begin_move(key)
   phase=1
 end
 
+function update_look()
+  local aim=77+look*54
+  if horizon!=aim then
+    horizon+=mid(-5,aim-horizon,5)
+    changed=true
+  end
+end
+
 function move_player()
   if btn(5) and not held[5] then
     look=1-look
     hint=0
   end
   held[5]=btn(5)
-  local aim=77+look*54
-  if horizon!=aim then
-    horizon+=mid(-5,aim-horizon,5)
-    changed=true
-  end
   -- buffer one fresh tap, never a key repeat
   for i=0,3 do
     if btn(i) and not held[i] then queued=i end

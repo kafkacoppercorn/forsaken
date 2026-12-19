@@ -2,10 +2,11 @@
 
 ## Where we are
 
-**Prototype 16 — Altar candles** opens with Forsaken in hand-drawn Gothic
+**Prototype 17 — The monk looks up** opens with Forsaken in hand-drawn Gothic
 lettering suspended in darkness. Walk forward through the letters and into the
 hall. Once the monk clears the tunnel, he hears “Follow the light.”
 Four large ivory candles flicker above a plain velvet altar runner.
+When the monk reaches the altar, he automatically lifts his gaze toward the rose window.
 Z restarts the journey.
 
 **Next decision** — How does the monk recognize the right path?
@@ -39,4 +40,4 @@ A low tunnel hides the height of the nave until the monk
 crosses the threshold. The entrance closes behind him and a drone gives way
 to an organ hymn. He hears “Follow the light.” Through the haze he can just
 make out the rose window.
-X lets him look up. At the altar he hears “Welcome home, my child.”
+X lets him look up during the walk. At the altar he lifts his gaze and hears “Welcome home, my child.”

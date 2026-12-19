@@ -36,16 +36,20 @@ function _update()
       changed=true
     end
   end
-  if home then return end
+  if home then
+    update_look()
+    return
+  end
   move_player()
   -- face the altar on the final landing
   if phase==0 and py<=5.5 and abs(px-12.5)<=1 and facing==0 then
     home=true
-    horizon=77
+    look=1
     start_ending()
     hint=0
     changed=true
   end
+  update_look()
   -- show once per walk, just beyond the tunnel mouth
   if hint==nil and py<=29.5 then
     hint=120
