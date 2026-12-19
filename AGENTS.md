@@ -39,7 +39,8 @@ open -n $HOME/Software/pico-8/PICO-8.app --args -windowed 1 -run "$PWD/maze.p8"
 Take eight steps through the dark tunnel into the nave. Check that the
 button prompt appears on exit and the camera stays level until X is pressed.
 Turn right and climb the side stairs, then turn around to look across
-the nave. Z restores the start, heading and view.
+the nave. Listen for the hymn at the doorway, and the tunnel score on
+return. Z restores the start, heading, view and music.
 
 Keep iterations small. Ask one playtest question at a time and choose
 the next experiment together after player feedback.

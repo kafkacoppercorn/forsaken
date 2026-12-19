@@ -2,11 +2,11 @@
 
 ## Where we are
 
-**Prototype 07 — Cathedral Haze** is ready to explore.
+**Prototype 08 — Under Stone / Daybreak** is ready to hear.
 Hold Up to leave the dark tunnel. A brief prompt introduces the X button.
 Follow the carpet toward the rose window or turn and climb the side stairs.
 
-**Playtest question** — Does the haze make the nave feel larger?
+**Playtest question** — Does the music make the moment you step into the cathedral feel sacred?
 
 ## How we iterate
 
@@ -135,3 +135,12 @@ haze reduces contrast and color with distance. The rose window slowly
 regains its color as the player approaches. Rays still reach the walls.
 Reviewed views from the tunnel, aisle, galleries and sanctuary. The
 recorded route peaked at 93.8% CPU. Awaiting feedback on haze density.
+
+### 13 — Under Stone / Daybreak
+
+The director liked the faint silhouette of the rose window. Keep this
+fog density. The tunnel score uses a low D drone, pulses and distant
+bells. The nave answers in D major with a four-part organ hymn.
+Patterns 0–2 loop in the tunnel and 3–10 loop in the cathedral.
+Only crossing the central doorway changes the music. Z restarts the
+tunnel theme. Listen for how the musical change lands with the reveal.
