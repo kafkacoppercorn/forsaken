@@ -4,6 +4,7 @@
 - Keep replies brief and ask one creative question at a time.
 - Check the current direction at the top of `GAME.md`.
 - Let the director playtest. Skip automated tests.
+- Launch the game with the PICO-8 command below after every local commit.
 - Revise `GAME.md` in place when the direction changes. Commit each prototype to local Git.
 - Use Git for the prototype history and rollback.
 
