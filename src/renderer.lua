@@ -19,12 +19,11 @@ function tunnel_planes(fx,fy,eye)
       (px+d*fx)*2-63.5*u,(py+d*fy)*2-63.5*v,u,v)
   end
   -- The tunnel locks the view straight ahead. Stop at the threshold.
-  poke(0x5f3a,60)
   local floor_top=min(128,flr(horizon+eye*64/max(0.125,py-30))+1)
   for row=floor_top,127 do
     local d=eye*64/(row-horizon)
     local step=d/32
-    tline(0,row,127,row,3-63.5*step,(py-d)*2,step,0)
+    tline(0,row,127,row,px*2-63.5*step,(py-d)*2,step,0)
   end
   poke(0x5f38,4,4,48,0)
 end
@@ -215,7 +214,6 @@ function view()
   if not entered then corridor_title(fx,fy,eye) end
   pal(3,129,1)
   if not entered then
-    pal(8,132,1)
     pal(14,3,1)
     pal(11,139,1)
   end
