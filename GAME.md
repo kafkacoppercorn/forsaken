@@ -2,11 +2,11 @@
 
 ## Where we are
 
-**Prototype 01 — The Quiet Gallery** is ready for player feedback.
+**Prototype 02 — The Quiet Gallery in Motion** is ready for player feedback.
 Explore a small first-person maze. Try finding the blue light and returning
 to the amber one. There's no required route, puzzle, timer, or ending.
 
-**Playtest question** — What made you want to keep exploring, or stop?
+**Playtest question** — Do the animated turns feel natural, or would you prefer to stop at any angle?
 
 ## How we iterate
 
@@ -23,8 +23,8 @@ to the amber one. There's no required route, puzzle, timer, or ending.
   nostalgic feel of the early Ultima dungeons. Push PICO-8's graphics
   capabilities. Both simulated depth and software-rendered 3D are open
   for exploration.
-- **Movement** — Start in first person with instant one-tile steps and
-  90-degree turns. Keep the controls responsive as scene detail grows.
+- **Movement** — Animate one-tile steps and 90-degree turns in real time.
+  Holding a direction chains actions. Free movement is still open for discussion.
 - **Atmosphere** — The player is alone. No monsters or other living
   creatures. The maze itself can feel eerie or suspenseful.
 - **Play** — Begin with pure exploration. Leave puzzles, objectives,
@@ -68,5 +68,16 @@ in a looping stone maze. The name and visual treatment are provisional.
 - **Technical checks** — All 75 open tiles connect to the start. PICO-8
   rendered all 300 tile and facing combinations without a runtime error.
   Simulated controls passed movement, collision, turning, and reset checks.
-- **Player feedback** — Pending. Use the first reaction to pick the next
-  change together.
+- **Player feedback** — The first playtest prompted a move away from instant
+  steps and turns. Try option B in the same maze.
+
+### 06 — The Quiet Gallery in Motion
+
+- **Built** — The camera moves through each step over eight frames and
+  eases through each quarter turn over nine. Walls and floor are projected
+  from the moving viewpoint. A quick tap during motion queues one action.
+- **Technical checks** — PICO-8 simulated input passed held steps, blocked
+  movement, buffered turns, a full rotation, and reset mid-turn. Inspected
+  captured frames partway through a step and turn.
+- **Next** — Play the same route and decide together whether to keep
+  fixed stopping points or try free movement.

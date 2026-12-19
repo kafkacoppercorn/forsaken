@@ -33,9 +33,10 @@ From the project directory, launch a fresh window with
 open -n $HOME/Software/pico-8/PICO-8.app --args -windowed 1 -run "$PWD/maze.p8"
 ```
 
-Check that the amber light appears ahead. Tap Up twice and verify a
+Check that steps and turns animate smoothly. Hold Up to walk continuously
+to the amber wall, then reset with Z. Tap Up twice and verify a
 third step is blocked. Turn left, step forward, then turn right to see
-blue in the distance. Down backs up. Z restores the start and heading.
+blue in the distance. Down backs up. Z restores the start and heading, even mid-turn.
 
 Keep iterations small. Ask one playtest question at a time and choose
 the next experiment together after player feedback.
