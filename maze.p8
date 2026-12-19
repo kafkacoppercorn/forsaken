@@ -1,7 +1,7 @@
 pico-8 cartridge // http://www.pico-8.com
 version 42
 __lua__
--- maze 05
+-- maze 06
 -- cathedral of the last light
 
 -- open cells encode height in quarter steps.
@@ -40,6 +40,7 @@ function reset_view()
  phase=0
  queued=nil
  look=0
+ hint=nil
  horizon=77
  changed=true
 end
@@ -75,7 +76,10 @@ function _update()
   reset_view()
   return
  end
- if btn(5) and not held[5] then look=1-look end
+ if btn(5) and not held[5] then
+  look=1-look
+  hint=0
+ end
  held[5]=btn(5)
  local aim=77+look*54
  if horizon!=aim then
@@ -104,6 +108,13 @@ function _update()
   facing=(froma+ma*t*t*(3-2*t))%1
   changed=true
   phase=phase==frames and 0 or phase+1
+ end
+ -- show once per walk, just beyond the tunnel mouth
+ if hint==nil and py<=29.5 then
+  hint=120
+ elseif hint and hint>0 then
+  hint-=1
+  if hint==0 then changed=true end
  end
 end
 
@@ -376,6 +387,12 @@ end
 function _draw()
  if changed then
   view()
+  if hint and hint>0 then
+   rectfill(22,114,105,124,0)
+   print("press ",26,117,7)
+   print("❎",50,117,10)
+   print(" to look up",58,117,7)
+  end
   changed=false
  end
 end

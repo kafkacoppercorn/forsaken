@@ -9,6 +9,9 @@ we agree on them. After a meaningful change or playtest, update the
 current state and add a short entry with the result and next step.
 Distinguish automated checks, live observation, and player feedback.
 
+Commit each completed prototype to local Git as a separate rollback point.
+Include the prototype number and a short description in the commit message.
+
 ## Local tools
 
 - App bundle at `$HOME/Software/pico-8/PICO-8.app`
@@ -33,7 +36,8 @@ From the project directory, launch a fresh window with
 open -n $HOME/Software/pico-8/PICO-8.app --args -windowed 1 -run "$PWD/maze.p8"
 ```
 
-Take eight steps through the dark tunnel into the nave. Toggle the upward view with X.
+Take eight steps through the dark tunnel into the nave. Check that the
+button prompt appears on exit and the camera stays level until X is pressed.
 Turn right and climb the side stairs, then turn around to look across
 the nave. Z restores the start, heading and view.
 

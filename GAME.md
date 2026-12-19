@@ -2,8 +2,8 @@
 
 ## Where we are
 
-**Prototype 05 — The Cathedral Approach** is ready to explore.
-Hold Up to leave the dark tunnel. X toggles the upward view.
+**Prototype 06 — Look Up** is ready to explore.
+Hold Up to leave the dark tunnel. A brief prompt introduces the X button.
 Follow the carpet toward the rose window or turn and climb the side stairs.
 
 **Playtest question** — How does the timing of the reveal feel?
@@ -15,7 +15,7 @@ Follow the carpet toward the rose window or turn and climb the side stairs.
 3. Check it in PICO-8 and hand it over for a short play.
 4. Record the player's reaction separately from technical checks.
 5. Together, keep, revise, or drop the idea and pick one next experiment.
-   Save useful milestones in Git.
+   Commit every completed prototype to Git.
 
 ## Game brief
 
@@ -120,3 +120,10 @@ The new starting point is seven steps inside a dark tunnel. The opening
 widens during the approach, with the full nave visible on step eight.
 Checked the walk in both directions. Reoriented the map in memory so
 the south wall and tunnel are clear of the shared sprite data.
+
+### 11 — Look Up
+
+The director chose to leave the upward view under player control.
+A four-second prompt uses the native PICO-8 X button glyph when the
+player emerges. Using X dismisses the hint. Z starts a new walk.
+Verified the timing, reset, button dismissal and glyph in PICO-8.
