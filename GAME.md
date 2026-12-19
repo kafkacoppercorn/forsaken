@@ -1,4 +1,4 @@
-# Maze
+# Forsaken
 
 ## Where we are
 
@@ -101,7 +101,7 @@ and collision. Ten snapshots track appearance and peak frame cost.
 A one-pixel change in a temporary copy triggered the expected failure.
 The next creative decision is still how to develop vertical exploration.
 
-### 09 — Cathedral of the Last Light
+### 09 — Forsaken
 
 - **Built** — A 21 by 31 tile interior with five pointed arches, a
   raised sanctuary, stepped side galleries and a seven-tile rose window.

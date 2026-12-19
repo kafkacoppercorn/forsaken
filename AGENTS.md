@@ -1,4 +1,4 @@
-# Maze
+# Forsaken
 
 ## Workflow
 - Keep replies brief and ask one creative question at a time.
@@ -8,7 +8,7 @@
 - Use Git history for rollback.
 
 ## Files
-- `maze.p8` loads the Lua files. Preserve its voice, graphics, map and music data.
+- `forsaken.p8` loads the Lua files. Preserve its voice, graphics, map and music data.
 - `src/main.lua` handles startup, game flow and prompts.
 - `src/player.lua` handles movement and camera controls.
 - `src/world.lua` builds and changes the cathedral.
@@ -19,4 +19,4 @@
 ## PICO-8
 - App directory `$HOME/Software/pico-8/`
 - Manual `pico-8_manual.txt` in the app directory
-- Launch with `open -n $HOME/Software/pico-8/PICO-8.app --args -windowed 1 -run "$PWD/maze.p8"`
+- Launch with `open -n $HOME/Software/pico-8/PICO-8.app --args -windowed 1 -run "$PWD/forsaken.p8"`

@@ -1,7 +1,7 @@
 pico-8 cartridge // http://www.pico-8.com
 version 42
 __lua__
--- cathedral of the last light
+-- Forsaken
 #include src/world.lua
 #include src/audio.lua
 #include src/player.lua
