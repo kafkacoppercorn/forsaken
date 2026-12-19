@@ -2,8 +2,8 @@
 
 ## Where we are
 
-**Prototype 23 — The vine tunnel** starts against the back wall, facing the
-distant Forsaken lettering. Dense green vines cover both walls, the low
+**Prototype 24 — Dusty violet** starts against the back wall, facing the
+distant violet Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
 hall. Once the monk clears the tunnel, he hears “Follow the light.”
