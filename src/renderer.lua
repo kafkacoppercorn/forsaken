@@ -214,8 +214,8 @@ function view()
   if not entered then corridor_title(fx,fy,eye) end
   pal(3,129,1)
   if not entered then
-    pal(15,138,1)
-    pal(8,132,1)
+    pal(15,9,1)
+    pal(8,4,1)
     pal(14,3,1)
     pal(11,139,1)
   end
