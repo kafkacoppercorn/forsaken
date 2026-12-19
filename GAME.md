@@ -2,12 +2,12 @@
 
 ## Where we are
 
-**Prototype 18 — Into white** opens with Forsaken in hand-drawn Gothic
+**Prototype 19 — Into white** opens with Forsaken in hand-drawn Gothic
 lettering suspended in darkness. Walk forward through the letters and into the
 hall. Once the monk clears the tunnel, he hears “Follow the light.”
 Four large ivory candles flicker above a plain velvet altar runner.
 At the altar, his gaze slowly rises past the rose window toward the vaulted ceiling
-as the screen fades to white.
+as the screen fades to white over six seconds.
 Z restarts the journey.
 
 **Next decision** — How does the monk recognize the right path?

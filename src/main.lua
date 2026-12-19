@@ -16,6 +16,7 @@ function reset_view()
 end
 
 function _init()
+  fade_frames=180
   load_voices()
   held={}
   build()
@@ -30,7 +31,7 @@ function _update()
     return
   end
   if voice_pos<voice_end then speak() end
-  if candles_in_view and ending_frame<210 then
+  if candles_in_view and ending_frame<fade_frames then
     candle_tick=(candle_tick+1)%5
     if candle_tick==0 then
       flicker_candles()
@@ -41,7 +42,7 @@ function _update()
     if ending_frame<210 then
       ending_frame+=1
       horizon=ending_horizon+(245-ending_horizon)*(ending_frame/210)
-      changed=true
+      if ending_frame<=fade_frames then changed=true end
     end
     return
   end
@@ -67,11 +68,11 @@ end
 
 function _draw()
   if changed then
-    if ending_frame==210 then
+    if ending_frame>=fade_frames then
       cls(7)
     else
       view()
-      if ending_frame>0 then fade_to_white(ending_frame/210) end
+      if ending_frame>0 then fade_to_white(ending_frame/fade_frames) end
     end
     if hint and hint>0 then
       rectfill(52,114,75,124,0)
