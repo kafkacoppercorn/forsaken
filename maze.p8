@@ -1,7 +1,7 @@
 pico-8 cartridge // http://www.pico-8.com
 version 42
 __lua__
--- maze 06
+-- maze 07
 -- cathedral of the last light
 
 -- open cells encode height in quarter steps.
@@ -49,6 +49,7 @@ function _init()
  held={}
  build()
  stone()
+ make_mist()
  reset_view()
 end
 
@@ -230,6 +231,42 @@ function eye_height()
   +(height(x,y+sgn(v))-h)*abs(v)
 end
 
+-- cache draw palettes for progressively cooler stone and glass.
+-- keep a glimmer in the distant windows.
+function make_mist()
+ radial={}
+ for col=0,127 do
+  local side=(col-63.5)/64
+  radial[col]=1+0.4*side*side
+ end
+ local ramps={
+  {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15},
+  {0,1,2,3,4,5,6,7,8,9,10,11,12,5,14,15},
+  {3,1,1,3,2,1,13,6,8,15,15,11,12,5,14,6},
+  {3,1,1,3,1,1,13,13,8,13,6,11,13,1,14,13},
+  {1,1,1,3,1,1,5,13,8,5,13,11,5,1,14,5},
+  {1,1,1,3,1,1,1,5,8,1,5,11,1,1,14,5}
+ }
+ -- 0x5f60 mixes pairs of colours using a screen-space
+ -- pattern. precompute each pair outside the render loop.
+ -- solid arch faces use a simpler three-stage fade
+ for c=0,15 do
+  poke(0x4310+c,c)
+  poke(0x4320+c,ramps[4][c+1])
+  poke(0x4330+c,ramps[5][c+1])
+ end
+ poke(0x432d,5)
+ poke(0x433d,1)
+ for i,r in ipairs(ramps) do
+  local next=ramps[i+1] or r
+  for c=0,15 do
+   poke(0x4400+(i-1)*16+c,r[c+1]+16*next[c+1])
+  end
+ end
+ mist={0x0000.4,0x8020.4,0xa0a0.4,0xa4a1.4,
+       0xa5a5.4,0xb5e5.4,0xf5f5.4,0xfdf7.4}
+end
+
 -- draw the pointed stone ribs between pairs of piers
 function rib(col,x,s,eye,top)
  local r=abs(x-12.5)
@@ -239,6 +276,7 @@ function rib(col,x,s,eye,top)
  if b>top then
   local a=max(top,b-flr(s*0.55))
   local crown=max(top,flr(horizon+(eye-8)*s))
+  if s<7 then memcpy(0x5f00,s<3.6 and 0x4330 or 0x4320,16) end
   rectfill(col,crown,col,b,1)
   rectfill(col,a,col,b,5)
   pset(col,b,13)
@@ -252,6 +290,7 @@ function rib(col,x,s,eye,top)
     rectfill(col,jewel-h,col,jewel+h,12)
    end
   end
+  if s<7 then memcpy(0x5f00,0x4310,16) end
   return b+1
  end
  return top
@@ -262,11 +301,13 @@ function view()
  local eye=eye_height()
  local cx,cy=flr(px),flr(py)
  local here=mget(cy,cx)
- local light={13,5,5,1}
- local dark={5,5,1,1}
  cls(0)
  palt(0,false)
- if cy<30 then vault(fx,fy,eye) end
+ if cy<30 then
+  vault(fx,fy,eye)
+  rectfill(0,horizon-35,127,horizon,3)
+  rectfill(0,horizon-20,127,horizon,1)
+ end
  for col=0,127 do
   local side=(col-63.5)/64
   local rx,ry=fx-fy*side,fy+fx*side
@@ -279,8 +320,6 @@ function view()
   local x,y=cx,cy
   local tile,d,edge,s
   local bottom,top,level=128,0,here
-  pal(5,5)
-  pal(13,13)
   repeat
    local oldx,oldy=x,y
    edge=tx<ty
@@ -294,18 +333,19 @@ function view()
     ty+=ay
    end
    tile=mget(y,x)
-   s=64/max(d,0.125)
-   if d<5 or tile!=level then
+   s=64/(d<0.125 and 0.125 or d)
+   if d<4 or tile!=level then
     local floor=flr(horizon+(eye-level*0.25)*s)
     if floor<bottom then
      local c=1
-     if oldy>=30 and oldx>=11 and oldx<=13 then
+     if d>14 then c=1
+     elseif oldy>=30 and oldx>=11 and oldx<=13 then
       c=oldx==12 and 1 or 0
      elseif oldx>=11 and oldx<=13 and level<4 then
       c=d<6 and 2 or 1
      elseif d<3 and (oldx+oldy)%2==0 then c=5 end
      rectfill(col,floor,col,bottom-1,c)
-     if floor+1<bottom then pset(col,floor,0) end
+     if d<14 and floor+1<bottom then pset(col,floor,0) end
      if edge and oldy<30 and d<6 and (max(oldx,x)==11 or max(oldx,x)==14) then
       pset(col,floor,4)
      end
@@ -315,7 +355,7 @@ function view()
      local lip=flr(horizon+(eye-tile*0.25)*s)
      if lip<bottom then
       rectfill(col,lip,col,bottom-1,1)
-      pset(col,lip,13)
+      pset(col,lip,d<10 and 13 or d<16 and 5 or 1)
       bottom=lip
      end
      level=tile
@@ -325,7 +365,7 @@ function view()
     local plane=y+offset
     if plane%5==2 and plane>=7 and plane<=27 then
      top=rib(col,px+d*rx,s,eye,top)
-    elseif plane==30 and x>=11 and x<=13 then
+    elseif plane==30 and x>=11 and x<=13 and d<16 then
      local cut=flr(horizon+(eye-1.55)*s)
      if cut>top then
       if cy>=30 then
@@ -348,7 +388,7 @@ function view()
   if tile==19 and (cy>=30 or edge or y>30) then
    -- the tunnel is unlit. leave a faint joint at close range
    if bottom>top then
-    rectfill(col,top,col,bottom-1,0)
+    rectfill(col,top,col,bottom-1,d>14 and 1 or 0)
     if d<1.6 then
      pset(col,bottom-1,1)
      if (edge and abs(fx)>0.8) or y==38 then
@@ -369,9 +409,11 @@ function view()
    local hit=edge and py+d*ry or px+d*rx
    local u=tile>=32 and (tile-32)*12 or 84+(tile-16)*12
    u+=flr((hit%1)*12)
-   local shade=min(4,1+flr(d/5)+(edge and 1 or 0))
-   pal(13,light[shade])
-   pal(5,dark[shade])
+   -- leave the nearest piers sharp, then blend out to 28 tiles
+   local depth=d*radial[col]
+   depth=depth<5 and (edge and 8 or 0) or min(40,flr(depth*1.42))
+   memcpy(0x5f60,0x4400+flr(depth/8)*16,16)
+   fillp(mist[depth%8+1])
    local foot=flr(horizon+(eye-level/4)*s)
    local head=flr(horizon+(eye-8)*s)
    if bottom>top then
@@ -379,9 +421,11 @@ function view()
     sspr(u,0,1,96,col,head,1,foot-head)
     clip()
    end
+   fillp()
   end
  end
  pal()
+ pal(3,129,1)
 end
 
 function _draw()

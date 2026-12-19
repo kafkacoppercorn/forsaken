@@ -2,11 +2,11 @@
 
 ## Where we are
 
-**Prototype 06 — Look Up** is ready to explore.
+**Prototype 07 — Cathedral Haze** is ready to explore.
 Hold Up to leave the dark tunnel. A brief prompt introduces the X button.
 Follow the carpet toward the rose window or turn and climb the side stairs.
 
-**Playtest question** — How does the timing of the reveal feel?
+**Playtest question** — Does the haze make the nave feel larger?
 
 ## How we iterate
 
@@ -127,3 +127,11 @@ The director chose to leave the upward view under player control.
 A four-second prompt uses the native PICO-8 X button glyph when the
 player emerges. Using X dismisses the hint. Z starts a new walk.
 Verified the timing, reset, button dismissal and glyph in PICO-8.
+
+### 12 — Cathedral Haze
+
+The director wanted distance to be felt on entering the nave. A cool
+haze reduces contrast and color with distance. The rose window slowly
+regains its color as the player approaches. Rays still reach the walls.
+Reviewed views from the tunnel, aisle, galleries and sanctuary. The
+recorded route peaked at 93.8% CPU. Awaiting feedback on haze density.
