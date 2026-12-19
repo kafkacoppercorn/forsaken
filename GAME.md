@@ -2,9 +2,9 @@
 
 ## Where we are
 
-**Prototype 14 — Blackletter spacing** opens with Forsaken in hand-drawn Gothic
-lettering suspended in darkness.
-Walk forward through the letters, then follow the corridor into the hall.
+**Prototype 15 — A voice in the nave** opens with Forsaken in hand-drawn Gothic
+lettering suspended in darkness. Walk forward through the letters and into the
+hall. Once the monk clears the tunnel, he hears “Follow the light.”
 Z restarts the journey.
 
 **Next decision** — How does the monk recognize the right path?
@@ -34,7 +34,8 @@ Double-click `Play Forsaken.command` in Finder to play the current cartridge.
 
 ## The cathedral walk
 
-“Follow the light.” A low tunnel hides the height of the nave until the monk
+A low tunnel hides the height of the nave until the monk
 crosses the threshold. The entrance closes behind him and a drone gives way
-to an organ hymn. Through the haze he can just make out the rose window.
+to an organ hymn. He hears “Follow the light.” Through the haze he can just
+make out the rose window.
 X lets him look up. At the altar he hears “Welcome home, my child.”

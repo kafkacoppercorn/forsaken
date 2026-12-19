@@ -8,10 +8,15 @@ function load_voices()
 end
 
 function start_intro()
+  voice_pos=0
+  voice_end=0
+  music(0,180)
+end
+
+function follow_the_light()
   voice_end=8192
   voice_delay=9
   voice_pos=0
-  music(0,180)
 end
 
 function start_ending()

@@ -56,6 +56,7 @@ function move_player()
     px,py=fromx+mx*t,fromy+my*t
     if not entered and py<30 then
       entered=true
+      follow_the_light()
       music(3,380)
       close_entrance()
     end
