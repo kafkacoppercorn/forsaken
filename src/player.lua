@@ -9,9 +9,7 @@ function begin_move(key)
     vy=-cos(facing)*step
     -- beyond the threshold, the receding arcade is only a view
     if entered and py+vy>=30 and abs(px+vx-12.5)<4.5 then return end
-    local tile=mget(flr(py+vy),flr(px+vx))
-    local gate=gates[tile-20]
-    if tile>=16 and (not gate or gate.lift>0) then
+    if mget(flr(py+vy),flr(px+vx))>=16 then
       return
     end
     -- fade only on a committed step through the portal.
@@ -46,8 +44,8 @@ function move_player()
     if btn(i) and not held[i] then queued=i end
     held[i]=btn(i)
   end
-  if shifting>0 then
-    shift_gates()
+  if floor_tick>0 then
+    move_floor()
     return
   end
   if phase==0 then
@@ -73,9 +71,9 @@ function move_player()
     facing=(froma+ma*t*t*(3-2*t))%1
     changed=true
     phase=phase==frames and 0 or phase+1
-    if phase==0 and ma==0 and fromy<30 and max(fromy,py)>=10 then
-      beat=1-beat
-      shifting=12
+    if phase==0 and ma==0 and entered and max(py,fromy)>=9 then
+      floor_beat=(floor_beat+1)%3
+      floor_tick=10
     end
   end
 end

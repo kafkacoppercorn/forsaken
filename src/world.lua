@@ -1,6 +1,10 @@
 -- open cells encode height in quarter steps.
 -- solid cells select a column of masonry.
 function build()
+  slabs={}
+  floor_tick=0
+  -- The first crossing lines up with the aisle after the approach step.
+  floor_beat=1
   -- store north-south runs across map ram to avoid shared sprite rows
   for y=1,38 do
     for x=1,23 do
@@ -24,36 +28,28 @@ function build()
         t=16
       end
       mset(y,x,t)
-    end
-  end
-  gates={}
-  beat=0
-  shifting=0
-  for y=26,11,-5 do
-    local gap=y>=21 and 1 or 2
-    for x=2,22 do
-      if abs(x-12)==gap then
-        local side=x<12 and 0 or 1
-        local up=(y==26 or y==21) and side or 1-side
-        add(gates,{x=x,y=y,up=up,lift=1-up})
-        mset(y,x,20+#gates)
-      else
-        mset(y,x,16)
+      if t<16 and y>=9 and y<=27 and y%2==1 then
+        local row=(27-y)/2
+        add(slabs,{x=x,y=y,base=t,group=(x+flr(row/2))%3,drop=0})
       end
     end
   end
 end
 
-function shift_gates()
-  shifting-=1
-  local t=1-shifting/12
-  for g in all(gates) do
-    if shifting==11 then
-      g.start=g.lift
-      local occupied=g.x==flr(px) and g.y==flr(py)
-      g.target=(g.up==beat and not occupied) and 1 or 0
+function move_floor()
+  floor_tick-=1
+  local t=1-floor_tick/10
+  for slab in all(slabs) do
+    if floor_tick==9 then
+      local occupied=slab.x==flr(px) and slab.y==flr(py)
+      slab.start=slab.drop
+      slab.target=(occupied or slab.group==floor_beat) and 0 or 6
     end
-    g.lift=g.start+(g.target-g.start)*t*t*(3-2*t)
+    slab.drop=slab.start+(slab.target-slab.start)*t
+    -- High map values block movement and encode the visible sunken height.
+    local level=slab.base
+    if slab.drop>0 then level=128+level-flr(slab.drop+0.5) end
+    mset(slab.y,slab.x,level)
   end
   changed=true
 end
