@@ -2,41 +2,33 @@
 
 ## Where we are
 
-The movement prototype runs in PICO-8. A lantern moves on a 15 × 11 grid.
-The arrows move it and Z returns it to the center. There are no interior
-walls, objectives, or win conditions yet.
+**Prototype 01 — The Quiet Gallery** is ready for player feedback.
+Explore a small first-person maze. Try finding the blue light and returning
+to the amber one. There's no required route, puzzle, timer, or ending.
 
-**Next decision** — What should be interesting about choosing a path?
-Pick one experience to test first.
+**Playtest question** — What made you want to keep exploring, or stop?
 
-| Possible direction | What the player decides |
-| --- | --- |
-| Exploration | Which dark passage should I light up next? |
-| Puzzle | Which gate should I open with my only key? |
-| Chase | Can I take a shortcut before the guard turns around? |
+## How we iterate
+
+1. Agree on one question about how the game feels.
+2. Build the smallest playable change that lets us test it.
+3. Check it in PICO-8 and hand it over for a short play.
+4. Record the player's reaction separately from technical checks.
+5. Together, keep, revise, or drop the idea and pick one next experiment.
+   Save useful milestones in Git.
 
 ## Game brief
 
-Fill this in together before building the first room.
-
-- **Pitch** — What does the player do, and what makes it interesting?
-- **Goal** — How does the player know they succeeded?
-- **Challenge** — What makes the obvious route difficult?
-- **Retry** — What happens after a mistake?
-
-## Proposed milestones
-
-These are working ideas. Revise them when we choose the direction.
-
-1. **One playable room.** Build a small hand-drawn maze with a fork,
-   a clear exit, and a restart. Check that walls block movement, the
-   exit is reachable, and restarting restores the starting state.
-2. **One interesting choice.** Add one mechanic from the brief. Play
-   the same room with and without it. Ask what changed the player's route.
-3. **A short game.** Make a few rooms that introduce, develop, and test
-   that choice. Verify that a player can finish and play again.
-4. **Polish and release.** Refine visual cues, sound, and controls.
-   Check cartridge limits and play the exported build from start to finish.
+- **Vision** — Navigate a maze with a strong sense of depth and the
+  nostalgic feel of the early Ultima dungeons. Push PICO-8's graphics
+  capabilities. Both simulated depth and software-rendered 3D are open
+  for exploration.
+- **Movement** — Start in first person with instant one-tile steps and
+  90-degree turns. Keep the controls responsive as scene detail grows.
+- **Atmosphere** — The player is alone. No monsters or other living
+  creatures. The maze itself can feel eerie or suspenseful.
+- **Play** — Begin with pure exploration. Leave puzzles, objectives,
+  and any changes to the rules of space for later discussion.
 
 ## Development log
 
@@ -49,5 +41,32 @@ These are working ideas. Revise them when we choose the direction.
 - **Still open** — Try the controls in the live window and assess the
   repeat speed. Choose the experience for the first room.
 
-For each new entry, record what changed, why, what we tested, what we
-learned, and the next step. Include the reason when we drop an idea.
+### 02 — Design direction
+
+The first design conversation established a 3D maze as the goal. The
+top-down grid remains a movement test. Decide how the player moves and
+turns before choosing a rendering technique.
+
+### 03 — Instant movement for the first prototype
+
+We chose instant steps and turns for their nostalgic rhythm and the
+chance to spend more time drawing each view. The first playtest will
+tell us whether that rhythm makes exploration enjoyable. Animated
+transitions remain an option.
+
+### 04 — Solitude
+
+We ruled out creature encounters and pursuit. Explore whether noticing
+something new about a familiar corridor is rewarding in its own right.
+
+### 05 — The Quiet Gallery
+
+We chose to play before settling more design questions. The first
+experiment uses raycasting, instant movement, and two colored landmarks
+in a looping stone maze. The name and visual treatment are provisional.
+
+- **Technical checks** — All 75 open tiles connect to the start. PICO-8
+  rendered all 300 tile and facing combinations without a runtime error.
+  Simulated controls passed movement, collision, turning, and reset checks.
+- **Player feedback** — Pending. Use the first reaction to pick the next
+  change together.
