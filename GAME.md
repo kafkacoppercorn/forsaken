@@ -2,11 +2,12 @@
 
 ## Where we are
 
-**Prototype 08 — Under Stone / Daybreak** is ready to hear.
+**Prototype 09 — Follow the Light** plays a short voice cue in the tunnel.
+Press Z to replay the entrance.
 Hold Up to leave the dark tunnel. A brief prompt introduces the X button.
 Follow the carpet toward the rose window or turn and climb the side stairs.
 
-**Playtest question** — Does the music make the moment you step into the cathedral feel sacred?
+**Playtest question** — Does the voice deepen the solitude or break it?
 
 ## How we iterate
 
@@ -144,3 +145,11 @@ bells. The nave answers in D major with a four-part organ hymn.
 Patterns 0–2 loop in the tunnel and 3–10 loop in the cathedral.
 Only crossing the central doorway changes the music. Z restarts the
 tunnel theme. Listen for how the musical change lands with the reveal.
+
+### 14 — Follow the Light
+
+A synthesized line plays once after starting or resetting. The words
+are provisional. The fog and the two musical loops are unchanged.
+The recording uses macOS speech synthesis with a lower pitch and
+short echoes for this experiment. Verified the mixed audio in a
+PICO-8 desktop recording. Mobile playback remains untested.

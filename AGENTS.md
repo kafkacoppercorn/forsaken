@@ -28,6 +28,11 @@ spaces for indentation. Keep input and game state changes in `_update()`
 and rendering in `_draw()`. Reload external edits before saving from the
 PICO-8 editor so an older copy cannot overwrite the changes.
 
+The sprite sheet stores a voice sample. Preserve the `__gfx__` bytes.
+At startup the game copies them to 0x8000 before generating textures.
+The PCM channel is undocumented. Check actual recorded audio on target
+platforms when changing playback. Z restarts the spoken line.
+
 ## Playtest
 
 From the project directory, launch a fresh window with
