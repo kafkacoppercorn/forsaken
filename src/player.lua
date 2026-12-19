@@ -46,7 +46,7 @@ function move_player()
   end
   if floor_tick>0 then
     move_floor()
-    return
+    if not timed_floor and phase==0 then return end
   end
   if phase==0 then
     local key=queued
@@ -71,9 +71,8 @@ function move_player()
     facing=(froma+ma*t*t*(3-2*t))%1
     changed=true
     phase=phase==frames and 0 or phase+1
-    if phase==0 and ma==0 and entered and max(py,fromy)>=9 then
-      floor_beat=(floor_beat+1)%3
-      floor_tick=10
+    if not timed_floor and phase==0 and ma==0 and entered and max(py,fromy)>=9 then
+      advance_floor()
     end
   end
 end

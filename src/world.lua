@@ -2,6 +2,7 @@
 -- solid cells select a column of masonry.
 function build()
   slabs={}
+  floor_clock=0
   floor_tick=0
   -- The first crossing lines up with the aisle after the approach step.
   floor_beat=1
@@ -36,12 +37,22 @@ function build()
   end
 end
 
+function advance_floor()
+  floor_beat=(floor_beat+1)%3
+  floor_tick=10
+end
+
 function move_floor()
   floor_tick-=1
   local t=1-floor_tick/10
   for slab in all(slabs) do
     if floor_tick==9 then
       local occupied=slab.x==flr(px) and slab.y==flr(py)
+      -- A beat can arrive mid-stride. Keep both ends of the step solid.
+      if phase>0 then
+        occupied=(slab.x==flr(fromx) and slab.y==flr(fromy))
+          or (slab.x==flr(fromx+mx) and slab.y==flr(fromy+my))
+      end
       slab.start=slab.drop
       slab.target=(occupied or slab.group==floor_beat) and 0 or 6
     end

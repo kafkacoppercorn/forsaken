@@ -2,20 +2,21 @@
 
 ## Where we are
 
-**Prototype 28 — The living floor** starts against the back wall, facing the
+**Prototype 29 — The cathedral's pulse** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
 hall. Once the monk clears the tunnel, he hears “Follow the light.”
-The cathedral stays open. With each step, individual flagstones sink or rise
-in a three-step cycle. Cross on pale stones, using the level rows to move
-sideways. Turning pauses the pattern and the stone underfoot stays up.
+The floor cycles through three patterns, changing every 1.5 seconds even
+when the monk stands still. Cross on pale stones, using level rows to move
+sideways. The stone underfoot stays up. Select “floor: timed” in the pause
+menu to compare the step-driven version, or “floor: steps” to switch back.
 Four large ivory candles flicker above a plain velvet altar runner.
 At the altar, his gaze slowly rises past the rose window toward the vaulted ceiling
 as the screen fades to white over six seconds.
 Z restarts the journey.
 
-**Next decision** — Can the player anticipate where the next stone will rise?
+**Next decision** — Which rhythm makes the floor easier to read?
 
 ## How we iterate
 

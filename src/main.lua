@@ -15,8 +15,15 @@ function reset_view()
   changed=true
 end
 
+function toggle_floor()
+  timed_floor=not timed_floor
+  floor_clock=0
+  menuitem(1,timed_floor and "floor: timed" or "floor: steps",toggle_floor)
+end
+
 function _init()
   fade_frames=180
+  toggle_floor()
   load_voices()
   held={}
   build()
@@ -45,6 +52,10 @@ function _update()
       if ending_frame<=fade_frames then changed=true end
     end
     return
+  end
+  if timed_floor and entered then
+    if floor_clock==0 and floor_tick==0 then advance_floor() end
+    floor_clock=(floor_clock+1)%45
   end
   move_player()
   -- face the altar on the final landing
