@@ -19,4 +19,4 @@
 ## PICO-8
 - App directory `$HOME/Software/pico-8/`
 - Manual `pico-8_manual.txt` in the app directory
-- Launch with `open -n $HOME/Software/pico-8/PICO-8.app --args -windowed 1 -run "$PWD/forsaken.p8"`
+- Launch with `open -n "$HOME/Software/pico-8/PICO-8.app" --args -windowed 1 -run "$PWD/forsaken.p8"`
