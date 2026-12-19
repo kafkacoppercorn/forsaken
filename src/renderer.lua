@@ -59,10 +59,10 @@ function corridor_title(fx,fy,eye)
       local d=(35-py)/ry
       if d>=0.0625 then
         local x=px+d*(fx-fy*side)
-        local u=flr((x-12.5)*14+19.5)
-        if u>=0 and u<39 then
+        local u=flr(((x-12.5)/2.8+0.5)*title_width)
+        if u>=0 and u<title_width then
           local s=64/d
-          sspr(40+u,96,1,7,col,horizon+(eye-1.25)*s,1,s*0.52)
+          sspr(40+u,96,1,title_height,col,horizon+(eye-1.32)*s,1,s*0.68)
         end
       end
     end

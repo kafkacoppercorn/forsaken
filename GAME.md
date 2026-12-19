@@ -2,7 +2,8 @@
 
 ## Where we are
 
-**Prototype 11 — Forsaken** opens with the title suspended in darkness.
+**Prototype 12 — Blackletter** opens with Forsaken in hand-drawn Gothic
+lettering suspended in darkness.
 Walk forward through the letters, then follow the corridor into the hall.
 Z restarts the journey.
 
@@ -173,3 +174,9 @@ The opening frame holds the title in pale gold against black. The
 first step reveals the tunnel behind it. The letters occupy a fixed
 plane a step and a half from the monk. Walking through them leaves the
 rest of the approach for the voice and the cathedral reveal.
+
+### 18 — Blackletter
+
+A flourished capital F leads seven narrow lowercase letters. Angular
+strokes and diamond-shaped feet catch the gold light as the monk walks
+through the title.
