@@ -2,11 +2,11 @@
 
 ## Where we are
 
-**Prototype 02 — The Quiet Gallery in Motion** is ready for player feedback.
-Explore a small first-person maze. Try finding the blue light and returning
-to the amber one. There's no required route, puzzle, timer, or ending.
+**Prototype 03 — The High Gallery** is ready to play. Walk up the ramp
+toward the blue light. Turn around at the top and look down the gallery.
+The side routes also connect the two elevations.
 
-**Playtest question** — Do the animated turns feel natural, or would you prefer to stop at any angle?
+**Playtest question** — Where did the change in height make you want to go?
 
 ## How we iterate
 
@@ -24,7 +24,7 @@ to the amber one. There's no required route, puzzle, timer, or ending.
   capabilities. Both simulated depth and software-rendered 3D are open
   for exploration.
 - **Movement** — Animate one-tile steps and 90-degree turns in real time.
-  Holding a direction chains actions. Free movement is still open for discussion.
+  Holding a direction chains actions. Keep the grid snap at the end of each action.
 - **Atmosphere** — The player is alone. No monsters or other living
   creatures. The maze itself can feel eerie or suspenseful.
 - **Play** — Begin with pure exploration. Leave puzzles, objectives,
@@ -79,5 +79,25 @@ in a looping stone maze. The name and visual treatment are provisional.
 - **Technical checks** — PICO-8 simulated input passed held steps, blocked
   movement, buffered turns, a full rotation, and reset mid-turn. Inspected
   captured frames partway through a step and turn.
-- **Next** — Play the same route and decide together whether to keep
-  fixed stopping points or try free movement.
+- **Player feedback** — Smooth movement with grid snapping felt better.
+  Keep it. The flat layout made exploration less appealing.
+
+### 07 — The High Gallery
+
+- **Built** — A low entry opens into a tall hall. The floor rises one
+  storey over three tiles and levels off near the blue light. The camera
+  follows the slope. All paths use the same height at a given north-south
+  position. There are no stacked rooms or overlapping routes yet.
+- **Technical checks** — All 82 open tiles connect. PICO-8 rendered 328
+  resting views and passed simulated ascent, turning, collision, descent,
+  and reset checks. Inspected frames from the foot, slope, and landing.
+- **Next** — Find out whether the view from the landing encourages the
+  player to explore a different route back.
+
+### 08 — Visual baseline
+
+The director liked the added height. We kept the High Gallery as a
+fixed replay level covering the approach, climb, turns, descent, reset,
+and collision. Ten snapshots track appearance and peak frame cost.
+A one-pixel change in a temporary copy triggered the expected failure.
+The next creative decision is still how to develop vertical exploration.

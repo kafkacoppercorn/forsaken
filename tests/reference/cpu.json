@@ -1,0 +1,12 @@
+{
+  "blocked": 0.4454,
+  "descent": 0.4726,
+  "entrance": 0.4142,
+  "junction": 0.375,
+  "landing": 0.4099,
+  "mid_step": 0.4364,
+  "mid_turn": 0.3728,
+  "overlook": 0.4642,
+  "ramp": 0.4454,
+  "reset": 0.4136
+}

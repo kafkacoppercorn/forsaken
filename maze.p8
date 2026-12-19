@@ -2,7 +2,7 @@ pico-8 cartridge // http://www.pico-8.com
 version 42
 __lua__
 -- maze
--- 02: the quiet gallery in motion
+-- 03: the high gallery
 
 -- # stone, a amber, b blue
 plan={
@@ -12,11 +12,11 @@ plan={
  "#.#...#...#.#",
  "#.###.b.###.#",
  "#...#...#...#",
- "###.##.##.###",
+ "###.......###",
+ "#...a...a...#",
+ "#.#.......#.#",
+ "#.##a...a##.#",
  "#...#...#...#",
- "#.#...a...#.#",
- "#.###...###.#",
- "#...##.##...#",
  "###.......###",
  "#############"
 }
@@ -30,16 +30,9 @@ function reset_view()
 end
 
 function _init()
- -- repeat one 32px flagstone with tline
- poke(0x5f38,4,4)
- for j=0,3 do
-  for i=0,3 do
-   mset(i,j,12+i+j*16)
-  end
- end
  held={}
  make_stone()
- -- map columns 0..3 hold the repeating floor
+ -- store texture offsets in the map
  local tiles={["."]=0,["#"]=1,a=33,b=65}
  for y,row in ipairs(plan) do
   for x=1,#row do
@@ -111,7 +104,8 @@ function make_stone()
    if v==7 or u==15 then c=1 end
    if v==0 or u==0 then c=0 end
    sset(x,y,c)
-   sset(96+x,y,(x==0 or y==0 or x==31 or y==31) and 0 or 1)
+   -- upper course with a recessed cornice
+   sset(x,y+32,y==30 and 13 or y>27 and 0 or c)
    for i=1,2 do
     local k=c
     local r=abs(x-15.5)
@@ -131,24 +125,21 @@ function make_stone()
  end
 end
 
-function ground(fx,fy)
- cls(0)
- for y=14,63 do
-  local d=32/(y+0.5)
-  local u,v=-fy*d/16,fx*d/16
-  tline(0,64+y,127,64+y,
-   (px+d*fx)*4-63.5*u,
-   (py+d*fy)*4-63.5*v,u,v)
- end
+-- all three routes climb one storey over three tiles.
+-- use the same height for the eye and the floor seams.
+function level(y)
+ return mid(0,(11-y)/3,1)
 end
 
 -- trace rays from the moving camera
 function view()
  local fx,fy=-sin(facing),-cos(facing)
  palt(0,false)
- ground(fx,fy)
+ cls(0)
+ local eye=level(py)+0.5
+ -- the outer passages have low ceilings
+ local low=py>=11 or py<5
  local cx,cy=flr(px),flr(py)
- local last=-1
  local light={13,5,1,0}
  local dark={5,1,1,0}
  for col=0,127 do
@@ -160,7 +151,10 @@ function view()
   local tx=(0.5+sx*(cx+0.5-px))*ax
   local ty=(0.5+sy*(cy+0.5-py))*ay
   local x,y=cx+4,cy
-  local tile,d,edge
+  local tile,d,edge,wy
+  local bottom,top=128,0
+  pal(1,1)
+  pal(5,5)
   repeat
    edge=tx<ty
    if edge then
@@ -173,18 +167,63 @@ function view()
     ty+=ay
    end
    tile=mget(x,y)
+   wy=edge and py+d*ry or y+(sy<0 and 1 or 0)
+   local scale=64/max(0.125,d)
+   local floor=64+flr((eye-level(wy))*scale+0.5)
+   -- draw only the visible strip of each slab
+   if floor<bottom then
+    rectfill(col,floor,col,bottom-1,1)
+    pset(col,floor,0)
+    if floor+3<bottom and not edge then pset(col,floor+1,5) end
+    bottom=floor
+   end
+   -- project each ceiling seam and the masonry above
+   -- openings into the low passages
+   local roof=wy<=5 and 2 or wy>=11 and 1 or 3
+   local cut=64+flr((eye-roof)*scale+0.5)
+   if cut>top then
+    if not low and not edge and (wy==5 or wy==11) then
+     local u=flr(((px+d*rx)%1)*32)
+     local h=max(1,flr(scale+0.5))
+     local cap=max(top,64+flr((eye-3)*scale+0.5))
+     if cut>cap then
+      clip(col,cap,1,cut-cap)
+      pal(13,5)
+      pal(5,1)
+      for j=1,3-roof do
+       sspr(u,32,1,32,col,cut-j*h,1,h)
+      end
+      pal(5,5)
+      pal(13,13)
+      clip()
+     end
+    else
+     pset(col,cut-1,1)
+    end
+    top=cut
+   end
   until tile!=0
   local hit=edge and py+d*ry or px+d*rx
   local u=tile-1+flr((hit%1)*32)
   local shade=mid(0,flr(d/2)+(edge and 1 or 0),3)
-  if shade!=last then
-   pal(13,light[shade+1])
-   pal(5,dark[shade+1])
-   pal(1,shade==0 and 1 or 0)
-   last=shade
+  pal(13,light[shade+1])
+  pal(5,dark[shade+1])
+  pal(1,shade==0 and 1 or 0)
+  local h=max(1,flr(64/d+0.5))
+  local foot=64+flr((eye-level(wy))*64/d+0.5)
+  local roof=wy>=11 and 1 or wy<=5 and 2 or 3
+  local head=64+flr((eye-roof)*64/d+0.5)
+  top=max(top,head)
+  if bottom>top then
+   clip(col,top,1,bottom-top)
+   sspr(u,0,1,32,col,foot-h,1,h)
+   local row=foot-h
+   while row>top do
+    row-=h
+    sspr(u%32,32,1,32,col,row,1,h)
+   end
+   clip()
   end
-  local h=max(1,flr(32/d+0.5))
-  sspr(u,0,1,32,col,64-h,1,h*2)
  end
  pal()
 end
