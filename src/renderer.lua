@@ -83,8 +83,30 @@ function corridor_title(fx,fy,eye)
   end
 end
 
+-- A short white flare followed by a slower retreat into the glass.
+function window_light(x,y)
+  local strength=min(1,min(light_frame/10,(72-light_frame)/52))
+  local r=flr(28*strength)
+  if r<1 then return end
+  clip(0,0,128,horizon)
+  fillp(0x7bde.8)
+  circfill(x,y,r,9)
+  fillp(0xa5a5.8)
+  circfill(x,y,r*0.68,10)
+  fillp()
+  for i=0,7 do
+    local angle=i/8
+    local reach=r*(i%2==0 and 1.15 or 0.65)
+    line(x,y,x+cos(angle)*reach,y+sin(angle)*reach,10)
+  end
+  circfill(x,y,r*0.4,10)
+  circfill(x,y,r*0.29,7)
+  clip()
+end
+
 function view()
   candles_in_view=false
+  local light_x,light_y
   local fx,fy=-sin(facing),-cos(facing)
   local eye=eye_height()
   local cx,cy=flr(px),flr(py)
@@ -192,15 +214,10 @@ function view()
         clip(col,top,1,bottom-top)
         sspr(u,0,1,96,col,head,1,foot-head)
         if foot<bottom then rectfill(col,foot,col,bottom-1,1) end
-        -- Preserve the bright heart of the rose even at a few pixels across.
-        if tile>=32 and d>9 and abs(u-41)<12 then
-          local center=head+(foot-head)*0.375
-          local radius=(foot-head)*0.12
-          local glow=radius*sqrt(1-((u-41)/12)^2)
-          line(col,center-glow,col,center+glow,10)
-          if abs(u-41)<7 then
-            line(col,center-glow*0.65,col,center+glow*0.65,7)
-          end
+        if light_frame and light_frame<72 and fall==0 and tile>=32
+          and abs(hit-12.5)<=0.8/s then
+          light_x=col+(12.5-hit)*s*(-fy)
+          light_y=head+(foot-head)*0.375
         end
         if u>=27 and u<=55 then candles_in_view=true end
         clip()
@@ -208,6 +225,7 @@ function view()
     end
   end
   pal()
+  if light_x then window_light(light_x,light_y) end
   if not entered then corridor_title(fx,fy,eye) end
   pal(3,129,1)
   if not entered then

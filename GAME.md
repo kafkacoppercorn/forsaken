@@ -2,7 +2,7 @@
 
 ## Where we are
 
-**Prototype 32 — The radiant rose** starts against the back wall, facing the
+**Prototype 33 — A flash of light** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
@@ -13,7 +13,8 @@ sideways. A raised stone stays safe through the step and while occupied.
 Step into a gap and the monk falls into darkness, then wakes in the tunnel.
 Select “floor: timed” in the pause
 menu to compare the step-driven version, or “floor: steps” to switch back.
-Golden light shines through the rose window across the clear nave.
+On the first landing in the nave, the rose window flares white and gold
+with the voice, then dims back to stained glass.
 Four large ivory candles flicker above a plain velvet altar runner.
 At the altar, his gaze slowly rises past the rose window toward the vaulted ceiling
 as the screen fades to white over six seconds.

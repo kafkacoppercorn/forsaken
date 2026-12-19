@@ -3,6 +3,7 @@ function reset_view()
   facing=0
   phase=0
   fall=0
+  light_frame=nil
   queued=nil
   horizon=77
   if entered then build() end
@@ -70,6 +71,11 @@ function _update()
     floor_clock=(floor_clock+1)%60
   end
   move_player()
+  if entered and phase==0 and not light_frame then light_frame=0 end
+  if light_frame and light_frame<72 then
+    light_frame+=1
+    changed=true
+  end
   -- face the altar on the final landing
   if phase==0 and py<=5.5 and abs(px-12.5)<=1 and facing==0 then
     home=true
