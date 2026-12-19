@@ -2,8 +2,9 @@
 
 ## Where we are
 
-**Prototype 19 — Into white** opens with Forsaken in hand-drawn Gothic
-lettering suspended in darkness. Walk forward through the letters and into the
+**Prototype 20 — The root tunnel** opens with Forsaken in hand-drawn Gothic
+lettering. Gnarled vines twist along both tunnel walls and across the low
+ceiling. Walk forward through the letters and into the
 hall. Once the monk clears the tunnel, he hears “Follow the light.”
 Four large ivory candles flicker above a plain velvet altar runner.
 At the altar, his gaze slowly rises past the rose window toward the vaulted ceiling

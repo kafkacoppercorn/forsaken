@@ -127,6 +127,29 @@ function stone()
       end
     end
   end
+  -- Wrap the roots at both edges so the bark and forks join across tiles.
+  for x=0,63 do
+    for root=0,1 do
+      local t=x/64+root*0.37
+      local y=flr(4+root*8+3*sin(t*2)+2*sin(t*3))
+      local function bark(d,c)
+        pset(32+x,112+(y+d)%16,c)
+      end
+      bark(2,1)
+      bark(1,4)
+      bark(0,sin(t*3)>0 and 5 or 4)
+      bark(-1,1)
+      local fork=(x+root*9)%21
+      if fork<10 then
+        bark(-1-flr(fork/2),fork<6 and 4 or 5)
+      end
+      if (x+root*5)%13<2 then bark(3,4) end
+    end
+  end
+  for i=0,7 do
+    mset(52+i,0,228+i)
+    mset(52+i,1,244+i)
+  end
   memcpy(0,0x6000,8192)
   flicker_candles()
   poke(0x5f38,4,4,48,0)

@@ -10,6 +10,17 @@ function vault(fx,fy,eye)
   end
 end
 
+function tunnel_ceiling(fx,fy,eye)
+  poke(0x5f38,8,2,52,0)
+  for row=0,min(127,horizon-1) do
+    local d=(1.55-eye)*64/(horizon-row)
+    local u,v=-fy*d/32,fx*d/32
+    tline(0,row,127,row,
+      (px+d*fx)*2-63.5*u,(py+d*fy)*2-63.5*v,u,v)
+  end
+  poke(0x5f38,4,4,48,0)
+end
+
 -- draw the pointed stone ribs between pairs of piers
 function rib(col,x,s,eye,top)
   local r=abs(x-12.5)
@@ -40,12 +51,10 @@ function rib(col,x,s,eye,top)
 end
 
 function corridor_title(fx,fy,eye)
-  -- let the tunnel emerge from black during the first forward step.
-  local shade=mid(0,flr((py-35.5)*8),8)
-  if shade==8 then
-    cls(0)
-  elseif shade>0 then
-    fillp(mist[9-shade]&0xffff)
+  -- keep the roots dimly visible behind the opening title.
+  local shade=mid(0,flr((py-35.5)*5),5)
+  if shade>0 then
+    fillp((mist[9-shade]&0xffff)|0x0.8)
     rectfill(0,0,127,127,0)
     fillp()
   end
@@ -81,6 +90,8 @@ function view()
     vault(fx,fy,eye)
     rectfill(0,horizon-35,127,horizon,3)
     rectfill(0,horizon-20,127,horizon,1)
+  else
+    tunnel_ceiling(fx,fy,eye)
   end
   for col=0,127 do
     local side=(col-63.5)/64
@@ -141,10 +152,8 @@ function view()
           top=rib(col,px+d*rx,s,eye,top)
         elseif not entered and plane==30 and x>=11 and x<=13 then
           local cut=flr(horizon+(eye-1.55)*s)
-          if cut>top then
-            rectfill(col,top,col,cut,0)
-            top=cut
-          end
+          top=max(top,cut+1)
+          if top<bottom then rectfill(col,top,col,bottom-1,0) end
         end
       end
     until tile>=16
@@ -161,23 +170,14 @@ function view()
         end
       end
     elseif tile==19 and (cy>=30 or edge or y>30) then
-      -- the tunnel is unlit. leave a faint joint at close range
-      if bottom>top then
-        rectfill(col,top,col,bottom-1,d>14 and 1 or 0)
-        if d<1.6 then
-          pset(col,bottom-1,1)
-          if (edge and abs(fx)>0.8) or y==38 then
-            local joint=edge and py+d*ry or px+d*rx
-            for j=0,3 do
-              local row=flr(horizon+(eye-j*0.4)*s)
-              if row>=top then pset(col,row,1) end
-              if abs((joint+j*0.5)%1-0.5)<0.012 then
-                local a=max(top,row-flr(0.4*s))
-                if a<row then line(col,a,col,row,1) end
-              end
-            end
-          end
-        end
+      local hit=edge and py+d*ry or px+d*rx
+      local u=32+flr((hit%4)*16)
+      local head=flr(horizon+(eye-1.55)*s)
+      local foot=flr(horizon+eye*s)
+      if bottom>top and foot>head then
+        clip(col,top,1,bottom-top)
+        sspr(u,112,1,16,col,head,1,foot-head)
+        clip()
       end
     else
       if tile==19 then tile=18 end
