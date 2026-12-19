@@ -2,9 +2,10 @@
 
 ## Where we are
 
-**Prototype 21 — The green tunnel** starts against the back wall, facing the
+**Prototype 22 — The brick path** starts against the back wall, facing the
 distant Forsaken lettering. Dense green vines twist along both sides and
-across the low ceiling. Movement here is forward and backward only.
+across the low ceiling. Vines cover the outer floor tiles, leaving a one-tile
+path of cracked brown bricks. Movement here is forward and backward only.
 Walk through the letters and into the
 hall. Once the monk clears the tunnel, he hears “Follow the light.”
 Four large ivory candles flicker above a plain velvet altar runner.

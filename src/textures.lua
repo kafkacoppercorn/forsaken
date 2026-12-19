@@ -149,7 +149,27 @@ function stone()
   for i=0,7 do
     mset(52+i,0,228+i)
     mset(52+i,1,244+i)
+    -- One tile of paving between two banks of vines.
+    local sprite=(i==2 or i==3) and 238+i-2 or 228+i
+    mset(60+i,0,sprite)
+    mset(60+i,1,sprite+16)
   end
+  -- Staggered bricks with chipped edges and dark fractures.
+  clip(96,112,16,16)
+  for y=112,127,4 do
+    for x=88+y%8,111,8 do
+      rectfill(x,y,x+6,y+2,4)
+      line(x+1,y,x+4,y,8)
+      pset(x+6,y+2,0)
+    end
+  end
+  line(99,112,101,114,0)
+  line(101,114,99,116,0)
+  pset(100,117,0)
+  line(109,120,107,122,0)
+  line(107,122,109,125,0)
+  pset(106,122,0)
+  clip()
   memcpy(0,0x6000,8192)
   flicker_candles()
   poke(0x5f38,4,4,48,0)

@@ -10,13 +10,21 @@ function vault(fx,fy,eye)
   end
 end
 
-function tunnel_ceiling(fx,fy,eye)
+function tunnel_planes(fx,fy,eye)
   poke(0x5f38,8,2,52,0)
   for row=0,min(127,horizon-1) do
     local d=(1.55-eye)*64/(horizon-row)
     local u,v=-fy*d/32,fx*d/32
     tline(0,row,127,row,
       (px+d*fx)*2-63.5*u,(py+d*fy)*2-63.5*v,u,v)
+  end
+  -- The tunnel locks the view straight ahead. Stop at the threshold.
+  poke(0x5f3a,60)
+  local floor_top=min(128,flr(horizon+eye*64/max(0.125,py-30))+1)
+  for row=floor_top,127 do
+    local d=eye*64/(row-horizon)
+    local step=d/32
+    tline(0,row,127,row,3-63.5*step,(py-d)*2,step,0)
   end
   poke(0x5f38,4,4,48,0)
 end
@@ -91,7 +99,7 @@ function view()
     rectfill(0,horizon-35,127,horizon,3)
     rectfill(0,horizon-20,127,horizon,1)
   else
-    tunnel_ceiling(fx,fy,eye)
+    tunnel_planes(fx,fy,eye)
   end
   for col=0,127 do
     local side=(col-63.5)/64
@@ -119,13 +127,15 @@ function view()
       end
       tile=mget(y,x)
       s=64/(d<0.125 and 0.125 or d)
-      if d<4 or tile!=level then
+      if not entered and oldy>=30 then
+        bottom=min(bottom,flr(horizon+eye*s)+1)
+      elseif d<4 or tile!=level then
         local floor=flr(horizon+(eye-level*0.25)*s)
         if floor<bottom then
           local c=1
           if d>14 then c=1
           elseif oldy>=30 and oldx>=11 and oldx<=13 then
-            c=(entered or oldx==12) and 1 or 0
+            c=1
           elseif oldx>=11 and oldx<=13 and level<4 then
             c=d<6 and 2 or 1
           elseif d<3 and (oldx+oldy)%2==0 then c=5 end
@@ -205,6 +215,7 @@ function view()
   if not entered then corridor_title(fx,fy,eye) end
   pal(3,129,1)
   if not entered then
+    pal(8,132,1)
     pal(14,3,1)
     pal(11,139,1)
   end
