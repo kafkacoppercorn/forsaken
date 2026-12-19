@@ -122,7 +122,7 @@ function stone()
   for y,row in ipairs(title) do
     for x=1,title_width do
       if sub(row,x,x)=="#" then
-        local c=y<=2 and 6 or y>=12 and 8 or 13
+        local c=y<=2 and 10 or y>=12 and 8 or 15
         pset(39+x,95+y,c)
       end
     end
