@@ -91,6 +91,7 @@ function view()
   local eye=eye_height()
   local cx,cy=flr(px),flr(py)
   local here=mget(cy,cx)
+  if gates[here-20] then here=0 end
   cls(0)
   palt(0,false)
   if entered then
@@ -125,10 +126,12 @@ function view()
         ty+=ay
       end
       tile=mget(y,x)
+      local gate=gates[tile-20]
+      if gate then tile=0 end
       s=64/(d<0.125 and 0.125 or d)
       if not entered and oldy>=30 then
         bottom=min(bottom,flr(horizon+eye*s)+1)
-      elseif d<4 or tile!=level then
+      elseif gate or d<4 or tile!=level then
         local floor=flr(horizon+(eye-level*0.25)*s)
         if floor<bottom then
           local c=1
@@ -153,6 +156,20 @@ function view()
             bottom=lip
           end
           level=tile
+        end
+      end
+      if gate and gate.lift>0 and bottom>top then
+        -- Slide the fluted shaft below the floor, leaving the view above it open.
+        local hit=edge and py+d*ry or px+d*rx
+        local head=flr(horizon+(eye-2.6*gate.lift)*s)
+        if head<bottom then
+          clip(col,top,1,bottom-top)
+          sspr(84+flr((hit%1)*12),0,1,32,col,head,1,2.6*s)
+          pset(col,head,10)
+          rectfill(col,head+1.95*s,col,head+2.03*s,9)
+          pset(col,head+1.95*s,10)
+          clip()
+          bottom=max(top,head)
         end
       end
       if not edge and x>=10 and x<=14 then

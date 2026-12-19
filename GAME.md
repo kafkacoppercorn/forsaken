@@ -2,17 +2,20 @@
 
 ## Where we are
 
-**Prototype 26 — Amber** starts against the back wall, facing the
+**Prototype 27 — Alternating pillars** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
 hall. Once the monk clears the tunnel, he hears “Follow the light.”
+Four stone screens divide the nave. Each has two passages guarded by
+gold-banded pillars. Each step swaps the raised and lowered pillars.
+Turning leaves them still. A pillar beneath the monk waits until he steps off.
 Four large ivory candles flicker above a plain velvet altar runner.
 At the altar, his gaze slowly rises past the rose window toward the vaulted ceiling
 as the screen fades to white over six seconds.
 Z restarts the journey.
 
-**Next decision** — How does the monk recognize the right path?
+**Next decision** — Can the player read the alternating passages and plan a route?
 
 ## How we iterate
 
@@ -35,7 +38,7 @@ Double-click `Play Forsaken.command` in Finder to play the current cartridge.
   creatures. The maze itself can feel eerie or suspenseful.
 - **Premise** — A God-fearing monk is trying to find his way back to God.
 - **Goal** — Find the right path to the altar at the far end of a single
-  cathedral hall. The prototype currently leaves the direct path open.
+  cathedral hall by anticipating the rise and fall of the pillars.
 
 ## The cathedral walk
 

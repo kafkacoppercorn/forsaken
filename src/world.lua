@@ -26,6 +26,36 @@ function build()
       mset(y,x,t)
     end
   end
+  gates={}
+  beat=0
+  shifting=0
+  for y=26,11,-5 do
+    local gap=y>=21 and 1 or 2
+    for x=2,22 do
+      if abs(x-12)==gap then
+        local side=x<12 and 0 or 1
+        local up=(y==26 or y==21) and side or 1-side
+        add(gates,{x=x,y=y,up=up,lift=1-up})
+        mset(y,x,20+#gates)
+      else
+        mset(y,x,16)
+      end
+    end
+  end
+end
+
+function shift_gates()
+  shifting-=1
+  local t=1-shifting/12
+  for g in all(gates) do
+    if shifting==11 then
+      g.start=g.lift
+      local occupied=g.x==flr(px) and g.y==flr(py)
+      g.target=(g.up==beat and not occupied) and 1 or 0
+    end
+    g.lift=g.start+(g.target-g.start)*t*t*(3-2*t)
+  end
+  changed=true
 end
 
 function close_entrance()
