@@ -2,9 +2,9 @@
 
 ## Where we are
 
-**Prototype 10 — Homecoming** tests the opening and ending. Walk into
-the hall and turn around. The entrance has disappeared into the mist.
-For now, walk straight to the altar. Z restarts the journey.
+**Prototype 11 — Forsaken** opens with the title suspended in darkness.
+Walk forward through the letters, then follow the corridor into the hall.
+Z restarts the journey.
 
 **Next decision** — How does the monk recognize the right path?
 
@@ -166,3 +166,10 @@ inventory, dialogue trees or written directions. The doorway disappears
 on crossing. Verified both voices in a PICO-8 recording, and checked
 the blocked return, altar and restart. Reset rebuilds the entrance map,
 increasing its frame cost to about 56%.
+
+### 17 — Forsaken
+
+The opening frame holds the title in pale gold against black. The
+first step reveals the tunnel behind it. The letters occupy a fixed
+plane a step and a half from the monk. Walking through them leaves the
+rest of the approach for the voice and the cathedral reveal.

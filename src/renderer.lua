@@ -39,6 +39,36 @@ function rib(col,x,s,eye,top)
   return top
 end
 
+function corridor_title(fx,fy,eye)
+  -- let the tunnel emerge from black during the first forward step.
+  local shade=mid(0,flr((py-35.5)*8),8)
+  if shade==8 then
+    cls(0)
+  elseif shade>0 then
+    fillp(mist[9-shade]&0xffff)
+    rectfill(0,0,127,127,0)
+    fillp()
+  end
+
+  -- the transparent lettering spans the open passage at y=35.
+  -- both the viewer and the title are inside the straight tunnel.
+  for col=0,127 do
+    local side=(col-63.5)/64
+    local ry=fy+fx*side
+    if abs(ry)>0.001 then
+      local d=(35-py)/ry
+      if d>=0.0625 then
+        local x=px+d*(fx-fy*side)
+        local u=flr((x-12.5)*14+19.5)
+        if u>=0 and u<39 then
+          local s=64/d
+          sspr(40+u,96,1,7,col,horizon+(eye-1.25)*s,1,s*0.52)
+        end
+      end
+    end
+  end
+end
+
 function view()
   local fx,fy=-sin(facing),-cos(facing)
   local eye=eye_height()
@@ -170,5 +200,6 @@ function view()
     end
   end
   pal()
+  if not entered then corridor_title(fx,fy,eye) end
   pal(3,129,1)
 end

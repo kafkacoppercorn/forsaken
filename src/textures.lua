@@ -95,6 +95,21 @@ function stone()
   line(14,112,18,112,5)
   line(16,109,16,115,5)
   pset(16,112,15)
+  -- cut the title into the unused strip beside the ceiling tile.
+  -- each digit is one four-pixel row of a letter.
+  local letters={"f88e888","6999996","e99eca9","788611e",
+    "699f999","99acaa9","f88e88f","9ddbb99"}
+  for i,glyph in ipairs(letters) do
+    for row=1,7 do
+      local bits=tonum("0x"..sub(glyph,row,row))
+      for bit=0,3 do
+        if (bits&(8>>bit))!=0 then
+          pset(40+(i-1)*5+bit,96+row-1,
+            row==1 and 7 or row<6 and 15 or 9)
+        end
+      end
+    end
+  end
   memcpy(0,0x6000,8192)
   poke(0x5f38,4,4,48,0)
 end
