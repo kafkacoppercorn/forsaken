@@ -70,6 +70,7 @@ function corridor_title(fx,fy,eye)
 end
 
 function view()
+  candles_in_view=false
   local fx,fy=-sin(facing),-cos(facing)
   local eye=eye_height()
   local cx,cy=flr(px),flr(py)
@@ -194,6 +195,7 @@ function view()
       if bottom>top then
         clip(col,top,1,bottom-top)
         sspr(u,0,1,96,col,head,1,foot-head)
+        if u>=27 and u<=55 then candles_in_view=true end
         clip()
       end
       fillp()

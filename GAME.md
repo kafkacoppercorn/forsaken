@@ -2,9 +2,10 @@
 
 ## Where we are
 
-**Prototype 15 — A voice in the nave** opens with Forsaken in hand-drawn Gothic
+**Prototype 16 — Altar candles** opens with Forsaken in hand-drawn Gothic
 lettering suspended in darkness. Walk forward through the letters and into the
 hall. Once the monk clears the tunnel, he hears “Follow the light.”
+Four large ivory candles flicker above a plain velvet altar runner.
 Z restarts the journey.
 
 **Next decision** — How does the monk recognize the right path?

@@ -68,19 +68,24 @@ function stone()
       pset(x,y,7)
     end
   end
-  -- white altar cloth, gold embroidery and paired candles
+  -- a velvet runner and four ivory pillars in brass cups
+  rectfill(25,69,57,83,1)
   rectfill(25,79,57,95,1)
   rectfill(28,85,54,95,5)
   rectfill(29,86,53,92,6)
   rectfill(27,84,55,86,7)
   rectfill(37,84,45,95,2)
   rect(37,84,45,95,9)
-  line(41,85,41,93,10)
-  line(39,88,43,88,10)
-  for x in all({29,32,50,53}) do
-    line(x,80,x,83,7)
-    pset(x,79,9)
-    pset(x,78,10)
+  candle_x={28,36,46,54}
+  candle_top={75,77,77,75}
+  for i,x in ipairs(candle_x) do
+    local y=candle_top[i]
+    rectfill(x-2,y,x+2,82,6)
+    line(x+2,y+1,x+2,82,13)
+    line(x-2,y,x+1,y,7)
+    line(x-1,y,x-1,y+2,7)
+    line(x-2,82,x+2,82,9)
+    line(x-3,83,x+3,83,4)
   end
   -- a repeating panel of the vaulted roof
   for i=0,31 do
@@ -123,5 +128,27 @@ function stone()
     end
   end
   memcpy(0,0x6000,8192)
+  flicker_candles()
   poke(0x5f38,4,4,48,0)
+end
+
+function flicker_candles()
+  for i,x in ipairs(candle_x) do
+    local y=candle_top[i]-1
+    local tip=x+flr(rnd(3))-1
+    local height=3+flr(rnd(3))
+    for row=y-5,y do
+      for col=x-1,x+1 do
+        sset(col,row,1)
+      end
+    end
+    sset(tip,y-height,9)
+    for row=y-height+1,y-1 do
+      sset(x,row,10)
+    end
+    sset(x-1,y-2,9)
+    sset(x+1,y-2,9)
+    sset(x,y-1,7)
+    sset(x,y,4)
+  end
 end

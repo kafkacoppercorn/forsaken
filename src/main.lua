@@ -9,6 +9,7 @@ function reset_view()
   if entered then build() end
   entered=false
   home=false
+  candle_tick=0
   start_intro()
   changed=true
 end
@@ -28,6 +29,13 @@ function _update()
     return
   end
   if voice_pos<voice_end then speak() end
+  if candles_in_view then
+    candle_tick=(candle_tick+1)%5
+    if candle_tick==0 then
+      flicker_candles()
+      changed=true
+    end
+  end
   if home then return end
   move_player()
   -- face the altar on the final landing
