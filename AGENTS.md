@@ -28,8 +28,8 @@ spaces for indentation. Keep input and game state changes in `_update()`
 and rendering in `_draw()`. Reload external edits before saving from the
 PICO-8 editor so an older copy cannot overwrite the changes.
 
-The sprite sheet stores a voice sample. Preserve the `__gfx__` bytes.
-At startup the game copies them to 0x8000 before generating textures.
+Preserve both compressed voice samples in `__gfx__` and `__map__`.
+At startup the game decodes them to 0x8000 before generating textures.
 The PCM channel is undocumented. Check actual recorded audio on target
 platforms when changing playback. Z restarts the spoken line.
 
@@ -44,8 +44,7 @@ open -n $HOME/Software/pico-8/PICO-8.app --args -windowed 1 -run "$PWD/maze.p8"
 Take eight steps through the dark tunnel into the nave. Check that the
 button prompt appears on exit and the camera stays level until X is pressed.
 Turn right and climb the side stairs, then turn around to look across
-the nave. Listen for the hymn at the doorway, and the tunnel score on
-return. Z restores the start, heading, view and music.
+the nave. Listen for the hymn at the doorway, turn back to check the fog, and walk north to the altar. Z restores the start, heading, view and music.
 
 Keep iterations small. Ask one playtest question at a time and choose
 the next experiment together after player feedback.

@@ -2,12 +2,11 @@
 
 ## Where we are
 
-**Prototype 09 — Follow the Light** plays a short voice cue in the tunnel.
-Press Z to replay the entrance.
-Hold Up to leave the dark tunnel. A brief prompt introduces the X button.
-Follow the carpet toward the rose window or turn and climb the side stairs.
+**Prototype 10 — Homecoming** tests the opening and ending. Walk into
+the hall and turn around. The entrance has disappeared into the mist.
+For now, walk straight to the altar. Z restarts the journey.
 
-**Playtest question** — Does the voice deepen the solitude or break it?
+**Next decision** — How does the monk recognize the right path?
 
 ## How we iterate
 
@@ -28,8 +27,9 @@ Follow the carpet toward the rose window or turn and climb the side stairs.
   Holding a direction chains actions. Keep the grid snap at the end of each action.
 - **Atmosphere** — The player is alone. No monsters or other living
   creatures. The maze itself can feel eerie or suspenseful.
-- **Play** — Begin with pure exploration. Leave puzzles, objectives,
-  and any changes to the rules of space for later discussion.
+- **Premise** — A God-fearing monk is trying to find his way back to God.
+- **Goal** — Find the right path to the altar at the far end of a single
+  cathedral hall. The prototype currently leaves the direct path open.
 
 ## Development log
 
@@ -153,3 +153,18 @@ are provisional. The fog and the two musical loops are unchanged.
 The recording uses macOS speech synthesis with a lower pitch and
 short echoes for this experiment. Verified the mixed audio in a
 PICO-8 desktop recording. Mobile playback remains untested.
+
+### 15 — The monk and the altar
+
+The director proposed a single hall with a spiritual destination. One
+experiment to discuss is a repeating aisle where looking up reveals a
+path through a side gallery. No route mechanic has been chosen yet.
+
+### 16 — Homecoming
+
+Only two sentences are spoken. “Follow the light.” opens the journey.
+“Welcome home, my child.” marks the monk’s return to God. No enemies,
+inventory, dialogue trees or written directions. The doorway disappears
+on crossing. Verified both voices in a PICO-8 recording, and checked
+the blocked return, altar and restart. Reset rebuilds the entrance map,
+increasing its frame cost to about 56%.
