@@ -9,6 +9,7 @@ function reset_view()
   if entered then build() end
   entered=false
   home=false
+  ending_frame=0
   candle_tick=0
   start_intro()
   changed=true
@@ -29,7 +30,7 @@ function _update()
     return
   end
   if voice_pos<voice_end then speak() end
-  if candles_in_view then
+  if candles_in_view and ending_frame<210 then
     candle_tick=(candle_tick+1)%5
     if candle_tick==0 then
       flicker_candles()
@@ -37,19 +38,24 @@ function _update()
     end
   end
   if home then
-    update_look()
+    if ending_frame<210 then
+      ending_frame+=1
+      horizon=ending_horizon+(245-ending_horizon)*(ending_frame/210)
+      changed=true
+    end
     return
   end
   move_player()
   -- face the altar on the final landing
   if phase==0 and py<=5.5 and abs(px-12.5)<=1 and facing==0 then
     home=true
-    look=1
+    ending_horizon=horizon
     start_ending()
     hint=0
     changed=true
+  else
+    update_look()
   end
-  update_look()
   -- show once per walk, just beyond the tunnel mouth
   if hint==nil and py<=29.5 then
     hint=120
@@ -61,7 +67,12 @@ end
 
 function _draw()
   if changed then
-    view()
+    if ending_frame==210 then
+      cls(7)
+    else
+      view()
+      if ending_frame>0 then fade_to_white(ending_frame/210) end
+    end
     if hint and hint>0 then
       rectfill(52,114,75,124,0)
       print("❎ ⬆️",54,117,10)

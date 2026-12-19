@@ -1,7 +1,7 @@
 function vault(fx,fy,eye)
   -- ceiling plane, five tiles between bosses
   local z=(8-eye)*64
-  for row=0,horizon-36 do
+  for row=0,min(127,horizon-36) do
     local d=z/(horizon-row)
     local u,v=-fy*d/80,fx*d/80
     tline(0,row,127,row,
