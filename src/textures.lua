@@ -40,8 +40,8 @@ function stone()
     pset(x,77,7)
   end
   -- radial leadwork and concentric petals
-  for y=-32,32 do
-    for x=-32,32 do
+  for y=-35,35 do
+    for x=-35,35 do
       local r=sqrt(x*x+y*y)
       local a=atan2(x,y)
       local k=abs(sin(a*8))
@@ -49,14 +49,18 @@ function stone()
       if r<32 then
         if r>30 or abs(r-27)<0.7 or abs(r-10)<0.7 then
           c=15
-        elseif r<4 then
-          c=r<3 and 7 or 10
+        elseif r<6 then
+          c=r<4 and 7 or 10
         elseif k>0.18 and r<26 then
           local petal=abs(r-18)-k*7
           c=petal<0 and (petal<-2 and 12 or 7) or 2
-          if r<10 then c=9 end
+          if r<10 then c=10 end
         elseif r>28 and k>0.3 then c=12 end
+        -- Gold light spills through the tracery into the surrounding stone.
+        if r>=6 and r<30 and k<0.08 then c=10 end
         pset(41+x,36+y,c)
+      elseif r<36 and (x+y)%2==0 then
+        pset(41+x,36+y,9)
       end
     end
   end

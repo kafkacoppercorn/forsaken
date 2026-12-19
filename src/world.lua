@@ -1,5 +1,9 @@
 -- open cells encode height in quarter steps.
 -- solid cells select a column of masonry.
+function base_level(x,y)
+  return mid(0,abs(x-12)-3,5)+mid(0,7-y,4)
+end
+
 function build()
   slabs={}
   floor_clock=0
@@ -10,7 +14,7 @@ function build()
   for y=1,38 do
     for x=1,23 do
       local r=abs(x-12)
-      local t=mid(0,r-3,5)+mid(0,7-y,4)
+      local t=base_level(x,y)
       -- extend the central porch beyond the south wall
       if y>=30 and r<=2 then
         t=(r==2 or y==38) and 19 or 0

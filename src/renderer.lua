@@ -37,7 +37,6 @@ function rib(col,x,s,eye,top)
   if b>top then
     local a=max(top,b-flr(s*0.55))
     local crown=max(top,flr(horizon+(eye-8)*s))
-    if s<7 then memcpy(0x5f00,s<3.6 and 0x4330 or 0x4320,16) end
     rectfill(col,crown,col,b,1)
     rectfill(col,a,col,b,5)
     pset(col,b,13)
@@ -51,7 +50,6 @@ function rib(col,x,s,eye,top)
         rectfill(col,jewel-h,col,jewel+h,12)
       end
     end
-    if s<7 then memcpy(0x5f00,0x4310,16) end
     return b+1
   end
   return top
@@ -186,33 +184,27 @@ function view()
       local hit=edge and py+d*ry or px+d*rx
       local u=tile>=32 and (tile-32)*12 or 84+(tile-16)*12
       u+=flr((hit%1)*12)
-      -- leave the nearest piers sharp, then blend out to 28 tiles
-      local depth=d*radial[col]
-      if entered and y>=30 and x>=8 and x<=16 then depth+=y-25 end
-      depth=depth<5 and (edge and 8 or 0) or min(40,flr(depth*1.42))
-      memcpy(0x5f60,0x4400+flr(depth/8)*16,16)
-      fillp(mist[depth%8+1])
-      local foot=flr(horizon+(eye-level/4)*s)
+      -- Anchor the masonry to the original grade on this side of the wall.
+      local base=base_level(edge and x-sx or x,edge and y or y-sy)
+      local foot=flr(horizon+(eye-base/4)*s)
       local head=flr(horizon+(eye-8)*s)
       if bottom>top then
         clip(col,top,1,bottom-top)
         sspr(u,0,1,96,col,head,1,foot-head)
-        -- Keep the altar light visible through the fog, inside the wall clip.
-        if tile>=32 and abs(u-41)<=8 then
-          fillp()
-          local center=head+(foot-head)*0.79
-          local radius=(foot-head)*0.08
-          local r=abs(u-41)
-          local glow=radius*sqrt(1-(r/9)^2)
-          if r>=4 then fillp(0xa5a5.8) end
-          line(col,center-glow,col,center+glow,r<4 and 10 or 9)
-          fillp()
-          if r<3 then line(col,center-glow*0.7,col,center+glow*0.7,7) end
+        if foot<bottom then rectfill(col,foot,col,bottom-1,1) end
+        -- Preserve the bright heart of the rose even at a few pixels across.
+        if tile>=32 and d>9 and abs(u-41)<12 then
+          local center=head+(foot-head)*0.375
+          local radius=(foot-head)*0.12
+          local glow=radius*sqrt(1-((u-41)/12)^2)
+          line(col,center-glow,col,center+glow,10)
+          if abs(u-41)<7 then
+            line(col,center-glow*0.65,col,center+glow*0.65,7)
+          end
         end
         if u>=27 and u<=55 then candles_in_view=true end
         clip()
       end
-      fillp()
     end
   end
   pal()
