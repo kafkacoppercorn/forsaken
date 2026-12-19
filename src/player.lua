@@ -9,7 +9,12 @@ function begin_move(key)
     vy=-cos(facing)*step
     -- beyond the threshold, the receding arcade is only a view
     if entered and py+vy>=30 and abs(px+vx-12.5)<4.5 then return end
-    if mget(flr(py+vy),flr(px+vx))>=16 then
+    local tile=mget(flr(py+vy),flr(px+vx))
+    if tile>=64 then
+      fall=1
+      hint=0
+      music(-1,350)
+    elseif tile>=16 then
       return
     end
     -- fade only on a committed step through the portal.

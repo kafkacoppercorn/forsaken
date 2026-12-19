@@ -91,6 +91,7 @@ function view()
   local eye=eye_height()
   local cx,cy=flr(px),flr(py)
   local here=mget(cy,cx)
+  if here>=64 then here-=128 end
   cls(0)
   palt(0,false)
   if entered then

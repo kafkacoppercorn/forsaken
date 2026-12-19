@@ -57,7 +57,7 @@ function move_floor()
       slab.target=(occupied or slab.group==floor_beat) and 0 or 6
     end
     slab.drop=slab.start+(slab.target-slab.start)*t
-    -- High map values block movement and encode the visible sunken height.
+    -- High map values mark gaps and encode the visible sunken height.
     local level=slab.base
     if slab.drop>0 then level=128+level-flr(slab.drop+0.5) end
     mset(slab.y,slab.x,level)

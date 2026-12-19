@@ -2,6 +2,7 @@ function reset_view()
   px,py=12.5,37.5
   facing=0
   phase=0
+  fall=0
   queued=nil
   look=0
   hint=nil
@@ -37,6 +38,19 @@ function _update()
     reset_view()
     return
   end
+  if fall>0 then
+    fall+=1
+    if fall>30 then
+      reset_view()
+    elseif fall<=18 then
+      px+=mx/8
+      py+=my/8
+      if fall==8 then mx,my=0,0 end
+      horizon-=max(0,fall-4)
+      changed=true
+    end
+    return
+  end
   if voice_pos<voice_end then speak() end
   if candles_in_view and ending_frame<fade_frames then
     candle_tick=(candle_tick+1)%5
@@ -55,7 +69,7 @@ function _update()
   end
   if timed_floor and entered then
     if floor_clock==0 and floor_tick==0 then advance_floor() end
-    floor_clock=(floor_clock+1)%45
+    floor_clock=(floor_clock+1)%60
   end
   move_player()
   -- face the altar on the final landing
@@ -79,10 +93,17 @@ end
 
 function _draw()
   if changed then
-    if ending_frame>=fade_frames then
+    if fall>=18 then
+      cls(0)
+    elseif ending_frame>=fade_frames then
       cls(7)
     else
       view()
+      if fall>10 then
+        fillp((mist[19-fall]&0xffff)|0x0.8)
+        rectfill(0,0,127,127,0)
+        fillp()
+      end
       if ending_frame>0 then fade_to_white(ending_frame/fade_frames) end
     end
     if hint and hint>0 then
