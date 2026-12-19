@@ -2,11 +2,11 @@
 
 ## Where we are
 
-**Prototype 03 — The High Gallery** is ready to play. Walk up the ramp
-toward the blue light. Turn around at the top and look down the gallery.
-The side routes also connect the two elevations.
+**Prototype 04 — Cathedral of the Last Light** is ready to explore.
+Take three steps out of the low entrance. X toggles the upward view.
+Follow the carpet toward the rose window or turn and climb the side stairs.
 
-**Playtest question** — Where did the change in height make you want to go?
+**Playtest question** — Where did you feel smallest?
 
 ## How we iterate
 
@@ -101,3 +101,14 @@ fixed replay level covering the approach, climb, turns, descent, reset,
 and collision. Ten snapshots track appearance and peak frame cost.
 A one-pixel change in a temporary copy triggered the expected failure.
 The next creative decision is still how to develop vertical exploration.
+
+### 09 — Cathedral of the Last Light
+
+- **Built** — A 21 by 31 tile interior with five pointed arches, a
+  raised sanctuary, stepped side galleries and a seven-tile rose window.
+  The low entrance frames the reveal. X shifts the view upward.
+- **Checked** — Reviewed 13 PICO-8 snapshots and replayed the approach,
+  ascent, turn, descent, reset and sanctuary route. All snapshots matched.
+  Peak CPU on the recorded route was 94.6%. The High Gallery remains at
+  Git commit e277b9d.
+- **Next** — Ask where the director felt smallest before adding detail.

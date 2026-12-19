@@ -1,20 +1,4 @@
-plan={
- "#############",
- "#...#...#...#",
- "#.#.#.#.#.#.#",
- "#.#...#...#.#",
- "#.###.b.###.#",
- "#...#...#...#",
- "###.......###",
- "#...a...a...#",
- "#.#.......#.#",
- "#.##a...a##.#",
- "#...#...#...#",
- "###.......###",
- "#############"
-}
-
--- fixed copy of the high gallery, independent of production layout
+-- cathedral walkthrough, one frame per controller sample
 _init()
 local key,previous,peak=nil,nil,0
 btn=function(i) return key==i end
@@ -34,15 +18,18 @@ local function play(button,frames,name)
 end
 
 play(nil,1,"entrance")
-play(2,16,"ramp")
-play(2,12,"mid_step")
-play(2,12,"landing")
+play(2,24,"nave")
+play(5,11,"vault")
 play(1,5,"mid_turn")
 play(1,4,"junction")
-play(1,9,"overlook")
-play(2,24,"descent")
+play(5,11,"level")
+play(2,44,"mid_step")
+play(2,20,"landing")
+play(2,24,"blocked")
+play(1,18,"overlook")
+play(2,48,"descent")
 play(4,1,"reset")
-play(2,56,"blocked")
+play(2,136,"rose")
 printh("replay complete")
 _init=nil
 _update=nil

@@ -86,7 +86,7 @@ def compare(tmp):
 <style>body{background:#121421;color:#eee;font:16px system-ui;margin:3vw}
 img,canvas{width:min(29vw,384px);image-rendering:pixelated}
 section{display:flex;gap:1vw}h2{font-size:18px;margin-top:2em}</style>
-<h1>High Gallery</h1><p>Reference · Current · Changed pixels in pink</p>''']
+<h1>Cathedral of the Last Light</h1><p>Reference · Current · Changed pixels in pink</p>''']
     cpu_file = REF / "cpu.json"
     baseline = json.loads(cpu_file.read_text()) if cpu_file.exists() else {}
     failed = False

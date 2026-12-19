@@ -1,44 +1,51 @@
 pico-8 cartridge // http://www.pico-8.com
 version 42
 __lua__
--- maze
--- 03: the high gallery
+-- maze 04
+-- cathedral of the last light
 
--- # stone, a amber, b blue
-plan={
- "#############",
- "#...#...#...#",
- "#.#.#.#.#.#.#",
- "#.#...#...#.#",
- "#.###.b.###.#",
- "#...#...#...#",
- "###.......###",
- "#...a...a...#",
- "#.#.......#.#",
- "#.##a...a##.#",
- "#...#...#...#",
- "###.......###",
- "#############"
-}
+-- open cells encode height in quarter steps.
+-- solid cells select a column of masonry.
+function build()
+ for y=1,33 do
+  for x=1,23 do
+   local r=abs(x-12)
+   local t=mid(0,r-3,5)+mid(0,7-y,4)
+   if r==11 or y==1 or y==33 then
+    t=18
+    if y==1 and r<=3 then
+     t=32+x-9
+    elseif y==33 and r<=2 then
+     t=16
+    elseif (r==11 and y%5!=4) or (r<11 and x%3!=0) then
+     t=17
+    end
+   elseif y>=30 and r>=2 and r<=4 then
+    t=18
+   elseif (r==3 or r==7) and y%5==1 and y<30 then
+    t=16
+   elseif r==9 and (y==9 or y==24) then
+    t=16
+   end
+   mset(x,y,t)
+  end
+ end
+end
 
 function reset_view()
- px,py=7.5,12.5
+ px,py=12.5,31.5
  facing=0
  phase=0
  queued=nil
+ look=0
+ horizon=77
  changed=true
 end
 
 function _init()
  held={}
- make_stone()
- -- store texture offsets in the map
- local tiles={["."]=0,["#"]=1,a=33,b=65}
- for y,row in ipairs(plan) do
-  for x=1,#row do
-   mset(x+4,y,tiles[sub(row,x,x)])
-  end
- end
+ build()
+ stone()
  reset_view()
 end
 
@@ -51,7 +58,7 @@ function begin_move(key)
   local step=key==2 and 1 or -1
   vx=-sin(facing)*step
   vy=-cos(facing)*step
-  if mget(flr(px+vx)+4,flr(py+vy))!=0 then
+  if mget(flr(px+vx),flr(py+vy))>=16 then
    return
   end
   frames=8
@@ -65,6 +72,13 @@ function _update()
  if btnp(4) then
   reset_view()
   return
+ end
+ if btn(5) and not held[5] then look=1-look end
+ held[5]=btn(5)
+ local aim=77+look*54
+ if horizon!=aim then
+  horizon+=mid(-5,aim-horizon,5)
+  changed=true
  end
  -- buffer one fresh tap, never a key repeat
  for i=0,3 do
@@ -91,57 +105,155 @@ function _update()
  end
 end
 
--- build three wall textures in sprite ram
-function make_stone()
- srand(73)
- for y=0,31 do
-  for x=0,31 do
-   local u=(x+flr(y/8)*8)%16
-   local v=y%8
-   local c=5
-   if rnd()<0.08 then c=13 end
-   if v==1 or u==1 then c=13 end
-   if v==7 or u==15 then c=1 end
-   if v==0 or u==0 then c=0 end
-   sset(x,y,c)
-   -- upper course with a recessed cornice
-   sset(x,y+32,y==30 and 13 or y>27 and 0 or c)
-   for i=1,2 do
-    local k=c
-    local r=abs(x-15.5)
-    local h=abs(y-15.5)
-    if r<6 and h+r<13 then
-     k=0
-     if r<4 and h+r<11 then
-      k=i==1 and 9 or 12
-      if r<2 and h<8 then
-       k=i==1 and 10 or 7
-      end
-     end
-    end
-    sset(x+i*32,y,k)
+-- paint an atlas at startup: seven bays of stained
+-- glass, a fluted pier, a lancet and a blind wall
+function stone()
+ cls(0)
+ srand(32)
+ for y=0,95,4 do
+  for x=-4,120,8 do
+   local l=x+y%8
+   rectfill(l,y,l+6,y+2,rnd()<0.3 and 1 or 5)
+   line(l,y,l+6,y,1)
+  end
+ end
+ for i=0,2 do
+  local x=84+i*12
+  for y in all({4,19,64,87,92}) do
+   rectfill(x,y,x+11,y+2,0)
+   line(x,y,x+11,y,13)
+   line(x,y+1,x+11,y+1,5)
+  end
+ end
+ for x=84,95 do
+  local c=({0,1,5,13,5,1,5,13,5,1,1,0})[x-83]
+  for y=8,85 do
+   if y%22>1 then pset(x,y,c) end
+  end
+ end
+ for y=5,61 do
+  local w=min(4,flr(sqrt(y-5)*1.3))
+  line(101-w,y,101+w,y,0)
+  for x=1-w,w-1 do
+   if x!=0 and y%9!=0 then
+    pset(101+x,y,({12,13,6,12,2})[1+flr((y+abs(x)*3)/5)%5])
    end
   end
  end
+ for x in all({89,101,113}) do
+  line(x,77,x,85,0)
+  circfill(x,77,2,4)
+  line(x,74,x,78,10)
+  pset(x,77,7)
+ end
+ -- radial leadwork and concentric petals
+ for y=-32,32 do
+  for x=-32,32 do
+   local r=sqrt(x*x+y*y)
+   local a=atan2(x,y)
+   local k=abs(sin(a*8))
+   local c=0
+   if r<32 then
+    if r>30 or abs(r-27)<0.7 or abs(r-10)<0.7 then
+     c=15
+    elseif r<4 then
+     c=r<3 and 7 or 10
+    elseif k>0.18 and r<26 then
+     local petal=abs(r-18)-k*7
+     c=petal<0 and (petal<-2 and 12 or 7) or 2
+     if r<10 then c=9 end
+    elseif r>28 and k>0.3 then c=12 end
+    pset(41+x,36+y,c)
+   end
+  end
+ end
+ for x=5,77,12 do
+  for y=70,87 do
+   local w=min(3,flr((y-70)/2))
+   line(x-w,y,x+w,y,0)
+   if w>0 then line(x-w+1,y,x+w-1,y,y%5==0 and 9 or 10) end
+   pset(x,y,7)
+  end
+ end
+ -- a repeating panel of the vaulted roof
+ for i=0,31 do
+  pset(i,96+i,1)
+  pset(i,127-i,1)
+ end
+ for i=0,3 do
+  for j=0,3 do
+   mset(32+i,j,192+i+16*j)
+  end
+ end
+ line(14,112,18,112,5)
+ line(16,109,16,115,5)
+ pset(16,112,15)
+ memcpy(0,0x6000,8192)
+ poke(0x5f38,4,4,32,0)
 end
 
--- all three routes climb one storey over three tiles.
--- use the same height for the eye and the floor seams.
-function level(y)
- return mid(0,(11-y)/3,1)
+function vault(fx,fy,eye)
+ -- ceiling plane, five tiles between bosses
+ local z=(8-eye)*64
+ for row=0,horizon-36 do
+  local d=z/(horizon-row)
+  local u,v=-fy*d/80,fx*d/80
+  tline(0,row,127,row,
+   (px+d*fx)*0.8-63.5*u,
+   (py+d*fy)*0.8-63.5*v,u,v)
+ end
 end
 
--- trace rays from the moving camera
+function height(x,y)
+ local t=mget(x,y)
+ return t<16 and t/4 or 0
+end
+
+function eye_height()
+ local x,y=flr(px),flr(py)
+ local u,v=px-x-0.5,py-y-0.5
+ local h=height(x,y)
+ return 0.69+h+(height(x+sgn(u),y)-h)*abs(u)
+  +(height(x,y+sgn(v))-h)*abs(v)
+end
+
+-- draw the pointed stone ribs between pairs of piers
+function rib(col,x,s,eye,top)
+ local r=abs(x-12.5)
+ if r>2.5 then return top end
+ local z=3.6+sqrt(max(0,12.25-(r+1)^2))
+ local b=flr(horizon+(eye-z)*s)
+ if b>top then
+  local a=max(top,b-flr(s*0.55))
+  local crown=max(top,flr(horizon+(eye-8)*s))
+  rectfill(col,crown,col,b,1)
+  rectfill(col,a,col,b,5)
+  pset(col,b,13)
+  pset(col,a,13)
+  if b-a>4 then pset(col,b-2,1) end
+  if r<0.11 then pset(col,b,10) end
+  if abs(r-2.1)<0.24 then
+   local jewel=flr(horizon+(eye-7.12)*s)
+   local h=(0.24-abs(r-2.1))*s
+   if h>0 and jewel-h>=top then
+    rectfill(col,jewel-h,col,jewel+h,12)
+   end
+  end
+  return b+1
+ end
+ return top
+end
+
 function view()
  local fx,fy=-sin(facing),-cos(facing)
- palt(0,false)
- cls(0)
- local eye=level(py)+0.5
- -- the outer passages have low ceilings
- local low=py>=11 or py<5
+ local eye=eye_height()
  local cx,cy=flr(px),flr(py)
- local light={13,5,1,0}
- local dark={5,1,1,0}
+ local here=mget(cx,cy)
+ local light={13,5,5,1}
+ local dark={5,5,1,1}
+ cls(0)
+ palt(0,false)
+ vault(fx,fy,eye)
  for col=0,127 do
   local side=(col-63.5)/64
   local rx,ry=fx-fy*side,fy+fx*side
@@ -150,12 +262,14 @@ function view()
   local ay=1/max(abs(ry),0.0001)
   local tx=(0.5+sx*(cx+0.5-px))*ax
   local ty=(0.5+sy*(cy+0.5-py))*ay
-  local x,y=cx+4,cy
-  local tile,d,edge,wy
-  local bottom,top=128,0
-  pal(1,1)
+  local offset=sy>0 and 0 or 1
+  local x,y=cx,cy
+  local tile,d,edge,s
+  local bottom,top,level=128,0,here
   pal(5,5)
+  pal(13,13)
   repeat
+   local oldx,oldy=x,y
    edge=tx<ty
    if edge then
     x+=sx
@@ -167,61 +281,66 @@ function view()
     ty+=ay
    end
    tile=mget(x,y)
-   wy=edge and py+d*ry or y+(sy<0 and 1 or 0)
-   local scale=64/max(0.125,d)
-   local floor=64+flr((eye-level(wy))*scale+0.5)
-   -- draw only the visible strip of each slab
-   if floor<bottom then
-    rectfill(col,floor,col,bottom-1,1)
-    pset(col,floor,0)
-    if floor+3<bottom and not edge then pset(col,floor+1,5) end
-    bottom=floor
-   end
-   -- project each ceiling seam and the masonry above
-   -- openings into the low passages
-   local roof=wy<=5 and 2 or wy>=11 and 1 or 3
-   local cut=64+flr((eye-roof)*scale+0.5)
-   if cut>top then
-    if not low and not edge and (wy==5 or wy==11) then
-     local u=flr(((px+d*rx)%1)*32)
-     local h=max(1,flr(scale+0.5))
-     local cap=max(top,64+flr((eye-3)*scale+0.5))
-     if cut>cap then
-      clip(col,cap,1,cut-cap)
-      pal(13,5)
-      pal(5,1)
-      for j=1,3-roof do
-       sspr(u,32,1,32,col,cut-j*h,1,h)
-      end
-      pal(5,5)
-      pal(13,13)
-      clip()
+   s=64/max(d,0.125)
+   if d<5 or tile!=level then
+    local floor=flr(horizon+(eye-level*0.25)*s)
+    if floor<bottom then
+     local c=1
+     if oldx>=11 and oldx<=13 and level<4 then
+      c=d<6 and 2 or 1
+     elseif d<3 and (oldx+oldy)%2==0 then c=5 end
+     rectfill(col,floor,col,bottom-1,c)
+     if floor+1<bottom then pset(col,floor,0) end
+     if edge and d<6 and (max(oldx,x)==11 or max(oldx,x)==14) then
+      pset(col,floor,4)
      end
-    else
-     pset(col,cut-1,1)
+     bottom=floor
     end
-    top=cut
+    if tile<16 and tile!=level then
+     local lip=flr(horizon+(eye-tile*0.25)*s)
+     if lip<bottom then
+      rectfill(col,lip,col,bottom-1,1)
+      pset(col,lip,13)
+      bottom=lip
+     end
+     level=tile
+    end
    end
-  until tile!=0
+   if not edge and x>=10 and x<=14 then
+    local plane=y+offset
+    if plane%5==2 and plane>=7 and plane<=27 then
+     top=rib(col,px+d*rx,s,eye,top)
+    elseif plane>=30 and x>=11 and x<=13 then
+     local cut=flr(horizon+(eye-1.6)*s)
+     if cut>top then
+      if cy>=30 then
+       rectfill(col,top,col,cut,0)
+      elseif plane==30 and sy>0 then
+       local cap=max(top,flr(horizon+(eye-8)*s))
+       if cut>cap then
+        local u=108+flr(((px+d*rx)%1)*12)
+        clip(col,cap,1,cut-cap)
+        sspr(u,0,1,96,col,cap,1,cut-cap)
+        clip()
+        pset(col,cut,5)
+       end
+      end
+      top=cut
+     end
+    end
+   end
+  until tile>=16
   local hit=edge and py+d*ry or px+d*rx
-  local u=tile-1+flr((hit%1)*32)
-  local shade=mid(0,flr(d/2)+(edge and 1 or 0),3)
-  pal(13,light[shade+1])
-  pal(5,dark[shade+1])
-  pal(1,shade==0 and 1 or 0)
-  local h=max(1,flr(64/d+0.5))
-  local foot=64+flr((eye-level(wy))*64/d+0.5)
-  local roof=wy>=11 and 1 or wy<=5 and 2 or 3
-  local head=64+flr((eye-roof)*64/d+0.5)
-  top=max(top,head)
+  local u=tile>=32 and (tile-32)*12 or 84+(tile-16)*12
+  u+=flr((hit%1)*12)
+  local shade=min(4,1+flr(d/5)+(edge and 1 or 0))
+  pal(13,light[shade])
+  pal(5,dark[shade])
+  local foot=flr(horizon+(eye-level/4)*s)
+  local head=flr(horizon+(eye-8)*s)
   if bottom>top then
    clip(col,top,1,bottom-top)
-   sspr(u,0,1,32,col,foot-h,1,h)
-   local row=foot-h
-   while row>top do
-    row-=h
-    sspr(u%32,32,1,32,col,row,1,h)
-   end
+   sspr(u,0,1,96,col,head,1,foot-head)
    clip()
   end
  end

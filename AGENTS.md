@@ -33,10 +33,9 @@ From the project directory, launch a fresh window with
 open -n $HOME/Software/pico-8/PICO-8.app --args -windowed 1 -run "$PWD/maze.p8"
 ```
 
-Walk forward five steps through the amber lights. Check that the view
-rises smoothly, then levels out. Turn twice to see the ramp from above.
-Check that the camera descends on the return trip. Z resets position
-and heading even during movement.
+Take three steps forward into the nave. Toggle the upward view with X.
+Turn right and climb the side stairs, then turn around to look across
+the nave. Z restores the start, heading and view.
 
 Keep iterations small. Ask one playtest question at a time and choose
 the next experiment together after player feedback.
@@ -49,15 +48,15 @@ example when possible. Give technical detail only when requested.
 
 ## Regression checks
 
-Run `make test` after gameplay or rendering changes. Prefer recorded
+Run `make test` for significant gameplay or renderer milestones. Prefer recorded
 inputs and visible results over tests tied to implementation details.
-The frozen gallery in `tests/gallery.lua` overrides the production map
-only in a temporary cartridge. Test new maps separately in play.
+The replay in `tests/gallery.lua` walks through the current cathedral in
+a temporary cartridge. Adapt it when the prototype changes.
 
 Inspect `tests/out/index.html` for reference, current, and changed pixels.
 `make review` regenerates the report without failing on differences.
 Investigate any pixel change, CPU increase over 10 percentage points, or
 frame at or above 100% CPU. Keep the replay deterministic. Only after
 reviewing and accepting an intentional change, update specific snapshots
-with e.g. `make approve SCENES="ramp landing"` and rerun `make test`.
+with e.g. `make approve SCENES="nave landing"` and rerun `make test`.
 Never refresh baselines just to clear a failing test.
