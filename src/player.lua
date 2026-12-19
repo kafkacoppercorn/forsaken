@@ -33,13 +33,14 @@ function update_look()
 end
 
 function move_player()
-  if btn(5) and not held[5] then
+  if entered and btn(5) and not held[5] then
     look=1-look
     hint=0
   end
   held[5]=btn(5)
   -- buffer one fresh tap, never a key repeat
-  for i=0,3 do
+  local first=entered and 0 or 2
+  for i=first,3 do
     if btn(i) and not held[i] then queued=i end
     held[i]=btn(i)
   end
@@ -47,7 +48,7 @@ function move_player()
     local key=queued
     queued=nil
     if not key then
-      for i=0,3 do
+      for i=first,3 do
         if held[i] then key=i break end
       end
     end

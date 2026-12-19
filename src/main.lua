@@ -1,5 +1,5 @@
 function reset_view()
-  px,py=12.5,36.5
+  px,py=12.5,37.5
   facing=0
   phase=0
   queued=nil
