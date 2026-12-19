@@ -2,14 +2,15 @@
 
 ## Where we are
 
-**Prototype 33 — A flash of light** starts against the back wall, facing the
+**Prototype 34 — Stone seams** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
 hall. Once the monk clears the tunnel, he hears “Follow the light.”
 The floor cycles through three patterns, changing every two seconds even
 when the monk stands still. Cross on purple stones, using level rows to move
-sideways. A raised stone stays safe through the step and while occupied.
+sideways. Thin vertical seams separate the exposed faces of adjacent stones.
+A raised stone stays safe through the step and while occupied.
 Step into a gap and the monk falls into darkness, then wakes in the tunnel.
 Select “floor: timed” in the pause
 menu to compare the step-driven version, or “floor: steps” to switch back.

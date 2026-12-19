@@ -161,8 +161,16 @@ function view()
         if tile<16 and tile!=level then
           local lip=flr(horizon+(eye-tile*0.25)*s)
           if lip<bottom then
-            rectfill(col,lip,col,bottom-1,1)
-            pset(col,lip,2)
+            -- Project the nearest slab corner to a single screen column.
+            local face=1
+            if oldy>=9 and oldy<=27 and d<12 then
+              local hit=edge and py+d*ry or px+d*rx
+              local offset=(hit+0.5)%1-0.5
+              local pixels=offset*s*(edge and rx or -ry)
+              if pixels>=-0.5 and pixels<0.5 then face=5 end
+            end
+            rectfill(col,lip,col,bottom-1,face)
+            pset(col,lip,face==5 and 5 or 2)
             bottom=lip
           end
           level=tile
