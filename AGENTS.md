@@ -33,7 +33,7 @@ From the project directory, launch a fresh window with
 open -n $HOME/Software/pico-8/PICO-8.app --args -windowed 1 -run "$PWD/maze.p8"
 ```
 
-Take three steps forward into the nave. Toggle the upward view with X.
+Take eight steps through the dark tunnel into the nave. Toggle the upward view with X.
 Turn right and climb the side stairs, then turn around to look across
 the nave. Z restores the start, heading and view.
 

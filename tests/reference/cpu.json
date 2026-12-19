@@ -1,15 +1,17 @@
 {
   "blocked": 0.4242,
-  "descent": 0.7133,
-  "entrance": 0.8365,
+  "descent": 0.7208,
+  "entrance": 0.4094,
   "junction": 0.6637,
   "landing": 0.5443,
   "level": 0.5827,
-  "mid_step": 0.5957,
+  "mid_step": 0.6043,
   "mid_turn": 0.8708,
   "nave": 0.9117,
-  "overlook": 0.599,
-  "reset": 0.8358,
+  "overlook": 0.6171,
+  "reset": 0.4086,
   "rose": 0.9302,
+  "threshold": 0.7497,
+  "tunnel": 0.4742,
   "vault": 0.9457
 }

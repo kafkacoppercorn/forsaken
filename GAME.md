@@ -2,11 +2,11 @@
 
 ## Where we are
 
-**Prototype 04 — Cathedral of the Last Light** is ready to explore.
-Take three steps out of the low entrance. X toggles the upward view.
+**Prototype 05 — The Cathedral Approach** is ready to explore.
+Hold Up to leave the dark tunnel. X toggles the upward view.
 Follow the carpet toward the rose window or turn and climb the side stairs.
 
-**Playtest question** — Where did you feel smallest?
+**Playtest question** — How does the timing of the reveal feel?
 
 ## How we iterate
 
@@ -112,3 +112,11 @@ The next creative decision is still how to develop vertical exploration.
   Peak CPU on the recorded route was 94.6%. The High Gallery remains at
   Git commit e277b9d.
 - **Next** — Ask where the director felt smallest before adding detail.
+
+### 10 — The Cathedral Approach
+
+The director liked how the low ceiling hid the height of the nave.
+The new starting point is seven steps inside a dark tunnel. The opening
+widens during the approach, with the full nave visible on step eight.
+Checked the walk in both directions. Reoriented the map in memory so
+the south wall and tunnel are clear of the shared sprite data.

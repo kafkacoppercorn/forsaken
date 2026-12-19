@@ -18,6 +18,8 @@ local function play(button,frames,name)
 end
 
 play(nil,1,"entrance")
+play(2,24,"tunnel")
+play(2,16,"threshold")
 play(2,24,"nave")
 play(5,11,"vault")
 play(1,5,"mid_turn")
@@ -29,7 +31,7 @@ play(2,24,"blocked")
 play(1,18,"overlook")
 play(2,48,"descent")
 play(4,1,"reset")
-play(2,136,"rose")
+play(2,176,"rose")
 printh("replay complete")
 _init=nil
 _update=nil
