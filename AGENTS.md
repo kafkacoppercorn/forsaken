@@ -46,7 +46,7 @@ When starting a new game, complete these steps in order.
 - When the director asks “Where do we wander?”, read the **Where we wander** section of `GAME.md` and quote it verbatim.
 - Whenever you update **Where we are**, also update **Where we wander**. Revise both sections in place.
 - Skip automated tests.
-- Launch the game with the PICO-8 command below only after a local commit changes game code, such as Lua in `src/` or the cartridge. Skip launches for all other commits, including documentation, tooling, and release changes.
+- Launch the game after every numbered prototype commit. Skip launches for all other commits.
 
 ## Code organization
 - Split Lua source files by function under `src/`. Keep startup and game flow in `main.lua`. Give each game system its own file, such as `player.lua` for movement, `audio.lua` for sound, and `renderer.lua` for drawing.
