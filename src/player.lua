@@ -66,11 +66,12 @@ function move_player()
     facing=(froma+ma*t*t*(3-2*t))%1
     changed=true
     phase=phase==frames and 0 or phase+1
-    if phase==0 and ma==0 and entered and fall==0 then
-      if reach_light() then
+    if phase==0 and entered and fall==0 then
+      if ma==0 and reach_light() then
         pause_step=true
         queued=nil
-      elseif not timed_floor and station<#path and fromy<30 then
+      elseif not timed_floor and station<#path and floor_tick==0 then
+        -- Turning lets a stranded monk roll another pattern.
         advance_floor()
       end
     end

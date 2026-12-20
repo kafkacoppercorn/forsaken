@@ -2,24 +2,26 @@
 
 ## Where we are
 
-**Prototype 36 — Wider galleries** starts against the back wall, facing the
+**Prototype 37 — Shifting stones** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
 hall. Once the monk clears the tunnel, he hears “Follow the light.”
 The cathedral is 35 tiles wide with its original depth and ceiling height.
 A new arcade on each side opens onto a walkable outer gallery.
-For this scale playtest the same twelve lights guide the original route.
+Twelve lights guide the monk through the cathedral.
 Follow the left gallery, double back through the center toward the
 entrance, then climb the right gallery and return to the central aisle.
 A glint at the edge of the view suggests which way to turn. Each light
 stops held movement. Release and press again to continue.
-The moving bands turn with the route and cycle every two seconds. Cross
-on purple stones. The occupied stone stays safe. A fall returns the monk
-to the last light or the nave entrance, facing the next crossing.
-The final light raises the floor to the altar.
-Select “floor: timed” in the pause
-menu to compare the step-driven version, or “floor: steps” to switch back.
+Every two seconds, each free floor stone has a 65% chance of being up.
+This includes the stones under the lights. Watch for purple before stepping.
+Pillars stay fixed. The monk's stone and both ends of a step stay safe.
+A fall returns the monk to the last light or the nave entrance.
+The altar can be approached early, but only the final light raises the
+whole floor and unlocks the ending.
+Select “floor: timed” in the pause menu to change the pattern on each
+step or turn instead. Select “floor: steps” to switch back.
 On the first landing in the nave, the rose window flares white and gold
 with the voice, then dims back to stained glass.
 Four large ivory candles flicker above a plain velvet altar runner.
@@ -27,7 +29,7 @@ At the altar, his gaze slowly rises past the rose window toward the vaulted ceil
 as the screen fades to white over six seconds.
 Z restarts the journey.
 
-**Next decision** — Does the wider nave feel right before extending the route into the outer galleries?
+**Next decision** — Does the random floor leave enough openings to keep moving?
 
 ## How we iterate
 

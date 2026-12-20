@@ -27,7 +27,9 @@ function _init()
   load_voices()
   held={}
   build()
+  local seed=rnd(32767)
   stone()
+  srand(seed)
   make_mist()
   reset_view()
 end
@@ -42,6 +44,9 @@ function _update()
     if fall>30 then
       local start=path[station]
       px,py=start[1]+0.5,start[2]+0.5
+      local addr=column[start[1]]+start[2]
+      poke(addr,grade[addr])
+      crossing()
       phase,fall,horizon=0,0,77
       queued=nil
       pause_step=true

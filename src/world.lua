@@ -54,31 +54,7 @@ function crossing()
   elseif goal and goal[2]>start[2] then
     checkpoint_facing=0.5
   end
-  -- Rotate the moving bands for crossings between the galleries.
-  -- Keep the previous drops so the stones settle into the new pattern.
-  slabs={}
-  for y=9,27 do
-    for x=-5,29 do
-      local tile=peek(column[x]+y)
-      if tile<16 or tile>=64 then
-        local along,side=y,x
-        if across then along,side=x,y end
-        local group=-1
-        if y==9 then
-          group=goal and -2 or -1
-        elseif goal and along%2==1 then
-          group=(side+flr(abs(along-(across and start[1] or start[2]))/4))%3
-        end
-        local base=base_level(x,y)
-        local drop=tile>=64 and base+128-tile or 0
-        if group!=-1 or drop>0 then
-          add(slabs,{x=x,y=y,base=base,group=group,drop=drop})
-        end
-      end
-    end
-  end
   floor_clock=1
-  floor_beat=((across and start[2] or start[1])+2)%3
   advance_floor()
 end
 
@@ -92,34 +68,62 @@ function reach_light()
 end
 
 function advance_floor()
-  floor_beat=(floor_beat+1)%3
   floor_tick=10
 end
 
+function roll_floor()
+  -- A beat may arrive mid-stride. Protect both ends of a committed step.
+  local a=column[flr(px)]+flr(py)
+  local b=a
+  if phase>0 then
+    a=column[flr(fromx)]+flr(fromy)
+    b=column[flr(fromx+mx)]+flr(fromy+my)
+  end
+  moving={}
+  for addr in all(slabs) do
+    local level=peek(addr)
+    if level>=64 then level-=128 end
+    local drop=grade[addr]-level
+    local target=0
+    if station<#path and addr!=a and addr!=b and rnd()<0.35 then
+      target=6
+    end
+    -- Only animate stones that actually change height.
+    if drop!=target then
+      add(moving,{addr,drop,target})
+    end
+  end
+end
+
 function move_floor()
+  if floor_tick==10 then roll_floor() end
   floor_tick-=1
   local t=1-floor_tick/10
-  for slab in all(slabs) do
-    if floor_tick==9 then
-      local occupied=slab.x==flr(px) and slab.y==flr(py)
-      -- A beat can arrive mid-stride. Keep both ends of the step solid.
-      if phase>0 then
-        occupied=(slab.x==flr(fromx) and slab.y==flr(fromy))
-          or (slab.x==flr(fromx+mx) and slab.y==flr(fromy+my))
-      end
-      slab.start=slab.drop
-      slab.target=(occupied or slab.group==-1 or slab.group==floor_beat) and 0 or 6
-    end
-    slab.drop=slab.start+(slab.target-slab.start)*t
-    -- High map values mark gaps and encode the visible sunken height.
-    local level=slab.base
-    if slab.drop>0 then level=128+level-flr(slab.drop+0.5) end
-    poke(column[slab.x]+slab.y,level)
+  for slab in all(moving) do
+    local addr=slab[1]
+    local drop=slab[2]+(slab[3]-slab[2])*t
+    -- High map values mark gaps until the stone is fully raised.
+    local level=grade[addr]
+    if drop>0 then level=128+level-flr(drop+0.5) end
+    poke(addr,level)
   end
   changed=true
 end
 
 function close_entrance()
+  -- Record only walkable floor, before the tunnel becomes scenery.
+  slabs={}
+  grade={}
+  for x=-5,29 do
+    for y=2,32 do
+      local addr=column[x]+y
+      local level=peek(addr)
+      if level<16 and (y<30 or abs(x-12)>4) then
+        add(slabs,addr)
+        grade[addr]=level
+      end
+    end
+  end
   crossing()
   -- no passage remains behind the monk
   for y=30,38 do

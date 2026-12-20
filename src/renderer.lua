@@ -128,7 +128,9 @@ function view()
     local dx,dy=goal[1]+0.5-px,goal[2]+0.5-py
     depth,lateral=dx*fx+dy*fy,dy*fx-dx*fy
     scale=64/max(0.25,depth)
-    foot_y=horizon+(eye-base_level(goal[1],goal[2])/4)*scale
+    local level=peek(column[goal[1]]+goal[2])
+    if level>=64 then level-=128 end
+    foot_y=horizon+(eye-level/4)*scale
   end
   local cx,cy=flr(px),flr(py)
   local here=peek(column[cx]+cy)
@@ -184,7 +186,7 @@ function view()
           if lip<bottom then
             -- Project the nearest slab corner to a single screen column.
             local face=1
-            if oldy>=9 and oldy<=27 and d<12 then
+            if entered and d<12 then
               local hit=edge and py+d*ry or px+d*rx
               local offset=(hit+0.5)%1-0.5
               local pixels=offset*s*(edge and rx or -ry)
