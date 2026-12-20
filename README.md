@@ -2,7 +2,7 @@
 
 > ☀️ *Follow the light* ☀️
 
-Beyond the tangle of vines, an organ plays to an empty hall. High above, a rose of colored glass catches the light. Somewhere in the music, a voice you almost remember. Can you find your way back?
+Beyond the tangle of vines, an organ plays to an empty hall. High above, a rose of colored glass catches the light. Somewhere in the music, a voice almost forgotten. The beams will guide you. Do you remember?
 
 <table>
   <tr>
