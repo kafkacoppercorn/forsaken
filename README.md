@@ -1,6 +1,6 @@
 # Forsaken
 
-> “Follow the light.”
+> ☀️ *Follow the light.* ☀️
 
 A monk is trying to find his way back to God. Beyond a tunnel of tangled vines, twelve lights lead him through a cathedral whose floor rises and falls. The stone beneath his feet will hold. The next one might disappear before he takes a step.
 
