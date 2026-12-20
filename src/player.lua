@@ -80,10 +80,45 @@ function look_down()
   end
 end
 
+function travel_hatch()
+  hatch+=1
+  changed=true
+  if hatch<=10 then
+    -- Pitch down until the stone underfoot fills the view.
+    horizon-=18
+  elseif hatch==57 then
+    -- Replace the skipped checkpoint for this run only. The last light
+    -- still needs to be reached on foot before the altar opens.
+    local goal=path[#path]
+    station=#path-1
+    local x,y=goal[1],goal[2]+1
+    path[station]={x,y}
+    px,py,facing=x+0.5,y+0.5,0
+    local addr=column[x]+y
+    poke(addr,grade[addr])
+    crossing()
+    glance=0
+  end
+  if hatch>=57 then
+    if floor_tick>0 then move_floor() end
+    local t=min(1,(hatch-57)/36)
+    lift=12*t*(1-t)
+    horizon=77-48*(1-t)
+    if hatch>=93 then
+      -- Absorb the landing, then wait for a fresh step.
+      lift=-0.14*sin((99-hatch)/12)
+      if hatch==99 then
+        hatch=0
+        pause_step=true
+      end
+    end
+  end
+end
+
 function eye_height()
   local x,y=flr(px),flr(py)
   local u,v=px-x-0.5,py-y-0.5
   local h=height(x,y)
-  return 0.69+h+(height(x+sgn(u),y)-h)*abs(u)
+  return 0.69+h+lift+(height(x+sgn(u),y)-h)*abs(u)
     +(height(x,y+sgn(v))-h)*abs(v)
 end

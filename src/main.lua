@@ -4,6 +4,8 @@ function reset_view()
   facing=0
   phase=0
   fall=0
+  hatch=0
+  lift=0
   light_frame=nil
   queued=nil
   horizon=77
@@ -91,9 +93,13 @@ function _update()
     if pressed or x_pressed then new_journey(x_pressed) end
     return
   end
-  if pressed and not home and fall==0 and station<#path then toggle_speed() end
+  if pressed and not home and fall==0 and hatch==0 and station<#path then toggle_speed() end
   -- Keep streaming through the fall and the fade to red.
   play_audio()
+  if hatch>0 then
+    travel_hatch()
+    return
+  end
   if fall>0 then
     fall+=1
     -- Hold red through the third laugh and its echo.
@@ -145,7 +151,15 @@ function _update()
     floor_clock+=60/floor_period
   end
   move_player()
-  if entered and fall==0 then look_down() end
+  if entered and fall==0 then
+    look_down()
+    if not hard_mode and phase==0 and px==15.5 and py==37.5
+      and station<#path and btn(5) then
+      hatch=1
+      queued=nil
+      speed_notice=0
+    end
+  end
   if entered and phase==0 and not light_frame then light_frame=0 end
   if light_frame and light_frame<72 then
     light_frame+=1
@@ -164,11 +178,20 @@ function _draw()
   if changed then
     if fall>=18 then
       cls(8)
+    elseif hatch>=11 and hatch<57 then
+      draw_hatch()
     elseif ending_frame>=fade_frames then
       cls(7)
       if ending_frame>=choice_frame then ending_choices() end
     else
       view()
+      if hatch>=57 and hatch<64 then
+        local edge=63-(hatch-57)*10
+        rectfill(0,0,127,edge,0)
+        rectfill(0,127-edge,127,127,0)
+        rectfill(0,0,edge,127,0)
+        rectfill(127-edge,0,127,127,0)
+      end
       if speed_notice>0 and fall==0 then speed_icon() end
       if fall>10 then
         fillp((mist[19-fall]&0xffff)|0x0.8)

@@ -2,7 +2,7 @@
 
 ## Where we are
 
-**Prototype 58 — Speed symbols** starts against the back wall, facing the
+**Prototype 59 — The hidden hatch** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
@@ -10,6 +10,10 @@ hall. Once the monk clears the tunnel, he hears “Follow the light.”
 The tunnel vanishes, leaving eight walkable rows behind the monk.
 The first landing and the rear alcove stay solid. The monk can rest there
 or walk out into either gallery while the cathedral floor keeps moving.
+In normal mode, look down with X on the corner stone at (15,37) behind
+the rear pillar. A hatch opens and the monk drops through, shoots up
+beside light 12 and lands facing it. That landing becomes his checkpoint.
+One step into the light still opens the altar. Hard Mode has no shortcut.
 The cathedral is 35 tiles wide with its original depth and ceiling height.
 Six straight rows of pillars run toward the altar.
 Twelve lights guide the monk through the cathedral. A rising three-note
@@ -45,7 +49,7 @@ Mode resets all progress and starts another hard attempt in the tunnel.
 The pause menu offers “restart journey” in normal mode and “exit hard mode”
 to start a normal journey during a hard attempt.
 
-**Next decision** — Does the alcove give the monk enough room to pause before crossing?
+**Next decision** — Does the hatch feel like falling through one floor and emerging from another?
 
 ## How we iterate
 

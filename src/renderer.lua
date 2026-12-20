@@ -118,6 +118,48 @@ function shaft(col,u,s,foot,top)
   return true
 end
 
+-- A pair of iron-bound panels slides apart beneath the monk.
+function draw_hatch()
+  if hatch>=53 then
+    cls(0)
+    return
+  end
+  cls(2)
+  local fall_time=max(0,hatch-35)
+  local zoom=flr(fall_time*fall_time/3)
+  local r=min(49,22+(hatch-11)*3)+zoom
+  local gap=min(r,flr(max(0,hatch-21)*3.5)+zoom)
+  rectfill(63-r,63-r,64+r,64+r,0)
+  rect(62-r,62-r,65+r,65+r,1)
+  rect(61-r,61-r,66+r,66+r,5)
+  if gap>0 then
+    local inset=max(0,64-gap)
+    clip(inset,0,128-inset*2,128)
+    for i=1,4 do
+      local w=flr(r*i/5)
+      rect(63-w,63-w,64+w,64+w,i==4 and 5 or 1)
+    end
+    clip()
+  end
+  if gap>=r then return end
+  for side=-1,1,2 do
+    local x=side<0 and 63-gap or 64+gap
+    local edge=side<0 and 64-r or 63+r
+    rectfill(x,64-r,edge,63+r,4)
+    for y=65-r,62+r,9 do
+      line(x,y,edge,y,2)
+    end
+    for y in all({64-r+7,56+r}) do
+      rectfill(x,y-2,edge,y+2,1)
+      line(x,y-2,edge,y-2,5)
+    end
+    if r-gap>10 then
+      circ(x+side*6,64,3,9)
+      pset(x+side*6,61,10)
+    end
+  end
+end
+
 function view()
   candles_in_view=false
   local light_x,light_y
