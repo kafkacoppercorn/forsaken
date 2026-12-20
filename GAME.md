@@ -2,7 +2,7 @@
 
 ## Where we are
 
-**Prototype 37 — Shifting stones** starts against the back wall, facing the
+**Prototype 38 — Steady light** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
@@ -15,7 +15,7 @@ entrance, then climb the right gallery and return to the central aisle.
 A glint at the edge of the view suggests which way to turn. Each light
 stops held movement. Release and press again to continue.
 Every two seconds, each free floor stone has a 65% chance of being up.
-This includes the stones under the lights. Watch for purple before stepping.
+The illuminated stone stays raised and still until the light moves on.
 Pillars stay fixed. The monk's stone and both ends of a step stay safe.
 A fall returns the monk to the last light or the nave entrance.
 The altar can be approached early, but only the final light raises the

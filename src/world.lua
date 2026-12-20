@@ -47,6 +47,9 @@ end
 function crossing()
   local start=path[station]
   local goal=path[station+1]
+  -- Restore the destination before the new shaft of light appears.
+  lit_stone=goal and column[goal[1]]+goal[2]
+  if lit_stone then poke(lit_stone,grade[lit_stone]) end
   local across=goal and goal[2]==start[2]
   checkpoint_facing=0
   if across then
@@ -85,7 +88,7 @@ function roll_floor()
     if level>=64 then level-=128 end
     local drop=grade[addr]-level
     local target=0
-    if station<#path and addr!=a and addr!=b and rnd()<0.35 then
+    if lit_stone and addr!=lit_stone and addr!=a and addr!=b and rnd()<0.35 then
       target=6
     end
     -- Only animate stones that actually change height.
