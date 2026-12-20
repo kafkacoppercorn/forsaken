@@ -26,9 +26,9 @@ function new_journey(hard)
 end
 
 function ending_choices()
-  print(chr(142).." restart",40,46,1)
-  print(chr(151).." hard mode",40,70,1)
-  print("no checkpoints",36,77,5)
+  print(chr(142).." restart",40,51,1)
+  print(chr(151).." hard mode",40,65,1)
+  print("(no checkpoints)",32,72,5)
 end
 
 function toggle_speed()

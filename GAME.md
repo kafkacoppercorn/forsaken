@@ -2,7 +2,7 @@
 
 ## Where we are
 
-**Prototype 50 — White ending** starts against the back wall, facing the
+**Prototype 51 — Ending choices** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
@@ -30,7 +30,7 @@ with the voice, then dims back to stained glass.
 Four large ivory candles flicker above a plain velvet altar runner.
 At the altar, his gaze slowly rises past the rose window toward the vaulted ceiling
 as the screen fades to white over six seconds.
-The choices appear on plain white with “no checkpoints” under Hard Mode.
+The choices appear on plain white with “(no checkpoints)” under Hard Mode.
 Press C or Z to restart in normal mode or X
 for Hard Mode. The same twelve lights guide the monk, but a fall in Hard
 Mode resets all progress and starts another hard attempt in the tunnel.
