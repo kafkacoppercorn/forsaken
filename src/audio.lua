@@ -5,9 +5,25 @@ function load_voices()
     local b=peek(i)
     poke(0x8000+i*2,pcm[1+(b&15)],pcm[1+flr(b/16)])
   end
+  -- Store a rising d5, a5, d6 chime after the voices. Let each bell
+  -- ring into the next without borrowing any of the organ channels.
+  local start=0x8000+22272
+  memset(start,128,5400)
+  for hz in all({587.33,880,1174.66}) do
+    local pitch=hz/5512.5
+    for i=0,3799 do
+      local t=i*pitch
+      local env=1-i/3800
+      local bell=sin(t)+0.3*env*sin(t*2.01)
+      local amp=42*min(1,i/24)*env*env*env
+      poke(start+i,flr(peek(start+i)+amp*bell+0.5))
+    end
+    start+=800
+  end
 end
 
 function start_intro()
+  chime_pending=false
   voice_pos=0
   voice_end=0
   music(0,180)
@@ -26,8 +42,15 @@ function start_ending()
   voice_end=22272
 end
 
--- unsigned 8-bit voice, 5512.5 hz, independent of music
-function speak()
+-- Let the opening line finish if the monk reaches the first light early.
+function play_audio()
+  if voice_pos>=voice_end then
+    if not chime_pending then return end
+    chime_pending=false
+    voice_pos=22272
+    voice_end=22272+5400
+    voice_delay=0
+  end
   if voice_delay>0 then
     voice_delay-=1
     return

@@ -64,7 +64,7 @@ function _update()
     end
     return
   end
-  if voice_pos<voice_end then speak() end
+  play_audio()
   if candles_in_view and ending_frame<fade_frames then
     candle_tick=(candle_tick+1)%5
     if candle_tick==0 then

@@ -65,6 +65,7 @@ function reach_light()
   local goal=path[station+1]
   if goal and flr(px)==goal[1] and flr(py)==goal[2] then
     station+=1
+    chime_pending=true
     crossing()
     return true
   end

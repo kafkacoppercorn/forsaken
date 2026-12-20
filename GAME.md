@@ -2,14 +2,15 @@
 
 ## Where we are
 
-**Prototype 40 — Black seams** starts against the back wall, facing the
+**Prototype 41 — Bells of light** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
 hall. Once the monk clears the tunnel, he hears “Follow the light.”
 The cathedral is 35 tiles wide with its original depth and ceiling height.
 A new arcade on each side opens onto a walkable outer gallery.
-Twelve lights guide the monk through the cathedral.
+Twelve lights guide the monk through the cathedral. A rising three-note
+chime rings over the organ each time the monk reaches a new light.
 Follow the left gallery, double back through the center toward the
 entrance, then climb the right gallery and return to the central aisle.
 A glint at the edge of the view suggests which way to turn. Each light
@@ -32,7 +33,7 @@ At the altar, his gaze slowly rises past the rose window toward the vaulted ceil
 as the screen fades to white over six seconds.
 Z restarts the journey.
 
-**Next decision** — Can you spot gaps on the way down from the galleries?
+**Next decision** — Does the chime sound uplifting alongside the organ?
 
 ## How we iterate
 
