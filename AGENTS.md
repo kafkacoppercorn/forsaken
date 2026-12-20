@@ -85,7 +85,9 @@ Start only when the director says the game is finished and asks to prepare it fo
 
 5. **Build release** — Run `scripts/finalize/finalize`.
 
-6. **Present release** — Share `build/release/index.html` with the director.
+6. **Present release** — Share `build/release/index.html` with the director. Iterate based on their feedback and rebuild the release as necessary until the director explicitly approves publication.
+
+7. **Publish release** — Run `scripts/publish/publish` to publish the contents of `build/release/` to the `gh-pages` branch. Verify that the deployment is successful and share the public URL with the director.
 
 The release script reads the game title from `GAME.md`, matches each entry in `PROTOTYPES.md` to a numbered commit in Git and exports each cartridge into its own folder. It uses `art/cover.p8` as the cover and carries the font and license forward in `build/release/fonts/`. The page loads the font directly from that folder. The master HTML page displays the centered game title above the prototype dropdown, with a collapsible description and the playable game underneath. The entire release works offline. Previous releases are preserved in `build/previous-*/`.
 
