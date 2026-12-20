@@ -48,6 +48,19 @@ function toggle_speed()
   changed=true
 end
 
+function speed_icon()
+  local spread=floor_period==30 and 3 or 0
+  for x=62-spread,62+spread,6 do
+    for y=-3,3 do
+      local tip=x+4-abs(y)
+      rectfill(x-1,6+y,tip+1,8+y,0)
+    end
+    for y=-3,3 do
+      line(x,7+y,x+4-abs(y),7+y,10)
+    end
+  end
+end
+
 function _init()
   fade_frames=180
   choice_frame=fade_frames+30
@@ -156,10 +169,7 @@ function _draw()
       if ending_frame>=choice_frame then ending_choices() end
     else
       view()
-      if speed_notice>0 and fall==0 then
-        rectfill(43,3,84,11,0)
-        print("floor: "..(floor_period/30).."s",46,5,10)
-      end
+      if speed_notice>0 and fall==0 then speed_icon() end
       if fall>10 then
         fillp((mist[19-fall]&0xffff)|0x0.8)
         rectfill(0,0,127,127,8)
