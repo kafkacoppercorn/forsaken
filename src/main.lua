@@ -71,7 +71,8 @@ function _update()
   play_audio()
   if fall>0 then
     fall+=1
-    if fall>30 then
+    -- Leave the screen dark through the third laugh and its echo.
+    if fall>45 then
       if hard_mode then
         reset_view()
         return
