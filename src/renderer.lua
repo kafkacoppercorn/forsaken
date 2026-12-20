@@ -190,10 +190,10 @@ function view()
               local hit=edge and py+d*ry or px+d*rx
               local offset=(hit+0.5)%1-0.5
               local pixels=offset*s*(edge and rx or -ry)
-              if pixels>=-0.5 and pixels<0.5 then face=5 end
+              if pixels>=-0.5 and pixels<0.5 then face=0 end
             end
             rectfill(col,lip,col,bottom-1,face)
-            pset(col,lip,face==5 and 5 or 2)
+            if face!=0 then pset(col,lip,2) end
             bottom=lip
           end
           level=tile
