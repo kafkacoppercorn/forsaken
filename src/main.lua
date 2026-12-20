@@ -67,6 +67,8 @@ function _update()
     return
   end
   if pressed and not home and fall==0 and station<#path then toggle_speed() end
+  -- Keep streaming through the fall and the blackout.
+  play_audio()
   if fall>0 then
     fall+=1
     if fall>30 then
@@ -95,7 +97,6 @@ function _update()
     end
     return
   end
-  play_audio()
   if candles_in_view and ending_frame<fade_frames then
     candle_tick=(candle_tick+1)%5
     if candle_tick==0 then

@@ -13,6 +13,7 @@ function begin_move(key)
     if tile>=64 then
       fall=1
       music(-1,350)
+      fall_laugh()
     elseif tile>=16 then
       return
     end

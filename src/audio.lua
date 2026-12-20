@@ -20,6 +20,34 @@ function load_voices()
     end
     start+=800
   end
+  -- The last eight used map rows hold one low, breathy "ha".
+  -- Decode it just beyond the chime while the cart data is intact.
+  laugh_pos=22272+5400
+  local ha=0x8000+laugh_pos
+  for i=0,1023 do
+    local b=peek(11136+i)
+    poke(ha+2*i,pcm[1+(b&15)],pcm[1+flr(b/16)])
+  end
+  -- Drop the pitch again and let the second voice echo into black.
+  local second=ha+2048
+  for i=0,3039 do
+    local t=i*0.86
+    local v=0
+    if t<2047 then
+      local a,b=peek(ha+flr(t),2)
+      v=a-128+(b-a)*(t%1)
+    end
+    if i>=920 then v+=0.42*(peek(second+i-920)-128) end
+    v*=min(1,(3039-i)/520)
+    poke(second+i,mid(0,flr(128.5+v),255))
+  end
+end
+
+function fall_laugh()
+  chime_pending=false
+  voice_pos=laugh_pos
+  voice_end=laugh_pos+5088
+  voice_delay=0
 end
 
 function start_intro()

@@ -2,7 +2,7 @@
 
 ## Where we are
 
-**Prototype 51 — Ending choices** starts against the back wall, facing the
+**Prototype 52 — Laughter in the dark** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
@@ -22,7 +22,9 @@ The illuminated stone stays raised and still until the light moves on.
 Pillars stay fixed. The monk's stone and both ends of a step stay safe.
 Tap X in the cathedral to glance down at the next stone, or hold X to
 keep looking down while walking. The floor keeps moving.
-In normal mode a fall returns the monk to the last light or the nave entrance.
+A deep laugh sounds as the monk falls. The second “ha” drops lower and
+echoes into the darkness. In normal mode the monk returns to the last
+light or the nave entrance.
 The last flat row before the altar stairs stays down from wall to wall
 until the twelfth light raises the floor. The stairs and landing stay still.
 On the first landing in the nave, the rose window flares white and gold
