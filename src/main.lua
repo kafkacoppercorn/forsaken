@@ -67,11 +67,11 @@ function _update()
     return
   end
   if pressed and not home and fall==0 and station<#path then toggle_speed() end
-  -- Keep streaming through the fall and the blackout.
+  -- Keep streaming through the fall and the fade to red.
   play_audio()
   if fall>0 then
     fall+=1
-    -- Leave the screen dark through the third laugh and its echo.
+    -- Hold red through the third laugh and its echo.
     if fall>45 then
       if hard_mode then
         reset_view()
@@ -134,7 +134,7 @@ end
 function _draw()
   if changed then
     if fall>=18 then
-      cls(0)
+      cls(8)
     elseif ending_frame>=fade_frames then
       cls(7)
       if ending_frame>=choice_frame then ending_choices() end
@@ -146,7 +146,7 @@ function _draw()
       end
       if fall>10 then
         fillp((mist[19-fall]&0xffff)|0x0.8)
-        rectfill(0,0,127,127,0)
+        rectfill(0,0,127,127,8)
         fillp()
       end
       if ending_frame>0 then fade_to_white(ending_frame/fade_frames) end

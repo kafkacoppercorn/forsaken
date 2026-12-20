@@ -2,7 +2,7 @@
 
 ## Where we are
 
-**Prototype 53 — Three laughs** starts against the back wall, facing the
+**Prototype 54 — Fade to red** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
@@ -22,8 +22,8 @@ The illuminated stone stays raised and still until the light moves on.
 Pillars stay fixed. The monk's stone and both ends of a step stay safe.
 Tap X in the cathedral to glance down at the next stone, or hold X to
 keep looking down while walking. The floor keeps moving.
-Three descending laughs sound as the monk falls. The third “ha” echoes
-into the darkness. In normal mode the monk returns to the last
+The screen fades to red as the monk falls and stays red through the
+third laugh and its echo. In normal mode the monk returns to the last
 light or the nave entrance.
 The last flat row before the altar stairs stays down from wall to wall
 until the twelfth light raises the floor. The stairs and landing stay still.
