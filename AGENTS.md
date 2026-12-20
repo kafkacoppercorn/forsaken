@@ -8,9 +8,9 @@
 
 - Keep replies brief and ask one creative question at a time.
 - Check the current direction at the top of `GAME.md`.
+- Revise `GAME.md` in place when the direction changes.
 - Skip automated tests.
 - Launch the game with the PICO-8 command below only after a local commit changes game code, such as Lua in `src/` or the cartridge. Skip launches for all other commits, including documentation, tooling, and release changes.
-- Revise `GAME.md` in place when the direction changes.
 - Use local Git for the prototype history and rollback.
 
 ## Code organization
