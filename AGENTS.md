@@ -6,6 +6,7 @@
 - Let the director playtest. Skip automated tests.
 - Launch the game with the PICO-8 command below after every local commit unless it changes only documentation.
 - Revise `GAME.md` in place when the direction changes. Commit each prototype to local Git.
+- When adding a prototype, read only the last entry in `prototypes.md` (`tail -n 4 prototypes.md`) to check numbering and format.
 - For every new prototype, append `## Prototype NN — Short title` to `prototypes.md`, followed by a blank line and one short paragraph describing what changed. Include the entry in the prototype commit.
 - Use Git for the prototype history and rollback.
 
