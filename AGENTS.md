@@ -9,7 +9,7 @@
 ## Workflow
 1. Choose one change together.
 2. Build the change.
-3. Update **Where we are** and **Where we wander** together.
+3. Update **Where we are** and **Where we wander**.
 4. Commit the prototype to Git.
 5. Launch the game for the director to playtest.
 6. Keep, revise, or revert the change.
