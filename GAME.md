@@ -2,11 +2,13 @@
 
 ## Where we are
 
-**Prototype 55 — Golden ripples** starts against the back wall, facing the
+**Prototype 56 — Rear arcade** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
 hall. Once the monk clears the tunnel, he hears “Follow the light.”
+The tunnel vanishes, leaving eight walkable rows behind the monk.
+The rear arcade connects to both galleries and shares the moving floor.
 The cathedral is 35 tiles wide with its original depth and ceiling height.
 Six straight rows of pillars run toward the altar.
 Twelve lights guide the monk through the cathedral. A rising three-note
@@ -16,7 +18,8 @@ both row and column, so the monk must turn at least once on every leg.
 A glint points toward a light hidden behind a pillar or out of view. Each light
 stops held movement. Release and press again to continue.
 The floor changes every second by default. Press C or Z to switch
-between one and two seconds. Each free stone has a 65% chance of being up.
+between one and two seconds without restarting the current cycle.
+Each free stone has a 65% chance of being up.
 Black vertical seams separate the exposed sides of the stones.
 The illuminated stone stays raised and still until the light moves on.
 Pillars stay fixed. The monk's stone and both ends of a step stay safe.
@@ -40,7 +43,7 @@ Mode resets all progress and starts another hard attempt in the tunnel.
 The pause menu offers “restart journey” in normal mode and “exit hard mode”
 to start a normal journey during a hard attempt.
 
-**Next decision** — Do the ripples leave the ending choices easy to read?
+**Next decision** — Does the new rear arcade feel like part of the cathedral?
 
 ## How we iterate
 
@@ -68,6 +71,7 @@ Double-click `Play Forsaken.command` in Finder to play the current cartridge.
 ## The cathedral walk
 
 A low tunnel hides the height of the nave until the monk
-crosses the threshold. The entrance closes behind him and a drone gives way
-to an organ hymn. He hears “Follow the light.” The rose window shines above the altar.
+crosses the threshold. The tunnel vanishes behind him, revealing the rear
+arcade. A drone gives way to an organ hymn. He hears “Follow the light.”
+The rose window shines above the altar.
 At the altar he lifts his gaze and hears “Welcome home, my child.”

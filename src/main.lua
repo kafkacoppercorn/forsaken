@@ -44,8 +44,6 @@ end
 
 function toggle_speed()
   floor_period=floor_period==60 and 30 or 60
-  -- Give the player a full interval before the next change.
-  floor_clock=1
   speed_notice=30
   changed=true
 end
@@ -126,8 +124,12 @@ function _update()
     return
   end
   if entered and station<#path then
-    if floor_clock==0 and floor_tick==0 then advance_floor() end
-    floor_clock=(floor_clock+1)%floor_period
+    -- Count every cycle in 60 units so toggling never erases progress.
+    if floor_clock>=60 then
+      floor_clock-=60
+      advance_floor()
+    end
+    floor_clock+=60/floor_period
   end
   move_player()
   if entered and fall==0 then look_down() end

@@ -7,8 +7,6 @@ function begin_move(key)
     local step=key==2 and 1 or -1
     vx=-sin(facing)*step
     vy=-cos(facing)*step
-    -- beyond the threshold, the receding arcade is only a view
-    if entered and py+vy>=30 and abs(px+vx-12.5)<4.5 then return end
     local tile=peek(column[flr(px+vx)]+flr(py+vy))
     if tile>=64 then
       fall=1

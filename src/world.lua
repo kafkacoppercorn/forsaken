@@ -58,7 +58,7 @@ function crossing()
   elseif goal and goal[2]>start[2] then
     checkpoint_facing=0.5
   end
-  floor_clock=1
+  floor_clock=0
   advance_floor()
 end
 
@@ -118,16 +118,29 @@ function move_floor()
 end
 
 function close_entrance()
-  -- Record only walkable floor, before the tunnel becomes scenery.
+  -- Replace the tunnel with the rear arcade before collecting its stones.
+  -- The first three rows open sideways into both galleries.
+  for y=30,38 do
+    for x=8,16 do
+      local r=abs(x-12)
+      local t=base_level(x,y)
+      if y==38 or (y>=33 and r==4) then
+        t=x%3==0 and 18 or 17
+      elseif r==3 and y%5==1 then
+        t=16
+      end
+      poke(column[x]+y,t)
+    end
+  end
   slabs={}
   grade={}
   altar_gap={}
   for x=-5,29 do
     -- Leave the altar steps and landing beyond the gap stationary.
-    for y=stair_foot,32 do
+    for y=stair_foot,37 do
       local addr=column[x]+y
       local level=peek(addr)
-      if level<16 and (y<30 or abs(x-12)>4) then
+      if level<16 then
         add(slabs,addr)
         grade[addr]=level
         if y==stair_foot then altar_gap[addr]=true end
@@ -135,16 +148,6 @@ function close_entrance()
     end
   end
   crossing()
-  -- no passage remains behind the monk
-  for y=30,38 do
-    for x=8,16 do
-      local r=abs(x-12)
-      local t=0
-      if y==38 or r==4 then t=20
-      elseif r==3 and y%5==1 then t=16 end
-      poke(column[x]+y,t)
-    end
-  end
 end
 
 function height(x,y)

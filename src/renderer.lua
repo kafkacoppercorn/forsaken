@@ -202,7 +202,7 @@ function view()
       end
       if not edge then
         local plane=y+offset
-        if plane%5==2 and plane>=7 and plane<=27 then
+        if plane%5==2 and plane>=7 and (plane<=27 or (entered and abs(x-12)<=2)) then
           top=rib(col,px+d*rx,s,eye,top)
         elseif not entered and plane==30 and x>=11 and x<=13 then
           local cut=flr(horizon+(eye-1.55)*s)
@@ -211,19 +211,7 @@ function view()
         end
       end
     until tile>=16
-    if tile==20 then
-      -- the south end dissolves into the same blue as the distance
-      if bottom>top then
-        rectfill(col,top,col,bottom-1,1)
-        local h=horizon-22
-        if top<h then
-          rectfill(col,top,col,h,3)
-          fillp(0xa5a5)
-          rectfill(col,max(top,h-6),col,min(bottom-1,h+6),0x31)
-          fillp()
-        end
-      end
-    elseif tile==19 and (cy>=30 or edge or y>30) then
+    if tile==19 and (cy>=30 or edge or y>30) then
       local hit=edge and py+d*ry or px+d*rx
       local u=32+flr((hit%4)*16)
       local head=flr(horizon+(eye-1.55)*s)
