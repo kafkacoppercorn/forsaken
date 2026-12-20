@@ -26,17 +26,9 @@ function new_journey(hard)
 end
 
 function ending_choices()
-  -- Leave a ring of white between the sun and its twelve rays.
-  for i=0,11 do
-    local a=(i+0.5)/12
-    local x,y=cos(a),sin(a)
-    line(64.5+x*8,36.5+y*8,64.5+x*11,36.5+y*11,9)
-  end
-  circfill(64,36,6,9)
-  circfill(64,36,5,10)
-  print(chr(142).." restart",40,55,1)
-  print(chr(151).." hard mode",40,69,1)
-  print("no checkpoints",36,81,5)
+  print(chr(142).." restart",40,46,1)
+  print(chr(151).." hard mode",40,70,1)
+  print("no checkpoints",36,77,5)
 end
 
 function toggle_speed()
