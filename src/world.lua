@@ -89,7 +89,9 @@ function roll_floor()
     if level>=64 then level-=128 end
     local drop=grade[addr]-level
     local target=0
-    if lit_stone and addr!=lit_stone and addr!=a and addr!=b and rnd()<0.35 then
+    if station<#path and altar_gap[addr] then
+      target=6
+    elseif lit_stone and addr!=lit_stone and addr!=a and addr!=b and rnd()<0.35 then
       target=6
     end
     -- Only animate stones that actually change height.
@@ -118,6 +120,7 @@ function close_entrance()
   -- Record only walkable floor, before the tunnel becomes scenery.
   slabs={}
   grade={}
+  altar_gap={}
   for x=-5,29 do
     for y=2,32 do
       local addr=column[x]+y
@@ -125,6 +128,8 @@ function close_entrance()
       if level<16 and (y<30 or abs(x-12)>4) then
         add(slabs,addr)
         grade[addr]=level
+        -- Span both galleries one row beyond the last light.
+        if y==9 then altar_gap[addr]=true end
       end
     end
   end

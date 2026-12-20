@@ -2,7 +2,7 @@
 
 ## Where we are
 
-**Prototype 41 — Bells of light** starts against the back wall, facing the
+**Prototype 42 — The altar crossing** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
@@ -22,8 +22,9 @@ Pillars stay fixed. The monk's stone and both ends of a step stay safe.
 Tap X in the cathedral to glance down at the next stone, or hold X to
 keep looking down while walking. The floor keeps moving.
 A fall returns the monk to the last light or the nave entrance.
-The altar can be approached early, but only the final light raises the
-whole floor and unlocks the ending.
+A sunken row cuts off the altar from wall to wall, including both outer
+galleries. Reaching the twelfth light raises the entire floor and opens
+the way to the altar.
 Select “floor: timed” in the pause menu to change the pattern on each
 step or turn instead. Select “floor: steps” to switch back.
 On the first landing in the nave, the rose window flares white and gold
@@ -33,7 +34,7 @@ At the altar, his gaze slowly rises past the rose window toward the vaulted ceil
 as the screen fades to white over six seconds.
 Z restarts the journey.
 
-**Next decision** — Does the chime sound uplifting alongside the organ?
+**Next decision** — Is it clear when the final light opens the crossing?
 
 ## How we iterate
 
