@@ -21,6 +21,8 @@ Offer creative ideas when invited. Otherwise, save them for **Where we wander** 
 5. Launch the game for the director to playtest.
 6. Keep, revise, or revert the change.
 
+- Build only the agreed change. Preserve everything else unless a related adjustment is necessary. Save additional creative ideas for discussion.
+- After launching a prototype, briefly describe what changed and leave the director to playtest. Wait for feedback before starting another prototype.
 - Keep replies brief and ask one creative question at a time.
 - Read **Where we are** and **Where we wander** in `GAME.md` when resuming work.
 - Whenever you update **Where we are**, also update **Where we wander**. Write one short creative suggestion or open question inspired by the current prototype. Its purpose is to spark the director’s imagination when they return to the project.
