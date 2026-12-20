@@ -42,23 +42,33 @@ Offer creative ideas when invited. Otherwise, save them for **Where we wander** 
 
 ## Working with prototypes
 - Use local Git for the prototype history and rollback.
-- When the director asks to revert a game change, restore the requested behavior in the next numbered prototype. Preserve all earlier commits and entries in `PROTOTYPES.md`, including rejected experiments. Describe what was reverted in the new entry.
+- When the director asks to revert a game change, restore the requested behavior in the next numbered prototype. Preserve all earlier commits, including rejected experiments.
+- Every commit that changes the game in any way creates a new prototype, even for a small fix. Determine the next sequential number from Git history and use `Prototype NN: Short title` as the Git commit subject. Documentation-only commits do not get a prototype number.
 - Use the Git commit body to preserve the director’s creative reasoning, playtest observations and reasons for reverting changes when they emerge naturally in conversation. Never ask for justification or invent reasoning. Omit the body when there is nothing meaningful to add.
-- Every commit that changes the game in any way creates a new prototype, even for a small fix. Assign the next sequential number and use `Prototype NN: Short title` as the Git commit subject. Match the number and title in `PROTOTYPES.md`. Documentation-only commits do not get a prototype number.
-- When adding a prototype, read only the last entry in `PROTOTYPES.md` (`tail -n 4 PROTOTYPES.md`) to check numbering and format.
-- For every new prototype, append `## Prototype NN — Short title` to `PROTOTYPES.md`, followed by a blank line and one short paragraph describing what changed. Include the entry in the prototype commit.
 
 ## Prepare for release
-Start only when the director says the game is finished and asks to prepare it for release.
+Start only when the director says the game is finished and asks to prepare it for release. Complete each step in order.
 
-1. Show the cover art to the director and revise it based on their feedback until they are satisfied. Proceed to the remaining steps only after the director explicitly approves the cover art.
-2. Ask the director to choose a title font from [Google Fonts](https://fonts.google.com/). Wait for their choice before exporting. Use that font for the centered game title at the top of the master HTML page, above the prototype dropdown.
-3. Save the approved cover as a PICO-8 cartridge label in `art/cover.p8` or use another labeled .p8 file. Run `scripts/finalize/finalize --cover art/cover.p8 --font "Family Name"` with the actual path and exact Google Fonts family name. Use `--pico8 PATH` if the executable is elsewhere.
-4. Share `build/release/index.html` with the director. The script keeps prior outputs in `build/previous-*/`.
+1. **Cover art** — Create and present the cover art to the director. Iterate based on their feedback until they explicitly approve it. Save the approved artwork as a PICO-8 cartridge label in `art/cover.p8`.
 
-The script matches every entry in `PROTOTYPES.md` to a numbered commit on HEAD, exports each cart in its own folder and applies the approved label to temporary copies only. The shared page lists prototypes in order, selects the final game by default and matches the dropdown to the player width. Changing selections stops the old game, collapses **Description**, updates its paragraph verbatim and loads the new game underneath.
+2. **Title font** — Ask the director whether they want to choose a font from [Google Fonts](https://fonts.google.com/) or provide their own font file. Wait for their choice before continuing.
+   - If they choose Google Fonts, download the selected font and its license from the official Google Fonts repository.
+   - If they provide their own font, use the supplied file and preserve any accompanying license.
+   - Save the font and license in `art/fonts/`. Use a single font file in `.woff2`, `.woff`, `.ttf` or `.otf` format.
 
-For another game, copy the entire `scripts/finalize/` folder to the same path, including both design templates. Use Python 3.8+, Git, tar and PICO-8. Start `PROTOTYPES.md` with `# Game title prototypes`, follow the numbering conventions above and keep one playable .p8 file at the repository root in each prototype commit. Its filename can change.
+3. **Prototype retrospective** — Generate `PROTOTYPES.md` from the complete Git history. Review each numbered prototype commit, its message and the actual changes it introduced. Write the document as a cohesive retrospective with a consistent voice throughout.
+   - Begin with `# Game title prototypes`.
+   - Give each prototype a heading in the format `## Prototype NN — Short title`, matching its Git commit subject.
+   - Follow each heading with a blank line and one short, thoughtfully written paragraph describing what changed.
+   - Keep the prose concise, evocative and accessible. Focus on the experience of playing the game. Leave the reasoning behind decisions in Git.
+   - Include every numbered prototype in chronological order, including rejected experiments.
+   - Present the document to the director for review. If they are dissatisfied, ask what they would like changed about the writing and revise accordingly. Continue until the director explicitly approves the document.
+
+4. **Build release** — Run `scripts/finalize/finalize`.
+
+5. **Present release** — Share `build/release/index.html` with the director.
+
+The release script reads the game title from `GAME.md`, matches each entry in `PROTOTYPES.md` to a numbered commit in Git and exports each cartridge into its own folder. It uses `art/cover.p8` as the cover and embeds the local title font from `art/fonts/` into the release. The master HTML page displays the centered game title above the prototype dropdown, with a collapsible description and the playable game underneath. The entire release works offline. Previous releases are preserved in `build/previous-*/`.
 
 ## Files
 - `forsaken.p8` loads the Lua files. Preserve its voice, graphics, map and music data.
