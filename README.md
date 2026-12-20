@@ -1,6 +1,6 @@
 # Forsaken
 
-*“Follow the light.”*
+> “Follow the light.”
 
 A monk is trying to find his way back to God. Beyond a tunnel of tangled vines, twelve lights lead him through a cathedral whose floor rises and falls. The stone beneath his feet will hold. The next one might disappear before he takes a step.
 
@@ -22,7 +22,7 @@ A monk is trying to find his way back to God. Beyond a tunnel of tangled vines, 
 | ↑ / ↓ | Step forward or backward. Hold to keep walking. |
 | ← / → | Turn a quarter turn in the cathedral. |
 | X | Glance down at the next stone. Hold to keep looking down. |
-| C or Z | Switch the floor between one-second and two-second intervals. |
+| Z | Switch the floor between one-second and two-second intervals. |
 
 ## How to play
 
