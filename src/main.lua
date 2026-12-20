@@ -40,7 +40,14 @@ function _update()
   if fall>0 then
     fall+=1
     if fall>30 then
-      reset_view()
+      local start=path[station]
+      px,py=start[1]+0.5,start[2]+0.5
+      phase,fall,horizon=0,0,77
+      queued=nil
+      pause_step=true
+      facing=checkpoint_facing
+      music(3,380)
+      changed=true
     elseif fall<=18 then
       px+=mx/8
       py+=my/8
@@ -66,7 +73,7 @@ function _update()
     end
     return
   end
-  if timed_floor and entered then
+  if timed_floor and entered and station<#path then
     if floor_clock==0 and floor_tick==0 then advance_floor() end
     floor_clock=(floor_clock+1)%60
   end
@@ -77,7 +84,7 @@ function _update()
     changed=true
   end
   -- face the altar on the final landing
-  if phase==0 and py<=5.5 and abs(px-12.5)<=1 and facing==0 then
+  if station==#path and phase==0 and py<=5.5 and abs(px-12.5)<=1 and facing==0 then
     home=true
     ending_horizon=horizon
     start_ending()

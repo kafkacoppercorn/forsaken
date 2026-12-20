@@ -39,6 +39,10 @@ function move_player()
     move_floor()
     if not timed_floor and phase==0 then return end
   end
+  if pause_step then
+    if not held[2] and not held[3] then pause_step=false end
+    if queued and queued>=2 then queued=nil end
+  end
   if phase==0 then
     local key=queued
     queued=nil
@@ -47,7 +51,7 @@ function move_player()
         if held[i] then key=i break end
       end
     end
-    if key then begin_move(key) end
+    if key and (key<2 or not pause_step) then begin_move(key) end
   end
   if phase>0 then
     local t=phase/frames
@@ -62,8 +66,13 @@ function move_player()
     facing=(froma+ma*t*t*(3-2*t))%1
     changed=true
     phase=phase==frames and 0 or phase+1
-    if not timed_floor and phase==0 and ma==0 and entered and max(py,fromy)>=9 then
-      advance_floor()
+    if phase==0 and ma==0 and entered and fall==0 then
+      if reach_light() then
+        pause_step=true
+        queued=nil
+      elseif not timed_floor and station<#path and fromy<30 then
+        advance_floor()
+      end
     end
   end
 end

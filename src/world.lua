@@ -5,11 +5,12 @@ function base_level(x,y)
 end
 
 function build()
-  slabs={}
+  -- Each pair of lights defines a crossing. The last opens the chancel.
+  path={{12,29},{12,24},{4,24},{4,18},{4,10},{12,10},
+    {12,18},{16,18},{16,24},{20,24},{20,16},{20,10},{12,10}}
+  station=1
   floor_clock=0
   floor_tick=0
-  -- The first crossing lines up with the aisle after the approach step.
-  floor_beat=1
   -- store north-south runs across map ram to avoid shared sprite rows
   for y=1,38 do
     for x=1,23 do
@@ -33,11 +34,55 @@ function build()
         t=16
       end
       mset(y,x,t)
-      if t<16 and y>=9 and y<=27 and y%2==1 then
-        local row=(27-y)/2
-        add(slabs,{x=x,y=y,base=t,group=(x+flr(row/2))%3,drop=0})
+    end
+  end
+  pause_step=false
+end
+
+function crossing()
+  local start=path[station]
+  local goal=path[station+1]
+  local across=goal and goal[2]==start[2]
+  checkpoint_facing=0
+  if across then
+    checkpoint_facing=goal[1]>start[1] and 0.25 or 0.75
+  elseif goal and goal[2]>start[2] then
+    checkpoint_facing=0.5
+  end
+  -- Rotate the moving bands for crossings between the galleries.
+  -- Keep the previous drops so the stones settle into the new pattern.
+  slabs={}
+  for y=9,27 do
+    for x=2,22 do
+      local tile=mget(y,x)
+      if tile<16 or tile>=64 then
+        local along,side=y,x
+        if across then along,side=x,y end
+        local group=-1
+        if y==9 then
+          group=goal and -2 or -1
+        elseif goal and along%2==1 then
+          group=(side+flr(abs(along-(across and start[1] or start[2]))/4))%3
+        end
+        local base=base_level(x,y)
+        local drop=tile>=64 and base+128-tile or 0
+        if group!=-1 or drop>0 then
+          add(slabs,{x=x,y=y,base=base,group=group,drop=drop})
+        end
       end
     end
+  end
+  floor_clock=1
+  floor_beat=((across and start[2] or start[1])+2)%3
+  advance_floor()
+end
+
+function reach_light()
+  local goal=path[station+1]
+  if goal and flr(px)==goal[1] and flr(py)==goal[2] then
+    station+=1
+    crossing()
+    return true
   end
 end
 
@@ -58,7 +103,7 @@ function move_floor()
           or (slab.x==flr(fromx+mx) and slab.y==flr(fromy+my))
       end
       slab.start=slab.drop
-      slab.target=(occupied or slab.group==floor_beat) and 0 or 6
+      slab.target=(occupied or slab.group==-1 or slab.group==floor_beat) and 0 or 6
     end
     slab.drop=slab.start+(slab.target-slab.start)*t
     -- High map values mark gaps and encode the visible sunken height.
@@ -70,6 +115,7 @@ function move_floor()
 end
 
 function close_entrance()
+  crossing()
   -- no passage remains behind the monk
   for y=30,38 do
     for x=8,16 do

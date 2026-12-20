@@ -104,11 +104,31 @@ function window_light(x,y)
   clip()
 end
 
+-- A translucent shaft and a bright pool on the destination stone.
+function shaft(col,u,s,foot,top)
+  local r=abs(u)
+  if r>0.48 or foot<top then return end
+  local h=s*sqrt(0.24-r*r)*0.32
+  fillp(r<0.17 and 0xa5a5.8 or 0x7bde.8)
+  rectfill(col,top,col,foot,r<0.3 and 10 or 9)
+  fillp()
+  if r<0.035 then rectfill(col,top,col,foot,10) end
+  rectfill(col,max(top,foot-h),col,foot+h,r<0.28 and 7 or 10)
+end
+
 function view()
   candles_in_view=false
   local light_x,light_y
   local fx,fy=-sin(facing),-cos(facing)
   local eye=eye_height()
+  local goal=entered and path[station+1]
+  local depth,lateral,scale,foot_y
+  if goal then
+    local dx,dy=goal[1]+0.5-px,goal[2]+0.5-py
+    depth,lateral=dx*fx+dy*fy,dy*fx-dx*fy
+    scale=64/max(0.25,depth)
+    foot_y=horizon+(eye-base_level(goal[1],goal[2])/4)*scale
+  end
   local cx,cy=flr(px),flr(py)
   local here=mget(cy,cx)
   if here>=64 then here-=128 end
@@ -231,8 +251,19 @@ function view()
         clip()
       end
     end
+    if goal and depth>0 and depth<d then
+      shaft(col,side*depth-lateral,scale,foot_y,max(0,horizon+(eye-8)*scale))
+    end
   end
   pal()
+  -- A glint at the edge guides the turn when the shaft is out of sight.
+  if goal and abs(lateral)>depth and phase==0 then
+    local x=lateral<0 and 4 or 123
+    local y=horizon-10
+    line(x-3,y,x+3,y,9)
+    line(x,y-5,x,y+5,10)
+    pset(x,y,7)
+  end
   if light_x then window_light(light_x,light_y) end
   if not entered then corridor_title(fx,fy,eye) end
   pal(3,129,1)

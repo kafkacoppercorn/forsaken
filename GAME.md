@@ -2,16 +2,20 @@
 
 ## Where we are
 
-**Prototype 34 — Stone seams** starts against the back wall, facing the
+**Prototype 35 — Follow the light** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
 hall. Once the monk clears the tunnel, he hears “Follow the light.”
-The floor cycles through three patterns, changing every two seconds even
-when the monk stands still. Cross on purple stones, using level rows to move
-sideways. Thin vertical seams separate the exposed faces of adjacent stones.
-A raised stone stays safe through the step and while occupied.
-Step into a gap and the monk falls into darkness, then wakes in the tunnel.
+Twelve shafts of gold appear one at a time across all nine sections of the
+nave. Follow the left gallery, double back through the center toward the
+entrance, then climb the right gallery and return to the central aisle.
+A glint at the edge of the view suggests which way to turn. Each light
+stops held movement. Release and press again to continue.
+The moving bands turn with the route and cycle every two seconds. Cross
+on purple stones. The occupied stone stays safe. A fall returns the monk
+to the last light or the nave entrance, facing the next crossing.
+The final light raises the floor to the altar.
 Select “floor: timed” in the pause
 menu to compare the step-driven version, or “floor: steps” to switch back.
 On the first landing in the nave, the rose window flares white and gold
@@ -21,7 +25,7 @@ At the altar, his gaze slowly rises past the rose window toward the vaulted ceil
 as the screen fades to white over six seconds.
 Z restarts the journey.
 
-**Next decision** — Is there enough time to read the floor and cross safely?
+**Next decision** — Can you find the next light easily when the route turns back?
 
 ## How we iterate
 
