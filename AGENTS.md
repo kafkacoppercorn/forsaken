@@ -12,6 +12,7 @@ Offer creative ideas when invited. Otherwise, save them for **Where we wander** 
 - `GAME.md` — What we are building.
 - `PROTOTYPES.md` — How we got here. Created during release preparation.
 - Git commit bodies — Why we made those decisions.
+- `README.md` — How we introduce the game to the world.
 
 ### GAME.md
 Start with the game title as a level-one heading, followed by exactly three level-two headings in this order.
@@ -75,9 +76,11 @@ Start only when the director says the game is finished and asks to prepare it fo
    - Include every numbered prototype in chronological order, including rejected experiments.
    - Present the document to the director for review. If they are dissatisfied, ask what they would like changed about the writing and revise accordingly. Continue until the director explicitly approves the document.
 
-4. **Build release** — Run `scripts/finalize/finalize`.
+4. **README** — Create `README.md` for the public repository. Give visitors a compelling introduction to the game, written in a voice that reflects its character. Include the approved cover artwork, a short description, controls, instructions for playing and a link to `PROTOTYPES.md`. Avoid unnecessary spoilers. Present the README to the director and revise it until explicitly approved.
 
-5. **Present release** — Share `build/release/index.html` with the director.
+5. **Build release** — Run `scripts/finalize/finalize`.
+
+6. **Present release** — Share `build/release/index.html` with the director.
 
 The release script reads the game title from `GAME.md`, matches each entry in `PROTOTYPES.md` to a numbered commit in Git and exports each cartridge into its own folder. It uses `art/cover.p8` as the cover and carries the font and license forward in `build/release/fonts/`. The page loads the font directly from that folder. The master HTML page displays the centered game title above the prototype dropdown, with a collapsible description and the playable game underneath. The entire release works offline. Previous releases are preserved in `build/previous-*/`.
 
