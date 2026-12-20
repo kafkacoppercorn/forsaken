@@ -8,7 +8,6 @@ import re
 import shutil
 import subprocess
 import tempfile
-import zipfile
 from urllib.parse import quote_plus
 
 SCRIPTS = Path(__file__).resolve().parent
@@ -99,12 +98,7 @@ def build(name, entries, player, label, font, stage):
                    f'{selected}>{html.escape(title)}{suffix}</option>')
   page = template.replace('@GAME@', html.escape(name)).replace('@OPTIONS@', '\n'.join(options))
   (release / 'index.html').write_text(page, encoding='utf-8')
-  package = stage / (re.sub(r'[^\w.-]+', '-', name) + '.zip')
-  with zipfile.ZipFile(package, 'w', zipfile.ZIP_DEFLATED) as archive:
-    for file in sorted(release.rglob('*')):
-      if file.is_file():
-        archive.write(file, file.relative_to(release))
-  return release, package
+  return release
 
 
 def main():
@@ -124,27 +118,21 @@ def main():
     parser.error('Set --pico8 to the PICO-8 executable.')
   BUILD.mkdir(exist_ok=True)
   with tempfile.TemporaryDirectory(dir=BUILD) as folder:
-    release, package = build(name, entries, player, label, font, Path(folder))
-    # Keep the previous pair available until both new outputs are installed.
-    previous = Path(tempfile.mkdtemp(prefix='previous-', dir=BUILD))
-    moved, installed = [], []
+    release = build(name, entries, player, label, font, Path(folder))
+    target = BUILD / 'release'
+    backup = None
+    if target.exists():
+      previous = Path(tempfile.mkdtemp(prefix='previous-', dir=BUILD))
+      backup = target.rename(previous / 'release')
     try:
-      for source in (release, package):
-        target = BUILD / source.name
-        if target.exists():
-          moved.append(target.rename(previous / source.name))
-        installed.append(source.rename(target))
+      release.rename(target)
     except OSError:
-      for target in installed:
-        target.rename(Path(folder) / target.name)
-      for backup in moved:
-        backup.rename(BUILD / backup.name)
+      if backup:
+        backup.rename(target)
       raise
-    if moved:
-      print('Previous release:', previous)
-    else:
-      previous.rmdir()
-    print(BUILD / 'release/index.html', BUILD / package.name, sep='\n')
+    if backup:
+      print('Previous release:', backup)
+    print(target / 'index.html')
 
 
 if __name__ == '__main__':
