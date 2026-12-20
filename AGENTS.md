@@ -30,6 +30,7 @@ Offer creative ideas when invited. Otherwise, save them for **Where we wander** 
 - After launching a prototype, briefly describe what changed and leave the director to playtest. Wait for feedback before starting another prototype.
 - Keep replies brief and ask one creative question at a time.
 - Read **Where we are** and **Where we wander** in `GAME.md` when resuming work.
+- When the director asks “Where do we wander?”, read the **Where we wander** section of `GAME.md` and quote it verbatim.
 - Whenever you update **Where we are**, also update **Where we wander**. Write one short creative suggestion or open question inspired by the current prototype. Its purpose is to spark the director’s imagination when they return to the project.
 - Update both sections in place. Keep **Where we started** unchanged.
 - Skip automated tests.
