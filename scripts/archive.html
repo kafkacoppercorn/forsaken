@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@GAME@ · Prototype archive</title>
+  <style>
+    * {box-sizing:border-box}
+    html {color-scheme:dark; background:#0d0b11; scrollbar-gutter:stable both-edges}
+    body {margin:0; color:#eee0c8; font:16px/1.5 system-ui,sans-serif}
+    main {width:min(512px,94%,max(320px,100svh - 160px)); margin:clamp(12px,4vh,48px) auto}
+    select {width:100%; padding:12px; font:inherit; color:#ffcf80; background:#211923; border:1px solid #866039; border-radius:4px}
+    summary {cursor:pointer; padding:10px 4px; font-size:15px}
+    summary::marker {color:#dc9a49}
+    p {margin:0 4px 16px; color:#d5c9bb}
+    :focus-visible {outline:2px solid #ffcf80; outline-offset:2px}
+    iframe {display:block; width:100%; height:auto; aspect-ratio:1; border:none; box-sizing:content-box; padding:0}
+    #player {position:relative; padding-bottom:calc(100% + 44px)}
+    #player iframe {position:absolute; inset:0; height:100%}
+    @media (pointer:coarse) {#player {padding-bottom:150%}}
+  </style>
+</head>
+<body>
+  <main>
+    <select aria-label="Choose a @GAME@ prototype">
+@OPTIONS@
+    </select>
+    <details>
+      <summary>Description</summary>
+      <p></p>
+    </details>
+    <div id="player"></div>
+  </main>
+  <script>
+    const menu = document.querySelector('select')
+    const details = document.querySelector('details')
+    const player = document.querySelector('#player')
+    function loadGame() {
+      const option = menu.selectedOptions[0]
+      player.replaceChildren()
+      details.open = false
+      details.querySelector('p').textContent = option.dataset.description
+      const frame = document.createElement('iframe')
+      frame.title = option.textContent
+      frame.allowFullscreen = true
+      frame.allow = 'autoplay; gamepad'
+      frame.src = option.value + '/game.html'
+      player.append(frame)
+    }
+    menu.addEventListener('change', loadGame)
+    loadGame()
+  </script>
+</body>
+</html>

@@ -16,10 +16,12 @@
 Start only when the director says the game is finished and asks to prepare it for release.
 
 1. Show the cover art to the director and revise it based on their feedback until they are satisfied. Proceed to the remaining steps only after the director explicitly approves the cover art.
-2. Read the full `prototypes.md` and match each entry to its playable revision in Git. Export each revision with PICO-8 as HTML, starting with Prototype 01 and ending with the final game. Keep each export and its supporting files in a separate directory.
-3. Create one master `index.html`. At the top, place a dropdown exactly as wide as the PICO-8 game window. List every prototype by number and title in chronological order, with the final game last.
-4. Directly below the dropdown, add a collapsible section labeled **Description**. Start it collapsed. Expanding it reveals the selected prototype’s paragraph verbatim from `prototypes.md`.
-5. Display the selected game below **Description**. On each selection, stop the previous game, update and collapse the description, and load the chosen export immediately. The game stays visible whether the description is open or closed.
+2. Save the approved cover as a PICO-8 cartridge label in `art/cover.p8` or use another labeled .p8 file. Run `scripts/finalize --cover art/cover.p8` with the actual path. Use `--pico8 PATH` if the executable is elsewhere.
+3. Share `build/release/index.html` and the game ZIP in `build/` with the director. The script keeps prior outputs in `build/previous-*/`.
+
+The script matches every entry in `prototypes.md` to a numbered commit on HEAD, exports each cart in its own folder and applies the approved label to temporary copies only. The shared page lists prototypes in order, selects the final game by default and matches the dropdown to the player width. Changing selections stops the old game, collapses **Description**, updates its paragraph verbatim and loads the new game underneath.
+
+For another game, copy the entire `scripts/` folder, including both design templates. Use Python 3.8+, Git, tar and PICO-8. Start `prototypes.md` with `# Game title prototypes`, follow the numbering conventions above and keep one playable .p8 file at the repository root in each prototype commit. Its filename can change.
 
 ## Files
 - `forsaken.p8` loads the Lua files. Preserve its voice, graphics, map and music data.
