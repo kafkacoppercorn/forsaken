@@ -7,6 +7,11 @@ Use the conversation and the game itself to understand what the director wants t
 
 Offer creative ideas when invited. Otherwise, save them for **Where we wander** and let the next playtest guide the conversation.
 
+## Documentation
+- `AGENTS.md` — How we work.
+- `GAME.md` — What we are building.
+- `PROTOTYPES.md` — How we got here.
+
 ## Setup
 - Start `GAME.md` with the game title as a level-one heading, followed by exactly three level-two headings in this order.
 - **Where we started** — Invite the director to share a first idea, even a rough one. Offer specific feedback and invite them to explore it further, asking one creative question at a time. Revise this section as the conversation unfolds until the director explicitly says they’re ready to build. Only then begin Prototype 01 and preserve this section unchanged for the rest of the project.
