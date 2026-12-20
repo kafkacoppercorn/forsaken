@@ -35,6 +35,12 @@ function move_player()
     held[i]=btn(i)
   end
   if floor_tick>0 then move_floor() end
+  -- Keep the hatch in view as it opens. Buffer the next step as usual.
+  if lid>0 and lid<27 then
+    lid+=1
+    changed=true
+    return
+  end
   if pause_step then
     if not held[2] and not held[3] then pause_step=false end
     if queued and queued>=2 then queued=nil end
@@ -86,7 +92,8 @@ function travel_hatch()
   if hatch<=10 then
     -- Pitch down until the stone underfoot fills the view.
     horizon-=18
-  elseif hatch==57 then
+  elseif hatch==33 then
+    lid=0
     -- Replace the skipped checkpoint for this run only. The last light
     -- still needs to be reached on foot before the altar opens.
     local goal=path[#path]
@@ -99,15 +106,15 @@ function travel_hatch()
     crossing()
     glance=0
   end
-  if hatch>=57 then
+  if hatch>=33 then
     if floor_tick>0 then move_floor() end
-    local t=min(1,(hatch-57)/36)
+    local t=min(1,(hatch-33)/36)
     lift=12*t*(1-t)
     horizon=77-48*(1-t)
-    if hatch>=93 then
+    if hatch>=69 then
       -- Absorb the landing, then wait for a fresh step.
-      lift=-0.14*sin((99-hatch)/12)
-      if hatch==99 then
+      lift=-0.14*sin((75-hatch)/12)
+      if hatch==75 then
         hatch=0
         pause_step=true
       end

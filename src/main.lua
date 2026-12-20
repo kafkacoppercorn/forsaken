@@ -5,6 +5,7 @@ function reset_view()
   phase=0
   fall=0
   hatch=0
+  lid=0
   lift=0
   light_frame=nil
   queued=nil
@@ -153,12 +154,18 @@ function _update()
   move_player()
   if entered and fall==0 then
     look_down()
-    if not hard_mode and phase==0 and px==15.5 and py==37.5
-      and station<#path and btn(5) then
-      hatch=1
-      queued=nil
-      speed_notice=0
+    if phase==0 and not hard_mode and station<#path then
+      if lid==0 and px==14.5 and py==37.5 and facing==0.25 and btn(5) then
+        lid=1
+        glance=36
+        changed=true
+      elseif lid==27 and px==15.5 and py==37.5 then
+        hatch=1
+        queued=nil
+        speed_notice=0
+      end
     end
+    if station==#path then lid=0 end
   end
   if entered and phase==0 and not light_frame then light_frame=0 end
   if light_frame and light_frame<72 then
@@ -178,15 +185,15 @@ function _draw()
   if changed then
     if fall>=18 then
       cls(8)
-    elseif hatch>=11 and hatch<57 then
+    elseif hatch>=11 and hatch<33 then
       draw_hatch()
     elseif ending_frame>=fade_frames then
       cls(7)
       if ending_frame>=choice_frame then ending_choices() end
     else
       view()
-      if hatch>=57 and hatch<64 then
-        local edge=63-(hatch-57)*10
+      if hatch>=33 and hatch<40 then
+        local edge=63-(hatch-33)*10
         rectfill(0,0,127,edge,0)
         rectfill(0,127-edge,127,127,0)
         rectfill(0,0,edge,127,0)

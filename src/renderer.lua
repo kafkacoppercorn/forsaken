@@ -118,45 +118,45 @@ function shaft(col,u,s,foot,top)
   return true
 end
 
--- A pair of iron-bound panels slides apart beneath the monk.
-function draw_hatch()
-  if hatch>=53 then
-    cls(0)
-    return
+-- Project the sliding doors onto the stone one pace ahead.
+function hatch_doors()
+  local open=mid(0,(lid-7)/20,1)
+  for row=30,min(87,127-horizon) do
+    local depth=44.16/row
+    local w=flr(30/depth)
+    local gap=flr(w*open)
+    local y=horizon+row
+    line(63-w,y,64+w,y,0)
+    if row==30 or row==87 then
+      line(63-w,y,64+w,y,5)
+    else
+      for side=-1,1,2 do
+        local x=side<0 and 63 or 64
+        if gap<w then
+          local band=abs(abs(depth-1)-0.29)
+          local c=band<0.04 and 1 or (flr(depth*80)%8==0 and 2 or 4)
+          line(x+side*gap,y,x+side*w,y,c)
+        end
+        pset(x+side*w,y,5)
+      end
+    end
   end
-  cls(2)
-  local fall_time=max(0,hatch-35)
-  local zoom=flr(fall_time*fall_time/3)
-  local r=min(49,22+(hatch-11)*3)+zoom
-  local gap=min(r,flr(max(0,hatch-21)*3.5)+zoom)
-  rectfill(63-r,63-r,64+r,64+r,0)
+  if open<0.8 then
+    for side=-1,1,2 do
+      circ(64+side*(5+30*open),horizon+44,2,9)
+    end
+  end
+end
+
+function draw_hatch()
+  cls(0)
+  if hatch>=29 then return end
+  local r=49+flr((hatch-11)^2/3)
   rect(62-r,62-r,65+r,65+r,1)
   rect(61-r,61-r,66+r,66+r,5)
-  if gap>0 then
-    local inset=max(0,64-gap)
-    clip(inset,0,128-inset*2,128)
-    for i=1,4 do
-      local w=flr(r*i/5)
-      rect(63-w,63-w,64+w,64+w,i==4 and 5 or 1)
-    end
-    clip()
-  end
-  if gap>=r then return end
-  for side=-1,1,2 do
-    local x=side<0 and 63-gap or 64+gap
-    local edge=side<0 and 64-r or 63+r
-    rectfill(x,64-r,edge,63+r,4)
-    for y=65-r,62+r,9 do
-      line(x,y,edge,y,2)
-    end
-    for y in all({64-r+7,56+r}) do
-      rectfill(x,y-2,edge,y+2,1)
-      line(x,y-2,edge,y-2,5)
-    end
-    if r-gap>10 then
-      circ(x+side*6,64,3,9)
-      pset(x+side*6,61,10)
-    end
+  for i=1,4 do
+    local w=flr(r*i/5)
+    rect(63-w,63-w,64+w,64+w,i==4 and 5 or 1)
   end
 end
 
@@ -219,7 +219,7 @@ function view()
       elseif d<4 or tile!=level then
         local floor=flr(horizon+(eye-level*0.25)*s)
         if floor<bottom then
-          local gap=peek(column[oldx]+oldy)>=64
+          local gap=peek(column[oldx]+oldy)>=64 or (lid>0 and oldx==15 and oldy==37)
           rectfill(col,floor,col,bottom-1,gap and 0 or 2)
           if d<14 and floor+1<bottom then pset(col,floor,0) end
           bottom=floor
@@ -299,6 +299,7 @@ function view()
     line(x,y-5,x,y+5,10)
     pset(x,y,7)
   end
+  if lid>0 and px==14.5 and py==37.5 and facing==0.25 then hatch_doors() end
   if light_x then window_light(light_x,light_y) end
   if not entered then corridor_title(fx,fy,eye) end
   pal(3,129,1)
