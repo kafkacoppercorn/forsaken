@@ -37,8 +37,6 @@ function build()
         t=18
       elseif (r==3 or r==7 or r==13) and y%5==1 and y<30 then
         t=16
-      elseif r==9 and (y==9 or y==24) then
-        t=16
       end
       poke(column[x]+y,t)
     end

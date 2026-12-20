@@ -2,13 +2,14 @@
 
 ## Where we are
 
-**Prototype 44 — Quickening** starts against the back wall, facing the
+**Prototype 45 — Straight arcades** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
 hall. Once the monk clears the tunnel, he hears “Follow the light.”
 The cathedral is 35 tiles wide with its original depth and ceiling height.
-A new arcade on each side opens onto a walkable outer gallery.
+Six straight rows of pillars run toward the altar. The four former pillar
+locations beside lights 2, 4, 9 and 11 are now moving floor stones.
 Twelve lights guide the monk through the cathedral. A rising three-note
 chime rings over the organ each time the monk reaches a new light.
 Follow the left gallery, double back through the center toward the
@@ -35,7 +36,7 @@ At the altar, his gaze slowly rises past the rose window toward the vaulted ceil
 as the screen fades to white over six seconds.
 Select “restart journey” in the pause menu, or press C or Z at the ending.
 
-**Next decision** — Does the one-second rhythm leave enough time to react?
+**Next decision** — Are the side aisles easier to navigate with the four pillars gone?
 
 ## How we iterate
 
