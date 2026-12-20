@@ -19,7 +19,7 @@ end
 
 function new_journey(hard)
   hard_mode=hard
-  menuitem(2,hard and "exit hard mode" or "restart journey",function()
+  menuitem(1,hard and "exit hard mode" or "restart journey",function()
     new_journey(false)
   end)
   reset_view()
@@ -35,14 +35,7 @@ function ending_choices()
   print("no checkpoints",36,81,5)
 end
 
-function toggle_floor()
-  timed_floor=not timed_floor
-  floor_clock=0
-  menuitem(1,timed_floor and "floor: timed" or "floor: steps",toggle_floor)
-end
-
 function toggle_speed()
-  if not timed_floor then toggle_floor() end
   floor_period=floor_period==60 and 30 or 60
   -- Give the player a full interval before the next change.
   floor_clock=1
@@ -54,7 +47,6 @@ function _init()
   fade_frames=180
   choice_frame=fade_frames+30
   floor_period=30
-  toggle_floor()
   load_voices()
   held={}
   build()
@@ -121,7 +113,7 @@ function _update()
     if ending_frame<=fade_frames or ending_frame==choice_frame then changed=true end
     return
   end
-  if timed_floor and entered and station<#path then
+  if entered and station<#path then
     if floor_clock==0 and floor_tick==0 then advance_floor() end
     floor_clock=(floor_clock+1)%floor_period
   end

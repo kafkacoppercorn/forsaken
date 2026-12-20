@@ -2,7 +2,7 @@
 
 ## Where we are
 
-**Prototype 47 — One stretch** starts against the back wall, facing the
+**Prototype 48 — Timed floor** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
@@ -25,9 +25,6 @@ keep looking down while walking. The floor keeps moving.
 In normal mode a fall returns the monk to the last light or the nave entrance.
 The last flat row before the altar stairs stays down from wall to wall
 until the twelfth light raises the floor. The stairs and landing stay still.
-Select “floor: timed” in the pause menu to change the pattern on each
-step or turn instead. Select “floor: steps” to switch back. Pressing C or Z
-in step mode resumes timed play at the alternate speed.
 On the first landing in the nave, the rose window flares white and gold
 with the voice, then dims back to stained glass.
 Four large ivory candles flicker above a plain velvet altar runner.
