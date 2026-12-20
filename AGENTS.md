@@ -16,7 +16,6 @@
 - For every new prototype, append `## Prototype NN — Short title` to `PROTOTYPES.md`, followed by a blank line and one short paragraph describing what changed. Include the entry in the prototype commit.
 
 ## Prepare for release
-
 Start only when the director says the game is finished and asks to prepare it for release.
 
 1. Show the cover art to the director and revise it based on their feedback until they are satisfied. Proceed to the remaining steps only after the director explicitly approves the cover art.
