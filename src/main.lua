@@ -34,7 +34,7 @@ end
 
 function _init()
   fade_frames=180
-  floor_period=60
+  floor_period=30
   toggle_floor()
   menuitem(2,"restart journey",reset_view)
   load_voices()

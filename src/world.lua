@@ -8,8 +8,8 @@ end
 
 function build()
   -- Each pair of lights defines a crossing. The last opens the chancel.
-  path={{12,29},{12,24},{4,24},{4,18},{4,10},{12,10},
-    {12,18},{16,18},{16,24},{20,24},{20,16},{20,10},{12,10}}
+  path={{12,29},{8,22},{2,28},{-4,20},{2,14},{-3,10},{7,18},
+    {17,23},{22,28},{28,20},{22,14},{28,10},{14,13}}
   station=1
   floor_clock=0
   floor_tick=0
@@ -50,7 +50,8 @@ function crossing()
   -- Restore the destination before the new shaft of light appears.
   lit_stone=goal and column[goal[1]]+goal[2]
   if lit_stone then poke(lit_stone,grade[lit_stone]) end
-  local across=goal and goal[2]==start[2]
+  -- Face along the longer axis toward the next light on respawn.
+  local across=goal and abs(goal[1]-start[1])>abs(goal[2]-start[2])
   checkpoint_facing=0
   if across then
     checkpoint_facing=goal[1]>start[1] and 0.25 or 0.75

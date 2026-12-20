@@ -115,6 +115,7 @@ function shaft(col,u,s,foot,top)
   fillp()
   if r<0.035 then rectfill(col,top,col,foot,10) end
   rectfill(col,max(top,foot-h),col,foot+h,r<0.28 and 7 or 10)
+  return true
 end
 
 function view()
@@ -123,7 +124,7 @@ function view()
   local fx,fy=-sin(facing),-cos(facing)
   local eye=eye_height()
   local goal=entered and path[station+1]
-  local depth,lateral,scale,foot_y
+  local depth,lateral,scale,foot_y,visible
   if goal then
     local dx,dy=goal[1]+0.5-px,goal[2]+0.5-py
     depth,lateral=dx*fx+dy*fy,dy*fx-dx*fy
@@ -255,13 +256,14 @@ function view()
       end
     end
     if goal and depth>0 and depth<d then
-      shaft(col,side*depth-lateral,scale,foot_y,max(0,horizon+(eye-8)*scale))
+      visible=shaft(col,side*depth-lateral,scale,foot_y,max(0,horizon+(eye-8)*scale)) or visible
     end
   end
   pal()
-  -- A glint at the edge guides the turn when the shaft is out of sight.
-  if goal and abs(lateral)>depth and phase==0 then
+  -- Keep the glint on the bearing of a light hidden behind a pier.
+  if goal and not visible and phase==0 then
     local x=lateral<0 and 4 or 123
+    if depth>0 then x=mid(4,64+lateral*scale,123) end
     local y=horizon-10
     line(x-3,y,x+3,y,9)
     line(x,y-5,x,y+5,10)

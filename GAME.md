@@ -2,21 +2,20 @@
 
 ## Where we are
 
-**Prototype 45 — Straight arcades** starts against the back wall, facing the
+**Prototype 46 — Turning paths** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
 hall. Once the monk clears the tunnel, he hears “Follow the light.”
 The cathedral is 35 tiles wide with its original depth and ceiling height.
-Six straight rows of pillars run toward the altar. The four former pillar
-locations beside lights 2, 4, 9 and 11 are now moving floor stones.
+Six straight rows of pillars run toward the altar.
 Twelve lights guide the monk through the cathedral. A rising three-note
 chime rings over the organ each time the monk reaches a new light.
-Follow the left gallery, double back through the center toward the
-entrance, then climb the right gallery and return to the central aisle.
-A glint at the edge of the view suggests which way to turn. Each light
+The fixed route winds through both outer galleries. Each new light changes
+both row and column, so the monk must turn at least once on every leg.
+A glint points toward a light hidden behind a pillar or out of view. Each light
 stops held movement. Release and press again to continue.
-The floor changes every two seconds by default. Press C or Z to switch
+The floor changes every second by default. Press C or Z to switch
 between one and two seconds. Each free stone has a 65% chance of being up.
 Black vertical seams separate the exposed sides of the stones.
 The illuminated stone stays raised and still until the light moves on.
@@ -36,7 +35,7 @@ At the altar, his gaze slowly rises past the rose window toward the vaulted ceil
 as the screen fades to white over six seconds.
 Select “restart journey” in the pause menu, or press C or Z at the ending.
 
-**Next decision** — Are the side aisles easier to navigate with the four pillars gone?
+**Next decision** — Can you find the next light and plan a turn at the faster pace?
 
 ## How we iterate
 
