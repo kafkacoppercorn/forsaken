@@ -1,8 +1,8 @@
 # Forsaken
 
-> ☀️ *Follow the light.* ☀️
+> ☀️ *Follow the light* ☀️
 
-A monk is trying to find his way back to God. Beyond a tunnel of tangled vines, twelve lights lead him through a cathedral whose floor rises and falls. The stone beneath his feet will hold. The next one might disappear before he takes a step.
+Beyond the tangle of vines, an organ plays to an empty hall. High above, a rose of colored glass catches the light. Somewhere in the music, a voice you almost remember.
 
 <table>
   <tr>
