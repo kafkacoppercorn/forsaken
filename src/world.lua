@@ -118,7 +118,7 @@ function move_floor()
 end
 
 function close_entrance()
-  -- Replace the tunnel with the rear arcade before collecting its stones.
+  -- Replace the tunnel with the rear arcade.
   -- The first three rows open sideways into both galleries.
   for y=30,38 do
     for x=8,16 do
@@ -141,8 +141,10 @@ function close_entrance()
       local addr=column[x]+y
       local level=peek(addr)
       if level<16 then
-        add(slabs,addr)
+        -- Keep the landing's grade for respawns, but never roll it or the alcove.
         grade[addr]=level
+        local resting=(y>=30 and abs(x-12)<=4) or (y==29 and x==12)
+        if not resting then add(slabs,addr) end
         if y==stair_foot then altar_gap[addr]=true end
       end
     end
