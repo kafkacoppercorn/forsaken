@@ -8,10 +8,12 @@
 - Let the director playtest. Skip automated tests. Use the director’s feedback to decide together whether to keep, revise, or revert the change.
 - Launch the game with the PICO-8 command below only after a local commit changes game code, such as Lua in `src/` or the cartridge. Skip launches for all other commits, including documentation, tooling, and release changes.
 - Revise `GAME.md` in place when the direction changes. Commit each prototype to local Git.
+- Use Git for the prototype history and rollback.
+
+## Working with prototypes
 - Every commit that changes the game in any way creates a new prototype, even for a small fix. Assign the next sequential number and use `Prototype NN: Short title` as the Git commit subject. Match the number and title in `PROTOTYPES.md`. Documentation-only commits do not get a prototype number.
 - When adding a prototype, read only the last entry in `PROTOTYPES.md` (`tail -n 4 PROTOTYPES.md`) to check numbering and format.
 - For every new prototype, append `## Prototype NN — Short title` to `PROTOTYPES.md`, followed by a blank line and one short paragraph describing what changed. Include the entry in the prototype commit.
-- Use Git for the prototype history and rollback.
 
 ## Prepare for release
 
