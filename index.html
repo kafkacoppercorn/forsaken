@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forsaken · Prototype archive</title>
+  <style>
+    @font-face {font-family:"GameTitle"; src:url("fonts/Jacquard12-Regular.ttf"); font-display:swap}
+    * {box-sizing:border-box}
+    html {color-scheme:dark; background:#0d0b11; scrollbar-gutter:stable both-edges}
+    body {margin:0; color:#eee0c8; font:16px/1.5 system-ui,sans-serif}
+    main {width:min(512px,94%,max(320px,100svh - 240px)); margin:clamp(12px,4vh,48px) auto}
+    h1 {margin:0 0 16px; text-align:center; font:400 clamp(36px,8vw,60px)/1.1 "GameTitle", Georgia, serif; color:#ffcf80; overflow-wrap:anywhere}
+    select {width:100%; padding:12px; font:inherit; color:#ffcf80; background:#211923; border:1px solid #866039; border-radius:4px}
+    summary {cursor:pointer; padding:10px 4px; font-size:15px}
+    summary::marker {color:#dc9a49}
+    p {margin:0 4px 16px; color:#d5c9bb}
+    :focus-visible {outline:2px solid #ffcf80; outline-offset:2px}
+    iframe {display:block; width:100%; height:auto; aspect-ratio:1; border:none; box-sizing:content-box; padding:0}
+    #player {position:relative; padding-bottom:calc(100% + 44px)}
+    #player iframe {position:absolute; inset:0; height:100%}
+    @media (pointer:coarse) {#player {padding-bottom:150%}}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Forsaken</h1>
+    <select aria-label="Choose a Forsaken prototype">
+      <option value="01" data-description="The first playable gallery was a looping stone maze drawn with raycasting. Steps and turns happened instantly, with two colored landmarks to help the player find their bearings.">Prototype 01 — The Quiet Gallery</option>
+      <option value="02" data-description="The camera began moving smoothly between grid squares and rotating through each quarter turn. Players could see the passage slide by as they walked.">Prototype 02 — The Quiet Gallery in Motion</option>
+      <option value="03" data-description="A low entrance opened into a tall hall. The camera followed a three-tile ramp up one storey to a landing near the blue light.">Prototype 03 — The High Gallery</option>
+      <option value="04" data-description="The gallery grew into a cathedral with side galleries, arches and a rose window. The window gave the player a landmark high above the floor.">Prototype 04 — Cathedral of the Last Light</option>
+      <option value="05" data-description="A dark tunnel now led into the cathedral. Its low ceiling hid the scale of the hall until the player reached the opening.">Prototype 05 — The Cathedral Approach</option>
+      <option value="06" data-description="An on-screen PICO-8 button symbol invited the player to look up and see the architecture overhead.">Prototype 06 — Look Up</option>
+      <option value="07" data-description="Blue haze softened distant stonework and stained glass. Nearby arches stood out more clearly against the far end of the cathedral.">Prototype 07 — Cathedral Haze</option>
+      <option value="08" data-description="The opening tunnel gained a tense drone called “Under Stone.” Entering the cathedral brought in “Daybreak,” a four-part hymn.">Prototype 08 — Under Stone / Daybreak</option>
+      <option value="09" data-description="A synthesized voice spoke over the tunnel music. “Follow the light” gave the player a direction to pursue.">Prototype 09 — Follow the Light</option>
+      <option value="10" data-description="The doorway disappeared behind the monk as he entered the cathedral. Reaching the altar triggered a second spoken line, “Welcome home, my child.”">Prototype 10 — Homecoming</option>
+      <option value="11" data-description="The new title, Forsaken, appeared in pale gold against black. The first step revealed the tunnel behind the letters, and the monk could walk through them.">Prototype 11 — Forsaken</option>
+      <option value="12" data-description="Hand-drawn Gothic blackletter replaced the original title lettering. The word remained suspended in the corridor.">Prototype 12 — Blackletter</option>
+      <option value="13" data-description="The o tucked under the flourish of the F, and the s moved closer to the narrow r. Smaller spacing changes around the k and e balanced the second half of the title.">Prototype 13 — Blackletter spacing</option>
+      <option value="14" data-description="The gap between the a and k in Forsaken narrowed by one more pixel. This was the final spacing adjustment in the blackletter pass.">Prototype 14 — Blackletter spacing</option>
+      <option value="15" data-description="The opening voice waited until the monk had cleared the tunnel. He now heard “Follow the light” with the nave in view.">Prototype 15 — A voice in the nave</option>
+      <option value="16" data-description="Large pillar candles replaced the cross and slender tapers at the altar. Their flames flickered as the monk approached.">Prototype 16 — Altar candles</option>
+      <option value="17" data-description="Reaching the altar automatically lifted the monk’s gaze. The player could watch the view rise without pressing the look-up button.">Prototype 17 — The monk looks up</option>
+      <option value="18" data-description="The camera continued upward toward the vault as the scene faded to white. The upward motion became part of the closing sequence.">Prototype 18 — Into white</option>
+      <option value="19" data-description="The fade to white was shortened to six seconds. The camera still rose toward the vault during the fade.">Prototype 19 — Into white</option>
+      <option value="20" data-description="Twisting vines spread across the tunnel walls and ceiling. The opening passage began to look overgrown.">Prototype 20 — The root tunnel</option>
+      <option value="21" data-description="The monk now started against the back wall, facing the distant title through denser green vines. In the tunnel he could only walk forward or backward.">Prototype 21 — The green tunnel</option>
+      <option value="22" data-description="Vines spread onto the tunnel floor from both sides. A narrow strip of cracked brick remained visible down the middle.">Prototype 22 — The brick path</option>
+      <option value="23" data-description="The ceiling’s vine pattern covered the entire floor, including the last strip of brick. Greenery now surrounded the monk on all sides.">Prototype 23 — The vine tunnel</option>
+      <option value="24" data-description="The title took on a cooler palette. Dusty violet and plum colored the blackletter against the green tunnel.">Prototype 24 — Dusty violet</option>
+      <option value="25" data-description="The title shifted from violet to antique gold. The warmer lettering stood out against the foliage.">Prototype 25 — Antique gold</option>
+      <option value="26" data-description="Amber became the chosen title color after the gold experiment. The lettering kept its shape and position in the tunnel.">Prototype 26 — Amber</option>
+      <option value="27" data-description="Four crossings in the nave used alternating pillars. The changing openings turned the walk toward the altar into a timing puzzle.">Prototype 27 — Alternating pillars</option>
+      <option value="28" data-description="The nave opened up again and the pillars stayed fixed. Individual floor stones rose and sank in response to the monk’s steps.">Prototype 28 — The living floor</option>
+      <option value="29" data-description="The floor gained its own rhythm and could change while the monk stood still. A pause-menu option let players switch back to movement driven by footsteps.">Prototype 29 — The cathedral&#x27;s pulse</option>
+      <option value="30" data-description="The floor slowed to one change every two seconds. Stepping into a gap now made the monk fall and automatically restart.">Prototype 30 — The fall</option>
+      <option value="31" data-description="Purple marked walkable floor consistently, and the altar gained light to draw the eye forward. The manual look-up control was removed.">Prototype 31 — Follow the light</option>
+      <option value="32" data-description="The nave was cleared and the rose window lit up. Wall and pillar textures were anchored to fixed heights to keep the masonry steady as nearby stones sank.">Prototype 32 — The radiant rose</option>
+      <option value="33" data-description="The rose window flared when the monk first stepped onto the nave landing. The burst faded to a steadier glow and played only once.">Prototype 33 — A flash of light</option>
+      <option value="34" data-description="Vertical seams ran down the full exposed sides of the floor stones. Players could see where one stone ended and the next began as the floor shifted.">Prototype 34 — Stone seams</option>
+      <option value="35" data-description="Twelve lights led the monk through all nine sections of the nave. The crossings rotated as he followed the route from light to light.">Prototype 35 — Follow the light</option>
+      <option value="36" data-description="Two new arcades widened the nave to 35 tiles. The twelve-light route stayed intact within the larger cathedral.">Prototype 36 — Wider galleries</option>
+      <option value="37" data-description="Free stones began rising and sinking at random. The floor protected the monk throughout each step so a change mid-stride could not drop him.">Prototype 37 — Shifting stones</option>
+      <option value="38" data-description="Each checkpoint stone stayed raised from the moment its light came on. The monk could count on solid footing at his destination while approaching it.">Prototype 38 — Steady light</option>
+      <option value="39" data-description="Tapping X gave the monk a quick glance down at the next stone. Holding X kept his gaze lowered while he walked and the floor continued to move.">Prototype 39 — Watch your step</option>
+      <option value="40" data-description="The vertical seams between stones turned black. The darker lines made neighboring stone faces easier to distinguish.">Prototype 40 — Black seams</option>
+      <option value="41" data-description="Each new light rang out over the organ with three rising notes. The chime let players hear when they had reached the next light.">Prototype 41 — Bells of light</option>
+      <option value="42" data-description="A gap stretched from wall to wall before the altar. The crossing stayed closed until the monk reached the twelfth light.">Prototype 42 — The altar crossing</option>
+      <option value="43" data-description="The final gap moved to the foot of the altar stairs. The steps themselves stayed still while the floor below continued to shift.">Prototype 43 — At the foot of the stairs</option>
+      <option value="44" data-description="Pressing C or Z switched the floor between one-second and two-second intervals. Players could change the pace during the crossing.">Prototype 44 — Quickening</option>
+      <option value="45" data-description="Four isolated pillars beside lights 2, 4, 9 and 11 were removed. This opened straight paths through the arcades.">Prototype 45 — Straight arcades</option>
+      <option value="46" data-description="The floor now started at one-second intervals. The route also changed so the monk had to turn at least once between every pair of successive lights.">Prototype 46 — Turning paths</option>
+      <option value="47" data-description="The white ending offered a restart or a run through Hard Mode. In Hard Mode, the monk had to complete the crossing without checkpoints.">Prototype 47 — One stretch</option>
+      <option value="48" data-description="The step-driven floor and its pause-menu option were removed. The floor now ran on a timer throughout the puzzle, with both speeds still available.">Prototype 48 — Timed floor</option>
+      <option value="49" data-description="A golden sun appeared above the ending choices. Its twelve rays echoed the twelve lights along the route.">Prototype 49 — Golden sun</option>
+      <option value="50" data-description="The ending stayed white while the player chose how to replay. The note about playing without checkpoints moved alongside Hard Mode.">Prototype 50 — White ending</option>
+      <option value="51" data-description="The two replay choices moved closer together. Parentheses set off the checkpoint note beneath the Hard Mode choice.">Prototype 51 — Ending choices</option>
+      <option value="52" data-description="A deep two-part laugh accompanied the monk’s fall. The second “ha” dropped in pitch and echoed as the screen went dark.">Prototype 52 — Laughter in the dark</option>
+      <option value="53" data-description="A third, lower laugh extended the descending sequence. Its echo lingered longer in the darkness after the fall.">Prototype 53 — Three laughs</option>
+      <option value="54" data-description="Stepping into a gap now faded the view to red. The color change marked the fall before the monk returned to the cathedral.">Prototype 54 — Fade to red</option>
+      <option value="55" data-description="Continuous yellow ripples spread behind the ending choices. The background stayed in motion while the player decided how to replay.">Prototype 55 — Golden ripples</option>
+      <option value="56" data-description="Changing speed preserved progress through the current floor cycle. The rear arcade also opened up, leaving eight walkable rows behind the monk once the tunnel vanished.">Prototype 56 — Rear arcade</option>
+      <option value="57" data-description="The entrance landing and rear alcove stayed solid while the rest of the floor shifted. The monk could pause there before heading into either gallery.">Prototype 57 — Quiet alcove</option>
+      <option value="58" data-description="Switching floor speed briefly displayed a play or fast-forward symbol. Players could see which pace they had selected.">Prototype 58 — Speed symbols</option>
+      <option value="59" data-description="In normal mode, looking down with X on the corner stone at (15,37) opened a hidden hatch and immediately dropped the monk through it. He shot up beside light 12, facing it, and gained a new checkpoint.">Prototype 59 — The hidden hatch</option>
+      <option value="60" data-description="The hatch now opened when the monk stood one stone west at (14,37), faced east and looked down with X. He could inspect the opening before stepping into it to take the shortcut to light 12." selected>Prototype 60 — The next stone (Final)</option>
+    </select>
+    <details>
+      <summary>Description</summary>
+      <p></p>
+    </details>
+    <div id="player"></div>
+  </main>
+  <script>
+    const menu = document.querySelector('select')
+    const details = document.querySelector('details')
+    const player = document.querySelector('#player')
+    function loadGame() {
+      const option = menu.selectedOptions[0]
+      player.replaceChildren()
+      details.open = false
+      details.querySelector('p').textContent = option.dataset.description
+      const frame = document.createElement('iframe')
+      frame.title = option.textContent
+      frame.allowFullscreen = true
+      frame.allow = 'autoplay; gamepad'
+      frame.src = option.value + '/game.html'
+      player.append(frame)
+    }
+    menu.addEventListener('change', loadGame)
+    loadGame()
+  </script>
+</body>
+</html>
