@@ -15,7 +15,7 @@ Offer creative ideas when invited. Otherwise, save them for **Where we wander** 
 ## Setup
 - Start `GAME.md` with the game title as a level-one heading, followed by exactly three level-two headings in this order.
 - **Where we started** — Invite the director to share a first idea, even a rough one. Offer specific feedback and invite them to explore it further, asking one creative question at a time. Revise this section as the conversation unfolds until the director explicitly says they’re ready to build. Only then begin Prototype 01 and preserve this section unchanged for the rest of the project.
-- **Where we are** — Summarize the current direction and what the latest playable prototype does. Before the first build, describe the agreed starting point.
+- **Where we are** — Maintain a self-contained description of the current game. Record significant creative and technical decisions, including mechanics, controls, atmosphere, visual design, sound, timing and implementation techniques. Aim for enough detail that another agent could reconstruct a closely resembling game from this section alone. Revise outdated information as the game evolves.
 - **Where we wander** — Leave one concrete next action or open question so the director can pick up where you left off. Initially, describe what to try in Prototype 01.
 
 ## Workflow
