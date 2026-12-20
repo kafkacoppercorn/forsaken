@@ -17,6 +17,24 @@ function reset_view()
   changed=true
 end
 
+function new_journey(hard)
+  hard_mode=hard
+  menuitem(2,hard and "exit hard mode" or "restart journey",function()
+    new_journey(false)
+  end)
+  reset_view()
+end
+
+function ending_choices()
+  -- Echo the gold glint on the white screen.
+  line(60,37,68,37,9)
+  line(64,31,64,43,9)
+  pset(64,37,10)
+  print(chr(142).." restart",40,55,1)
+  print(chr(151).." hard mode",40,69,1)
+  print("no checkpoints",36,81,5)
+end
+
 function toggle_floor()
   timed_floor=not timed_floor
   floor_clock=0
@@ -34,9 +52,9 @@ end
 
 function _init()
   fade_frames=180
+  choice_frame=fade_frames+30
   floor_period=30
   toggle_floor()
-  menuitem(2,"restart journey",reset_view)
   load_voices()
   held={}
   build()
@@ -44,28 +62,30 @@ function _init()
   stone()
   srand(seed)
   make_mist()
-  reset_view()
+  new_journey(false)
 end
 
 function _update()
   -- C and Z share one button. Ignore automatic repeats while held.
   local pressed=btn(4) and not held[4]
-  held[4]=btn(4)
+  local x_pressed=btn(5) and not held[5]
+  held[4],held[5]=btn(4),btn(5)
   if speed_notice>0 then
     speed_notice-=1
     if speed_notice==0 then changed=true end
   end
-  if pressed then
-    if home then
-      reset_view()
-      return
-    elseif fall==0 and station<#path then
-      toggle_speed()
-    end
+  if home and ending_frame>=choice_frame then
+    if pressed or x_pressed then new_journey(x_pressed) end
+    return
   end
+  if pressed and not home and fall==0 and station<#path then toggle_speed() end
   if fall>0 then
     fall+=1
     if fall>30 then
+      if hard_mode then
+        reset_view()
+        return
+      end
       local start=path[station]
       px,py=start[1]+0.5,start[2]+0.5
       local addr=column[start[1]]+start[2]
@@ -96,11 +116,9 @@ function _update()
     end
   end
   if home then
-    if ending_frame<210 then
-      ending_frame+=1
-      horizon=ending_horizon+(245-ending_horizon)*(ending_frame/210)
-      if ending_frame<=fade_frames then changed=true end
-    end
+    ending_frame+=1
+    horizon=ending_horizon+(245-ending_horizon)*(ending_frame/choice_frame)
+    if ending_frame<=fade_frames or ending_frame==choice_frame then changed=true end
     return
   end
   if timed_floor and entered and station<#path then
@@ -129,6 +147,7 @@ function _draw()
       cls(0)
     elseif ending_frame>=fade_frames then
       cls(7)
+      if ending_frame>=choice_frame then ending_choices() end
     else
       view()
       if speed_notice>0 and fall==0 then

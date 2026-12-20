@@ -2,7 +2,7 @@
 
 ## Where we are
 
-**Prototype 46 — Turning paths** starts against the back wall, facing the
+**Prototype 47 — One stretch** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
@@ -22,7 +22,7 @@ The illuminated stone stays raised and still until the light moves on.
 Pillars stay fixed. The monk's stone and both ends of a step stay safe.
 Tap X in the cathedral to glance down at the next stone, or hold X to
 keep looking down while walking. The floor keeps moving.
-A fall returns the monk to the last light or the nave entrance.
+In normal mode a fall returns the monk to the last light or the nave entrance.
 The last flat row before the altar stairs stays down from wall to wall
 until the twelfth light raises the floor. The stairs and landing stay still.
 Select “floor: timed” in the pause menu to change the pattern on each
@@ -33,9 +33,13 @@ with the voice, then dims back to stained glass.
 Four large ivory candles flicker above a plain velvet altar runner.
 At the altar, his gaze slowly rises past the rose window toward the vaulted ceiling
 as the screen fades to white over six seconds.
-Select “restart journey” in the pause menu, or press C or Z at the ending.
+After one second of white, press C or Z to restart in normal mode or X
+for Hard Mode. The same twelve lights guide the monk, but a fall in Hard
+Mode resets all progress and starts another hard attempt in the tunnel.
+The pause menu offers “restart journey” in normal mode and “exit hard mode”
+to start a normal journey during a hard attempt.
 
-**Next decision** — Can you find the next light and plan a turn at the faster pace?
+**Next decision** — How does the full journey feel without checkpoints?
 
 ## How we iterate
 
