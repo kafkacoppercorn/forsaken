@@ -18,10 +18,10 @@ DEFAULT_PLAYER = Path.home() / 'Software/pico-8/PICO-8.app/Contents/MacOS/pico8'
 
 
 def catalog():
-  text = (ROOT / 'prototypes.md').read_text(encoding='utf-8')
+  text = (ROOT / 'PROTOTYPES.md').read_text(encoding='utf-8')
   heading = re.match(r'# (.+) prototypes\s*$', text.partition('\n')[0], re.I)
   if not heading:
-    raise ValueError('Start prototypes.md with "# Game title prototypes".')
+    raise ValueError('Start PROTOTYPES.md with "# Game title prototypes".')
   name = heading[1].strip()
   commits = subprocess.check_output([
     'git', 'log', '--reverse', '--format=%H %s', 'HEAD'

@@ -7,9 +7,9 @@
 - Let the director playtest. Skip automated tests.
 - Launch the game with the PICO-8 command below only after a local commit changes game code, such as Lua in `src/` or the cartridge. Skip launches for all other commits, including documentation, tooling, and release changes.
 - Revise `GAME.md` in place when the direction changes. Commit each prototype to local Git.
-- Every commit that changes the game in any way creates a new prototype, even for a small fix. Assign the next sequential number and use `Prototype NN: Short title` as the Git commit subject. Match the number and title in `prototypes.md`. Documentation-only commits do not get a prototype number.
-- When adding a prototype, read only the last entry in `prototypes.md` (`tail -n 4 prototypes.md`) to check numbering and format.
-- For every new prototype, append `## Prototype NN — Short title` to `prototypes.md`, followed by a blank line and one short paragraph describing what changed. Include the entry in the prototype commit.
+- Every commit that changes the game in any way creates a new prototype, even for a small fix. Assign the next sequential number and use `Prototype NN: Short title` as the Git commit subject. Match the number and title in `PROTOTYPES.md`. Documentation-only commits do not get a prototype number.
+- When adding a prototype, read only the last entry in `PROTOTYPES.md` (`tail -n 4 PROTOTYPES.md`) to check numbering and format.
+- For every new prototype, append `## Prototype NN — Short title` to `PROTOTYPES.md`, followed by a blank line and one short paragraph describing what changed. Include the entry in the prototype commit.
 - Use Git for the prototype history and rollback.
 
 ## Prepare for release
@@ -21,9 +21,9 @@ Start only when the director says the game is finished and asks to prepare it fo
 3. Save the approved cover as a PICO-8 cartridge label in `art/cover.p8` or use another labeled .p8 file. Run `scripts/finalize/finalize --cover art/cover.p8 --font "Family Name"` with the actual path and exact Google Fonts family name. Use `--pico8 PATH` if the executable is elsewhere.
 4. Share `build/release/index.html` and the game ZIP in `build/` with the director. The script keeps prior outputs in `build/previous-*/`.
 
-The script matches every entry in `prototypes.md` to a numbered commit on HEAD, exports each cart in its own folder and applies the approved label to temporary copies only. The shared page lists prototypes in order, selects the final game by default and matches the dropdown to the player width. Changing selections stops the old game, collapses **Description**, updates its paragraph verbatim and loads the new game underneath.
+The script matches every entry in `PROTOTYPES.md` to a numbered commit on HEAD, exports each cart in its own folder and applies the approved label to temporary copies only. The shared page lists prototypes in order, selects the final game by default and matches the dropdown to the player width. Changing selections stops the old game, collapses **Description**, updates its paragraph verbatim and loads the new game underneath.
 
-For another game, copy the entire `scripts/finalize/` folder to the same path, including both design templates. Use Python 3.8+, Git, tar and PICO-8. Start `prototypes.md` with `# Game title prototypes`, follow the numbering conventions above and keep one playable .p8 file at the repository root in each prototype commit. Its filename can change.
+For another game, copy the entire `scripts/finalize/` folder to the same path, including both design templates. Use Python 3.8+, Git, tar and PICO-8. Start `PROTOTYPES.md` with `# Game title prototypes`, follow the numbering conventions above and keep one playable .p8 file at the repository root in each prototype commit. Its filename can change.
 
 ## Files
 - `forsaken.p8` loads the Lua files. Preserve its voice, graphics, map and music data.

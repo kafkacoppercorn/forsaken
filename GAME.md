@@ -53,8 +53,6 @@ to start a normal journey during a hard attempt.
 
 ## How we iterate
 
-Double-click `Play Forsaken.command` in Finder to play the current cartridge.
-
 1. Choose one change together.
 2. Build it and commit the prototype to Git.
 3. The director playtests and shares feedback.
