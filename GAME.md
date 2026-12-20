@@ -2,13 +2,15 @@
 
 ## Where we are
 
-**Prototype 35 — Follow the light** starts against the back wall, facing the
+**Prototype 36 — Wider galleries** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
 hall. Once the monk clears the tunnel, he hears “Follow the light.”
-Twelve shafts of gold appear one at a time across all nine sections of the
-nave. Follow the left gallery, double back through the center toward the
+The cathedral is 35 tiles wide with its original depth and ceiling height.
+A new arcade on each side opens onto a walkable outer gallery.
+For this scale playtest the same twelve lights guide the original route.
+Follow the left gallery, double back through the center toward the
 entrance, then climb the right gallery and return to the central aisle.
 A glint at the edge of the view suggests which way to turn. Each light
 stops held movement. Release and press again to continue.
@@ -25,7 +27,7 @@ At the altar, his gaze slowly rises past the rose window toward the vaulted ceil
 as the screen fades to white over six seconds.
 Z restarts the journey.
 
-**Next decision** — Can you find the next light easily when the route turns back?
+**Next decision** — Does the wider nave feel right before extending the route into the outer galleries?
 
 ## How we iterate
 

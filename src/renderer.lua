@@ -31,6 +31,7 @@ end
 -- draw the pointed stone ribs between pairs of piers
 function rib(col,x,s,eye,top)
   local r=abs(x-12.5)
+  if r>7 then r=abs(r-10) end
   if r>2.5 then return top end
   local z=3.6+sqrt(max(0,12.25-(r+1)^2))
   local b=flr(horizon+(eye-z)*s)
@@ -130,7 +131,7 @@ function view()
     foot_y=horizon+(eye-base_level(goal[1],goal[2])/4)*scale
   end
   local cx,cy=flr(px),flr(py)
-  local here=mget(cy,cx)
+  local here=peek(column[cx]+cy)
   if here>=64 then here-=128 end
   cls(0)
   palt(0,false)
@@ -165,7 +166,7 @@ function view()
         d=ty
         ty+=ay
       end
-      tile=mget(y,x)
+      tile=peek(column[x]+y)
       if tile>=64 then tile-=128 end
       s=64/(d<0.125 and 0.125 or d)
       if not entered and oldy>=30 then
@@ -173,7 +174,7 @@ function view()
       elseif d<4 or tile!=level then
         local floor=flr(horizon+(eye-level*0.25)*s)
         if floor<bottom then
-          local gap=mget(oldy,oldx)>=64
+          local gap=peek(column[oldx]+oldy)>=64
           rectfill(col,floor,col,bottom-1,gap and 0 or 2)
           if d<14 and floor+1<bottom then pset(col,floor,0) end
           bottom=floor
@@ -196,7 +197,7 @@ function view()
           level=tile
         end
       end
-      if not edge and x>=10 and x<=14 then
+      if not edge then
         local plane=y+offset
         if plane%5==2 and plane>=7 and plane<=27 then
           top=rib(col,px+d*rx,s,eye,top)
