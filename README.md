@@ -26,15 +26,15 @@ Beyond the tangle of vines, an organ plays to an empty hall. High above, a rose 
 
 ## How to play
 
+### Inside PICO-8
 Download or clone this repository. Keep `forsaken.p8` and the `src/` folder together. With [PICO-8](https://www.lexaloffle.com/pico-8.php) installed, drag `forsaken.p8` onto the PICO-8 window and type `run`. If `pico8` is on your path, you can also launch it from the project directory.
 
 ```sh
 pico8 -run forsaken.p8
 ```
 
-Walk through the title and listen for the voice. Find the first shaft of light and step into it. When the chime sounds, release the arrow key and look for the next light. A golden glint points the way when a pillar blocks your view.
+### Inside the browser
 
-Take your time. You can wait on any stone for the floor ahead to rise. If you fall, you’ll return to the last light you reached or to the cathedral entrance.
 
 ## From maze to cathedral
 
