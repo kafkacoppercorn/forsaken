@@ -10,6 +10,15 @@
 - For every new prototype, append `## Prototype NN — Short title` to `prototypes.md`, followed by a blank line and one short paragraph describing what changed. Include the entry in the prototype commit.
 - Use Git for the prototype history and rollback.
 
+## Prepare for release
+
+Start only when the director says the game is finished and asks to prepare it for release.
+
+1. Read the full `prototypes.md` and match each entry to its playable revision in Git. Export each revision with PICO-8 as HTML, starting with Prototype 01 and ending with the final game. Keep each export and its supporting files in a separate directory.
+2. Create one master `index.html`. At the top, place a dropdown exactly as wide as the PICO-8 game window. List every prototype by number and title in chronological order, with the final game last.
+3. Directly below the dropdown, add a collapsible section labeled **Description**. Start it collapsed. Expanding it reveals the selected prototype’s paragraph verbatim from `prototypes.md`.
+4. Display the selected game below **Description**. On each selection, stop the previous game, update and collapse the description, and load the chosen export immediately. The game stays visible whether the description is open or closed.
+
 ## Files
 - `forsaken.p8` loads the Lua files. Preserve its voice, graphics, map and music data.
 - `src/main.lua` handles startup, game flow and prompts.
