@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Build a PICO-8 prototype archive after the director approves the cover and chooses a title font."""
 import argparse
-import base64
 import html
 import os
 from pathlib import Path
@@ -9,6 +8,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+from urllib.parse import quote
 
 SCRIPTS = Path(__file__).resolve().parent
 ROOT = SCRIPTS.parent.parent
@@ -83,23 +83,23 @@ def export(player, revision, label, style, destination):
     shutil.copyfile(js, destination / js.name)
 
 
-def embed_font(release):
-  folder = ROOT / 'art/fonts'
+def copy_font(release):
+  # Carry the director's current selection into the staged release before swapping folders.
+  folder = BUILD / 'release/fonts'
+  if not folder.is_dir():
+    raise ValueError('Place the title font and its license in build/release/fonts/ before building.')
   files = [p for p in folder.iterdir() if p.is_file() and not p.name.startswith('.')]
   fonts = [p for p in files if p.suffix.lower() in ('.woff2', '.woff', '.ttf', '.otf')]
   if len(fonts) != 1:
-    raise ValueError('Place exactly one .woff2, .woff, .ttf or .otf in art/fonts/.')
+    raise ValueError('Place exactly one .woff2, .woff, .ttf or .otf in build/release/fonts/.')
   font = fonts[0]
-  data = font.read_bytes()
-  if not data:
+  if not font.stat().st_size:
     raise ValueError(f'Empty font file: {font}')
-  # Keep the accompanying license files alongside the offline page.
+  destination = release / 'fonts'
+  destination.mkdir()
   for path in files:
-    if path != font:
-      (release / 'fonts').mkdir(exist_ok=True)
-      shutil.copyfile(path, release / 'fonts' / path.name)
-  kind = font.suffix.lower()[1:]
-  return f'data:font/{kind};base64,' + base64.b64encode(data).decode('ascii')
+    shutil.copyfile(path, destination / path.name)
+  return 'fonts/' + quote(font.name)
 
 
 def build(name, entries, player, label, stage):
@@ -107,7 +107,7 @@ def build(name, entries, player, label, stage):
   release.mkdir()
   style = (SCRIPTS / 'player.css').read_text(encoding='utf-8')
   template = (SCRIPTS / 'archive.html').read_text(encoding='utf-8')
-  template = template.replace('@FONT_URL@', embed_font(release))
+  template = template.replace('@FONT_URL@', copy_font(release))
   options = []
   for number, title, description, revision in entries:
     print(f'{title} ({revision[:10]})', flush=True)

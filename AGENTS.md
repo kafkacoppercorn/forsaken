@@ -54,7 +54,7 @@ Start only when the director says the game is finished and asks to prepare it fo
 2. **Title font** — Ask the director whether they want to choose a font from [Google Fonts](https://fonts.google.com/) or provide their own font file. Wait for their choice before continuing.
    - If they choose Google Fonts, download the selected font and its license from the official Google Fonts repository.
    - If they provide their own font, use the supplied file and preserve any accompanying license.
-   - Save the font and license in `art/fonts/`. Use a single font file in `.woff2`, `.woff`, `.ttf` or `.otf` format.
+   - Save the font and license in `build/release/fonts/`. Replace the previous pair when changing fonts. This folder is ignored by Git, so restore the files before building from a clean checkout. Use a single font file in `.woff2`, `.woff`, `.ttf` or `.otf` format.
 
 3. **Prototype retrospective** — Generate `PROTOTYPES.md` from the complete Git history. Review each numbered prototype commit, its message and the actual changes it introduced. Write the document as a cohesive retrospective with a consistent voice throughout.
    - Begin with `# Game title prototypes`.
@@ -68,7 +68,7 @@ Start only when the director says the game is finished and asks to prepare it fo
 
 5. **Present release** — Share `build/release/index.html` with the director.
 
-The release script reads the game title from `GAME.md`, matches each entry in `PROTOTYPES.md` to a numbered commit in Git and exports each cartridge into its own folder. It uses `art/cover.p8` as the cover and embeds the local title font from `art/fonts/` into the release. The master HTML page displays the centered game title above the prototype dropdown, with a collapsible description and the playable game underneath. The entire release works offline. Previous releases are preserved in `build/previous-*/`.
+The release script reads the game title from `GAME.md`, matches each entry in `PROTOTYPES.md` to a numbered commit in Git and exports each cartridge into its own folder. It uses `art/cover.p8` as the cover and carries the font and license forward in `build/release/fonts/`. The page loads the font directly from that folder. The master HTML page displays the centered game title above the prototype dropdown, with a collapsible description and the playable game underneath. The entire release works offline. Previous releases are preserved in `build/previous-*/`.
 
 ## Files
 - `forsaken.p8` loads the Lua files. Preserve its voice, graphics, map and music data.
