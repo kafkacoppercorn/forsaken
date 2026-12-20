@@ -11,6 +11,7 @@ Offer creative ideas when invited. Otherwise, save them for **Where we wander** 
 - `AGENTS.md` — How we work.
 - `GAME.md` — What we are building.
 - `PROTOTYPES.md` — How we got here.
+- Git commit bodies — Why we made those decisions.
 
 ## Setup
 - Start `GAME.md` with the game title as a level-one heading, followed by exactly three level-two headings in this order.
@@ -41,7 +42,8 @@ Offer creative ideas when invited. Otherwise, save them for **Where we wander** 
 
 ## Working with prototypes
 - Use local Git for the prototype history and rollback.
-- When the director asks to revert a game change, restore the requested behavior in the next numbered prototype. Preserve all earlier commits and entries in `PROTOTYPES.md`, including rejected experiments. Describe what was reverted and why in the new entry.
+- When the director asks to revert a game change, restore the requested behavior in the next numbered prototype. Preserve all earlier commits and entries in `PROTOTYPES.md`, including rejected experiments. Describe what was reverted in the new entry.
+- Use the Git commit body to preserve the director’s creative reasoning, playtest observations and reasons for reverting changes when they emerge naturally in conversation. Never ask for justification or invent reasoning. Omit the body when there is nothing meaningful to add.
 - Every commit that changes the game in any way creates a new prototype, even for a small fix. Assign the next sequential number and use `Prototype NN: Short title` as the Git commit subject. Match the number and title in `PROTOTYPES.md`. Documentation-only commits do not get a prototype number.
 - When adding a prototype, read only the last entry in `PROTOTYPES.md` (`tail -n 4 PROTOTYPES.md`) to check numbering and format.
 - For every new prototype, append `## Prototype NN — Short title` to `PROTOTYPES.md`, followed by a blank line and one short paragraph describing what changed. Include the entry in the prototype commit.
