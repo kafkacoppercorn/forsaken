@@ -41,6 +41,7 @@ Offer creative ideas when invited. Otherwise, save them for **Where we wander** 
 
 ## Working with prototypes
 - Use local Git for the prototype history and rollback.
+- When the director asks to revert a game change, restore the requested behavior in the next numbered prototype. Preserve all earlier commits and entries in `PROTOTYPES.md`, including rejected experiments. Describe what was reverted and why in the new entry.
 - Every commit that changes the game in any way creates a new prototype, even for a small fix. Assign the next sequential number and use `Prototype NN: Short title` as the Git commit subject. Match the number and title in `PROTOTYPES.md`. Documentation-only commits do not get a prototype number.
 - When adding a prototype, read only the last entry in `PROTOTYPES.md` (`tail -n 4 PROTOTYPES.md`) to check numbering and format.
 - For every new prototype, append `## Prototype NN — Short title` to `PROTOTYPES.md`, followed by a blank line and one short paragraph describing what changed. Include the entry in the prototype commit.
