@@ -1,7 +1,9 @@
 -- open cells encode height in quarter steps.
 -- solid cells select a column of masonry.
+stair_foot=7
+
 function base_level(x,y)
-  return mid(0,abs(x-12)-3,5)+mid(0,7-y,4)
+  return mid(0,abs(x-12)-3,5)+mid(0,stair_foot-y,4)
 end
 
 function build()
@@ -122,14 +124,14 @@ function close_entrance()
   grade={}
   altar_gap={}
   for x=-5,29 do
-    for y=2,32 do
+    -- Leave the altar steps and landing beyond the gap stationary.
+    for y=stair_foot,32 do
       local addr=column[x]+y
       local level=peek(addr)
       if level<16 and (y<30 or abs(x-12)>4) then
         add(slabs,addr)
         grade[addr]=level
-        -- Span both galleries one row beyond the last light.
-        if y==9 then altar_gap[addr]=true end
+        if y==stair_foot then altar_gap[addr]=true end
       end
     end
   end

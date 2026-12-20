@@ -2,7 +2,7 @@
 
 ## Where we are
 
-**Prototype 42 — The altar crossing** starts against the back wall, facing the
+**Prototype 43 — At the foot of the stairs** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
@@ -22,9 +22,8 @@ Pillars stay fixed. The monk's stone and both ends of a step stay safe.
 Tap X in the cathedral to glance down at the next stone, or hold X to
 keep looking down while walking. The floor keeps moving.
 A fall returns the monk to the last light or the nave entrance.
-A sunken row cuts off the altar from wall to wall, including both outer
-galleries. Reaching the twelfth light raises the entire floor and opens
-the way to the altar.
+The last flat row before the altar stairs stays down from wall to wall
+until the twelfth light raises the floor. The stairs and landing stay still.
 Select “floor: timed” in the pause menu to change the pattern on each
 step or turn instead. Select “floor: steps” to switch back.
 On the first landing in the nave, the rose window flares white and gold
