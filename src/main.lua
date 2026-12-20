@@ -6,6 +6,7 @@ function reset_view()
   light_frame=nil
   queued=nil
   horizon=77
+  glance=0
   if entered then build() end
   entered=false
   home=false
@@ -48,6 +49,7 @@ function _update()
       poke(addr,grade[addr])
       crossing()
       phase,fall,horizon=0,0,77
+      glance=0
       queued=nil
       pause_step=true
       facing=checkpoint_facing
@@ -83,6 +85,7 @@ function _update()
     floor_clock=(floor_clock+1)%60
   end
   move_player()
+  if entered and fall==0 then look_down() end
   if entered and phase==0 and not light_frame then light_frame=0 end
   if light_frame and light_frame<72 then
     light_frame+=1

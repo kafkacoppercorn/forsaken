@@ -2,7 +2,7 @@
 
 ## Where we are
 
-**Prototype 38 — Steady light** starts against the back wall, facing the
+**Prototype 39 — Watch your step** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
@@ -17,6 +17,8 @@ stops held movement. Release and press again to continue.
 Every two seconds, each free floor stone has a 65% chance of being up.
 The illuminated stone stays raised and still until the light moves on.
 Pillars stay fixed. The monk's stone and both ends of a step stay safe.
+Tap X in the cathedral to glance down at the next stone, or hold X to
+keep looking down while walking. The floor keeps moving.
 A fall returns the monk to the last light or the nave entrance.
 The altar can be approached early, but only the final light raises the
 whole floor and unlocks the ending.
@@ -29,7 +31,7 @@ At the altar, his gaze slowly rises past the rose window toward the vaulted ceil
 as the screen fades to white over six seconds.
 Z restarts the journey.
 
-**Next decision** — Does the random floor leave enough openings to keep moving?
+**Next decision** — Can you spot gaps on the way down from the galleries?
 
 ## How we iterate
 

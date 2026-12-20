@@ -78,6 +78,17 @@ function move_player()
   end
 end
 
+function look_down()
+  -- Give a quick tap time to show the step. Holding X extends the glance.
+  if btn(5) and glance==0 then glance=14 end
+  if glance>1 or not btn(5) then glance=max(0,glance-1) end
+  local target=glance>0 and 17 or 77
+  if horizon!=target then
+    horizon+=mid(-10,target-horizon,10)
+    changed=true
+  end
+end
+
 function eye_height()
   local x,y=flr(px),flr(py)
   local u,v=px-x-0.5,py-y-0.5
