@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a PICO-8 prototype archive after the director approves the cover."""
+"""Build a PICO-8 prototype archive after the director approves the cover and chooses a title font."""
 import argparse
 import html
 import os
@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import tempfile
 import zipfile
+from urllib.parse import quote_plus
 
 SCRIPTS = Path(__file__).resolve().parent
 ROOT = SCRIPTS.parent.parent
@@ -81,11 +82,12 @@ def export(player, revision, label, style, destination):
     shutil.copyfile(js, destination / js.name)
 
 
-def build(name, entries, player, label, stage):
+def build(name, entries, player, label, font, stage):
   release = stage / 'release'
   release.mkdir()
   style = (SCRIPTS / 'player.css').read_text(encoding='utf-8')
   template = (SCRIPTS / 'archive.html').read_text(encoding='utf-8')
+  template = template.replace('@FONT_URL@', quote_plus(font)).replace('@FONT@', font)
   options = []
   for number, title, description, revision in entries:
     print(f'{title} ({revision[:10]})', flush=True)
@@ -108,9 +110,13 @@ def build(name, entries, player, label, stage):
 def main():
   parser = argparse.ArgumentParser(description=__doc__)
   parser.add_argument('--cover', type=Path, required=True, help='Approved .p8 cart with a label')
+  parser.add_argument('--font', required=True, help='Google Fonts family for the game title')
   parser.add_argument('--pico8', default=os.getenv('PICO8') or shutil.which('pico8') or DEFAULT_PLAYER,
                       help='Path to the PICO-8 executable')
   args = parser.parse_args()
+  font = args.font.strip()
+  if not re.fullmatch(r"[\w .'-]+", font):
+    parser.error('Use the Google Fonts family name for --font, not a URL.')
   name, entries = catalog()
   label = approved_label(args.cover)
   player = Path(args.pico8).expanduser().resolve()
@@ -118,7 +124,7 @@ def main():
     parser.error('Set --pico8 to the PICO-8 executable.')
   BUILD.mkdir(exist_ok=True)
   with tempfile.TemporaryDirectory(dir=BUILD) as folder:
-    release, package = build(name, entries, player, label, Path(folder))
+    release, package = build(name, entries, player, label, font, Path(folder))
     # Keep the previous pair available until both new outputs are installed.
     previous = Path(tempfile.mkdtemp(prefix='previous-', dir=BUILD))
     moved, installed = [], []

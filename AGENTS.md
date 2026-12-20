@@ -16,8 +16,9 @@
 Start only when the director says the game is finished and asks to prepare it for release.
 
 1. Show the cover art to the director and revise it based on their feedback until they are satisfied. Proceed to the remaining steps only after the director explicitly approves the cover art.
-2. Save the approved cover as a PICO-8 cartridge label in `art/cover.p8` or use another labeled .p8 file. Run `scripts/finalize/finalize --cover art/cover.p8` with the actual path. Use `--pico8 PATH` if the executable is elsewhere.
-3. Share `build/release/index.html` and the game ZIP in `build/` with the director. The script keeps prior outputs in `build/previous-*/`.
+2. Ask the director to choose a title font from [Google Fonts](https://fonts.google.com/). Wait for their choice before exporting. Use that font for the centered game title at the top of the master HTML page, above the prototype dropdown.
+3. Save the approved cover as a PICO-8 cartridge label in `art/cover.p8` or use another labeled .p8 file. Run `scripts/finalize/finalize --cover art/cover.p8 --font "Family Name"` with the actual path and exact Google Fonts family name. Use `--pico8 PATH` if the executable is elsewhere.
+4. Share `build/release/index.html` and the game ZIP in `build/` with the director. The script keeps prior outputs in `build/previous-*/`.
 
 The script matches every entry in `prototypes.md` to a numbered commit on HEAD, exports each cart in its own folder and applies the approved label to temporary copies only. The shared page lists prototypes in order, selects the final game by default and matches the dropdown to the player width. Changing selections stops the old game, collapses **Description**, updates its paragraph verbatim and loads the new game underneath.
 

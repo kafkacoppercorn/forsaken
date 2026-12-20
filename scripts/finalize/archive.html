@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>@GAME@ · Prototype archive</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=@FONT_URL@&amp;display=swap">
   <style>
     * {box-sizing:border-box}
     html {color-scheme:dark; background:#0d0b11; scrollbar-gutter:stable both-edges}
     body {margin:0; color:#eee0c8; font:16px/1.5 system-ui,sans-serif}
-    main {width:min(512px,94%,max(320px,100svh - 160px)); margin:clamp(12px,4vh,48px) auto}
+    main {width:min(512px,94%,max(320px,100svh - 240px)); margin:clamp(12px,4vh,48px) auto}
+    h1 {margin:0 0 16px; text-align:center; font:400 clamp(36px,8vw,60px)/1.1 "@FONT@", Georgia, serif; color:#ffcf80; overflow-wrap:anywhere}
     select {width:100%; padding:12px; font:inherit; color:#ffcf80; background:#211923; border:1px solid #866039; border-radius:4px}
     summary {cursor:pointer; padding:10px 4px; font-size:15px}
     summary::marker {color:#dc9a49}
@@ -22,6 +24,7 @@
 </head>
 <body>
   <main>
+    <h1>@GAME@</h1>
     <select aria-label="Choose a @GAME@ prototype">
 @OPTIONS@
     </select>
