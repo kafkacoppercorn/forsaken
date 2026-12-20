@@ -51,13 +51,6 @@ to start a normal journey during a hard attempt.
 
 **Next decision** — Does the hatch feel like falling through one floor and emerging from another?
 
-## How we iterate
-
-1. Choose one change together.
-2. Build it and commit the prototype to Git.
-3. The director playtests and shares feedback.
-4. Keep, revise, or revert the change.
-
 ## Game brief
 
 - **Vision** — Navigate a maze with a strong sense of depth and the
