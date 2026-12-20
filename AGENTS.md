@@ -1,5 +1,11 @@
 # Forsaken
 
+## Setup
+- Start `GAME.md` with the game title as a level-one heading, followed by exactly three level-two headings in this order.
+- **Where we started** — Ask the director for an initial brainstorm before building Prototype 01. If the starting idea is unclear, ask one question at a time until you know what to try first. Record the director’s ideas here and preserve them for the life of the project.
+- **Where we are** — Summarize the current direction and what the latest playable prototype does. Before the first build, describe the agreed starting point.
+- **What to do next** — Leave one concrete next action or open question so the director can pick up where you left off. Initially, describe what to try in Prototype 01.
+
 ## Workflow
 1. Choose one change together.
 2. Build it and commit the prototype to Git.
@@ -7,8 +13,8 @@
 4. Keep, revise, or revert the change.
 
 - Keep replies brief and ask one creative question at a time.
-- Check the current direction at the top of `GAME.md`.
-- Revise `GAME.md` in place when the direction changes.
+- Read **Where we are** and **What to do next** in `GAME.md` when resuming work.
+- Update those two sections in place as the game evolves. Keep **Where we started** unchanged.
 - Skip automated tests.
 - Launch the game with the PICO-8 command below only after a local commit changes game code, such as Lua in `src/` or the cartridge. Skip launches for all other commits, including documentation, tooling, and release changes.
 
