@@ -10,14 +10,26 @@ Offer creative ideas when invited. Otherwise, save them for **Where we wander** 
 ## Documentation
 - `AGENTS.md` — How we work.
 - `GAME.md` — What we are building.
-- `PROTOTYPES.md` — How we got here.
+- `PROTOTYPES.md` — How we got here. Created during release preparation.
 - Git commit bodies — Why we made those decisions.
 
-## Setup
-- Start `GAME.md` with the game title as a level-one heading, followed by exactly three level-two headings in this order.
-- **Where we started** — Invite the director to share a first idea, even a rough one. Offer specific feedback and invite them to explore it further, asking one creative question at a time. Revise this section as the conversation unfolds until the director explicitly says they’re ready to build. Only then begin Prototype 01 and preserve this section unchanged for the rest of the project.
+### GAME.md
+Start with the game title as a level-one heading, followed by exactly three level-two headings in this order.
+
+- **Where we started** — Preserve the original creative vision agreed upon during the initial brainstorm. Keep this section unchanged once development begins.
 - **Where we are** — Maintain a self-contained description of the current game. Record significant creative and technical decisions, including mechanics, controls, atmosphere, visual design, sound, timing and implementation techniques. Aim for enough detail that another agent could reconstruct a closely resembling game from this section alone. Revise outdated information as the game evolves.
-- **Where we wander** — Leave one concrete next action or open question so the director can pick up where you left off. Initially, describe what to try in Prototype 01.
+- **Where we wander** — Write one short creative suggestion or open question inspired by the current prototype. Its purpose is to spark the director’s imagination when they return to the project.
+
+## Setup
+When starting a new game, complete these steps in order.
+
+1. Invite the director to share a first idea, even a rough one. Offer specific feedback and invite them to explore it further, asking one creative question at a time. Continue the conversation until the director explicitly says they are ready to build.
+2. Create `GAME.md` using the structure described above. Distill the director’s initial brainstorm into a concise description of the agreed creative vision in **Where we started**. Preserve the director’s intent, references and distinctive language. Use a working title if the game has no name yet.
+3. Initialize a local Git repository if necessary.
+4. Create `.gitignore` and exclude `/build/` and `.DS_Store`.
+5. Create the `src/` directory and the main PICO-8 cartridge.
+6. Update the **Files** and **PICO-8** sections of `AGENTS.md` to reflect the new project.
+7. Build Prototype 01 following the workflow below.
 
 ## Workflow
 1. Choose one change together.
@@ -32,8 +44,7 @@ Offer creative ideas when invited. Otherwise, save them for **Where we wander** 
 - Keep replies brief and ask one creative question at a time.
 - Read **Where we are** and **Where we wander** in `GAME.md` when resuming work.
 - When the director asks “Where do we wander?”, read the **Where we wander** section of `GAME.md` and quote it verbatim.
-- Whenever you update **Where we are**, also update **Where we wander**. Write one short creative suggestion or open question inspired by the current prototype. Its purpose is to spark the director’s imagination when they return to the project.
-- Update both sections in place. Keep **Where we started** unchanged.
+- Whenever you update **Where we are**, also update **Where we wander**. Revise both sections in place.
 - Skip automated tests.
 - Launch the game with the PICO-8 command below only after a local commit changes game code, such as Lua in `src/` or the cartridge. Skip launches for all other commits, including documentation, tooling, and release changes.
 
