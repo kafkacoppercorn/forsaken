@@ -16,12 +16,12 @@
 Start only when the director says the game is finished and asks to prepare it for release.
 
 1. Show the cover art to the director and revise it based on their feedback until they are satisfied. Proceed to the remaining steps only after the director explicitly approves the cover art.
-2. Save the approved cover as a PICO-8 cartridge label in `art/cover.p8` or use another labeled .p8 file. Run `scripts/finalize --cover art/cover.p8` with the actual path. Use `--pico8 PATH` if the executable is elsewhere.
+2. Save the approved cover as a PICO-8 cartridge label in `art/cover.p8` or use another labeled .p8 file. Run `scripts/finalize/finalize --cover art/cover.p8` with the actual path. Use `--pico8 PATH` if the executable is elsewhere.
 3. Share `build/release/index.html` and the game ZIP in `build/` with the director. The script keeps prior outputs in `build/previous-*/`.
 
 The script matches every entry in `prototypes.md` to a numbered commit on HEAD, exports each cart in its own folder and applies the approved label to temporary copies only. The shared page lists prototypes in order, selects the final game by default and matches the dropdown to the player width. Changing selections stops the old game, collapses **Description**, updates its paragraph verbatim and loads the new game underneath.
 
-For another game, copy the entire `scripts/` folder, including both design templates. Use Python 3.8+, Git, tar and PICO-8. Start `prototypes.md` with `# Game title prototypes`, follow the numbering conventions above and keep one playable .p8 file at the repository root in each prototype commit. Its filename can change.
+For another game, copy the entire `scripts/finalize/` folder to the same path, including both design templates. Use Python 3.8+, Git, tar and PICO-8. Start `prototypes.md` with `# Game title prototypes`, follow the numbering conventions above and keep one playable .p8 file at the repository root in each prototype commit. Its filename can change.
 
 ## Files
 - `forsaken.p8` loads the Lua files. Preserve its voice, graphics, map and music data.

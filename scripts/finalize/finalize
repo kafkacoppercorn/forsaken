@@ -11,7 +11,7 @@ import tempfile
 import zipfile
 
 SCRIPTS = Path(__file__).resolve().parent
-ROOT = SCRIPTS.parent
+ROOT = SCRIPTS.parent.parent
 BUILD = ROOT / 'build'
 DEFAULT_PLAYER = Path.home() / 'Software/pico-8/PICO-8.app/Contents/MacOS/pico8'
 
