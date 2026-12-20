@@ -2,7 +2,7 @@
 
 ## Where we are
 
-**Prototype 43 — At the foot of the stairs** starts against the back wall, facing the
+**Prototype 44 — Quickening** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
@@ -15,7 +15,8 @@ Follow the left gallery, double back through the center toward the
 entrance, then climb the right gallery and return to the central aisle.
 A glint at the edge of the view suggests which way to turn. Each light
 stops held movement. Release and press again to continue.
-Every two seconds, each free floor stone has a 65% chance of being up.
+The floor changes every two seconds by default. Press C or Z to switch
+between one and two seconds. Each free stone has a 65% chance of being up.
 Black vertical seams separate the exposed sides of the stones.
 The illuminated stone stays raised and still until the light moves on.
 Pillars stay fixed. The monk's stone and both ends of a step stay safe.
@@ -25,15 +26,16 @@ A fall returns the monk to the last light or the nave entrance.
 The last flat row before the altar stairs stays down from wall to wall
 until the twelfth light raises the floor. The stairs and landing stay still.
 Select “floor: timed” in the pause menu to change the pattern on each
-step or turn instead. Select “floor: steps” to switch back.
+step or turn instead. Select “floor: steps” to switch back. Pressing C or Z
+in step mode resumes timed play at the alternate speed.
 On the first landing in the nave, the rose window flares white and gold
 with the voice, then dims back to stained glass.
 Four large ivory candles flicker above a plain velvet altar runner.
 At the altar, his gaze slowly rises past the rose window toward the vaulted ceiling
 as the screen fades to white over six seconds.
-Z restarts the journey.
+Select “restart journey” in the pause menu, or press C or Z at the ending.
 
-**Next decision** — Is it clear when the final light opens the crossing?
+**Next decision** — Does the one-second rhythm leave enough time to react?
 
 ## How we iterate
 

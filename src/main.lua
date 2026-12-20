@@ -1,4 +1,5 @@
 function reset_view()
+  speed_notice=0
   px,py=12.5,37.5
   facing=0
   phase=0
@@ -22,9 +23,20 @@ function toggle_floor()
   menuitem(1,timed_floor and "floor: timed" or "floor: steps",toggle_floor)
 end
 
+function toggle_speed()
+  if not timed_floor then toggle_floor() end
+  floor_period=floor_period==60 and 30 or 60
+  -- Give the player a full interval before the next change.
+  floor_clock=1
+  speed_notice=30
+  changed=true
+end
+
 function _init()
   fade_frames=180
+  floor_period=60
   toggle_floor()
+  menuitem(2,"restart journey",reset_view)
   load_voices()
   held={}
   build()
@@ -36,9 +48,20 @@ function _init()
 end
 
 function _update()
-  if btnp(4) then
-    reset_view()
-    return
+  -- C and Z share one button. Ignore automatic repeats while held.
+  local pressed=btn(4) and not held[4]
+  held[4]=btn(4)
+  if speed_notice>0 then
+    speed_notice-=1
+    if speed_notice==0 then changed=true end
+  end
+  if pressed then
+    if home then
+      reset_view()
+      return
+    elseif fall==0 and station<#path then
+      toggle_speed()
+    end
   end
   if fall>0 then
     fall+=1
@@ -82,7 +105,7 @@ function _update()
   end
   if timed_floor and entered and station<#path then
     if floor_clock==0 and floor_tick==0 then advance_floor() end
-    floor_clock=(floor_clock+1)%60
+    floor_clock=(floor_clock+1)%floor_period
   end
   move_player()
   if entered and fall==0 then look_down() end
@@ -108,6 +131,10 @@ function _draw()
       cls(7)
     else
       view()
+      if speed_notice>0 and fall==0 then
+        rectfill(43,3,84,11,0)
+        print("floor: "..(floor_period/30).."s",46,5,10)
+      end
       if fall>10 then
         fillp((mist[19-fall]&0xffff)|0x0.8)
         rectfill(0,0,127,127,0)
