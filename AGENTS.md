@@ -8,13 +8,16 @@
 
 ## Workflow
 1. Choose one change together.
-2. Build it and commit the prototype to Git.
-3. The director playtests and shares feedback.
-4. Keep, revise, or revert the change.
+2. Build the change.
+3. Update **Where we are** and **Where we wander** together.
+4. Commit the prototype to Git.
+5. Launch the game for the director to playtest.
+6. Keep, revise, or revert the change.
 
 - Keep replies brief and ask one creative question at a time.
 - Read **Where we are** and **Where we wander** in `GAME.md` when resuming work.
-- Update those two sections in place as the game evolves. Keep **Where we started** unchanged.
+- Whenever you update **Where we are**, also update **Where we wander**. Write one short creative suggestion or open question inspired by the current prototype. Its purpose is to spark the director’s imagination when they return to the project.
+- Update both sections in place. Keep **Where we started** unchanged.
 - Skip automated tests.
 - Launch the game with the PICO-8 command below only after a local commit changes game code, such as Lua in `src/` or the cartridge. Skip launches for all other commits, including documentation, tooling, and release changes.
 
