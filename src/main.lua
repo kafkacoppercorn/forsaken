@@ -12,6 +12,7 @@ function reset_view()
   entered=false
   home=false
   ending_frame=0
+  ripple=0
   candle_tick=0
   start_intro()
   changed=true
@@ -26,6 +27,16 @@ function new_journey(hard)
 end
 
 function ending_choices()
+  -- A bright crest and a softer trailing ring behind the lettering.
+  for r=ripple,1,-54 do
+    if r>68 then fillp(0xa5a5.8) end
+    circ(64,64,r,10)
+    if r>4 then
+      fillp(r>60 and 0x7bde.8 or 0xa5a5.8)
+      circ(64,64,r-4,10)
+    end
+    fillp()
+  end
   print(chr(142).." restart",40,51,1)
   print(chr(151).." hard mode",40,65,1)
   print("(no checkpoints)",32,72,5)
@@ -63,6 +74,9 @@ function _update()
     if speed_notice==0 then changed=true end
   end
   if home and ending_frame>=choice_frame then
+    ripple+=1
+    if ripple==96 then ripple-=54 end
+    changed=true
     if pressed or x_pressed then new_journey(x_pressed) end
     return
   end

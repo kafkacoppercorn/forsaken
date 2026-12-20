@@ -2,7 +2,7 @@
 
 ## Where we are
 
-**Prototype 54 — Fade to red** starts against the back wall, facing the
+**Prototype 55 — Golden ripples** starts against the back wall, facing the
 distant amber Forsaken lettering. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the
@@ -32,14 +32,15 @@ with the voice, then dims back to stained glass.
 Four large ivory candles flicker above a plain velvet altar runner.
 At the altar, his gaze slowly rises past the rose window toward the vaulted ceiling
 as the screen fades to white over six seconds.
-The choices appear on plain white with “(no checkpoints)” under Hard Mode.
+Yellow ripples spread continuously from the center of the white screen
+behind the two choices, with “(no checkpoints)” under Hard Mode.
 Press C or Z to restart in normal mode or X
 for Hard Mode. The same twelve lights guide the monk, but a fall in Hard
 Mode resets all progress and starts another hard attempt in the tunnel.
 The pause menu offers “restart journey” in normal mode and “exit hard mode”
 to start a normal journey during a hard attempt.
 
-**Next decision** — How does the full journey feel without checkpoints?
+**Next decision** — Do the ripples leave the ending choices easy to read?
 
 ## How we iterate
 
