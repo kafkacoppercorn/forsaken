@@ -3,6 +3,7 @@
 ## Workflow
 - Keep replies brief and ask one creative question at a time.
 - Check the current direction at the top of `GAME.md`.
+- Split Lua source files by function under `src/`. Keep startup and game flow in `main.lua`. Give each game system its own file, such as `player.lua` for movement, `audio.lua` for sound, and `renderer.lua` for drawing.
 - Let the director playtest. Skip automated tests.
 - Launch the game with the PICO-8 command below only after a local commit changes game code, such as Lua in `src/` or the cartridge. Skip launches for all other commits, including documentation, tooling, and release changes.
 - Revise `GAME.md` in place when the direction changes. Commit each prototype to local Git.
