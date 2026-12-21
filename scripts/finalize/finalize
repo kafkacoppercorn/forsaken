@@ -112,9 +112,9 @@ def build(name, entries, player, label, stage):
   for number, title, description, revision in entries:
     print(f'{title} ({revision[:10]})', flush=True)
     export(player, revision, label, style, release / number)
-    final = number == entries[-1][0]
-    selected = ' selected' if final else ''
-    suffix = ' (Final)' if final else ''
+    latest = number == entries[-1][0]
+    selected = ' selected' if latest else ''
+    suffix = ' (Latest)' if latest else ''
     options.append(f'      <option value="{number}" data-description="{html.escape(description)}"'
                    f'{selected}>{html.escape(title)}{suffix}</option>')
   page = template.replace('@GAME@', html.escape(name)).replace('@OPTIONS@', '\n'.join(options))

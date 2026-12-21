@@ -34,7 +34,7 @@ pico8 -run forsaken.p8
 ```
 
 ### Inside the browser
-[Play Forsaken in your browser](https://kafkacoppercorn.github.io/forsaken/). The final game opens by default. Use the dropdown above the game to play any of the 60 prototypes.
+[Play Forsaken in your browser](https://kafkacoppercorn.github.io/forsaken/). The latest prototype opens by default. Use the dropdown above the game to play any of the 60 prototypes.
 
 ## From maze to cathedral
 
