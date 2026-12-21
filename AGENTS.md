@@ -61,7 +61,7 @@ When starting a new game, complete these steps in order.
 ## Prepare for release
 Start only when the director says the game is finished and asks to prepare it for release. Complete each step in order.
 
-1. **Cover art** — Create and present the cover art to the director. Iterate based on their feedback until they explicitly approve it. Save the approved artwork as a PICO-8 cartridge label in `art/cover.p8`.
+1. **Cover art** — Create and present the cover art to the director. Iterate based on their feedback until they explicitly approve it. Save the approved artwork as a PICO-8 cartridge label in `assets/cover.p8`.
 
 2. **Title font** — Ask the director whether they want to choose a font from [Google Fonts](https://fonts.google.com/) or provide their own font file. Wait for their choice before continuing.
    - If they choose Google Fonts, download the selected font and its license from the official Google Fonts repository.

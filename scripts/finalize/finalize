@@ -128,7 +128,7 @@ def main():
                       help='Path to the PICO-8 executable')
   args = parser.parse_args()
   name, entries = catalog()
-  label = approved_label(ROOT / 'art/cover.p8')
+  label = approved_label(ROOT / 'assets/cover.p8')
   player = Path(args.pico8).expanduser().resolve()
   if not player.is_file():
     parser.error('Set --pico8 to the PICO-8 executable.')
