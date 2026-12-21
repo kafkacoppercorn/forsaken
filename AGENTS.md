@@ -11,8 +11,8 @@ Offer creative ideas when invited. Otherwise, save them for **Where we wander** 
 - `AGENTS.md` — How we work.
 - `GAME.md` — What we are building.
 - `PROTOTYPES.md` — How we got here. Created during release preparation.
-- Git commit bodies — Why we made those decisions.
 - `README.md` — How we introduce the game to the world.
+- Git commit bodies — Why we made those decisions.
 
 ### GAME.md
 Start with the game title as a level-one heading, followed by exactly three level-two headings in this order.
@@ -76,12 +76,7 @@ Start only when the director says the game is finished and asks to prepare it fo
    - Include every numbered prototype in chronological order, including rejected experiments.
    - Present the document to the director for review. If they are dissatisfied, ask what they would like changed about the writing and revise accordingly. Continue until the director explicitly approves the document.
 
-4. **README** — Create `README.md` for the public repository. Write in a voice that reflects the game’s character and avoid unnecessary spoilers.
-   - Start with the game title as a level-one heading, followed by a short description.
-   - Capture two screenshots and record two gameplay GIFs yourself. Choose visually interesting moments that show how the game is played. If useful, use a temporary copy of the cartridge to jump directly to those moments. Leave the project cartridge and source files unchanged.
-   - Display all four captures together beneath the description in a two-column grid, with the screenshots in the first row and the GIFs in the second.
-   - List the controls, then explain how to play the game. Finish with a link to `PROTOTYPES.md`.
-   - Present the README to the director and revise it until explicitly approved.
+4. **README** — Create `README.md` for the public repository. Give visitors a compelling introduction to the game, written in a voice that reflects its character. Avoid unnecessary spoilers. Present the README to the director and iterate based on their feedback until explicitly approved.
 
 5. **Build release** — Run `scripts/finalize/finalize`.
 
