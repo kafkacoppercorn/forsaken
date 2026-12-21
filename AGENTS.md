@@ -28,7 +28,7 @@ When starting a new game, complete these steps in order.
 2. Create `GAME.md` using the structure described above. Distill the director’s initial brainstorm into a concise description of the agreed creative vision in **Where we started**. Preserve the director’s intent, references and distinctive language. Use a working title if the game has no name yet.
 3. Initialize a local Git repository if necessary.
 4. Create `.gitignore` and exclude `/build/` and `.DS_Store`.
-5. Create the `src/` directory and the main PICO-8 cartridge.
+5. Create the `src/` directory with a `main.lua` entry point. Create a PICO-8 cartridge named after the game in lowercase (e.g. `forsaken.p8`) and have it load `src/main.lua`. Use hyphens between words in multiword titles (e.g. `the-quiet-gallery.p8`).
 6. Update the **Files** and **PICO-8** sections of `AGENTS.md` to reflect the new project.
 7. Build Prototype 01 following the workflow below.
 
