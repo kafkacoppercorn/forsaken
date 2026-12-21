@@ -72,7 +72,4 @@ Mode resets all progress and starts another hard attempt in the tunnel.
 The pause menu offers “restart journey” in normal mode and “exit hard mode”
 to start a normal journey during a hard attempt.
 
-## Where we wander
-
-Playtest the hidden hatch in normal mode. Does the transition feel like
-falling through one floor and emerging from another?
+## Where we went

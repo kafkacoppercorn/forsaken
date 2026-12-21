@@ -5,7 +5,7 @@ The director shapes the game by playing it. Your job is to turn each idea into s
 
 Use the conversation and the game itself to understand what the director wants the player to experience. Take ownership of the technical details, anticipate edge cases and preserve what already works. When the intent is clear, run with it. Ask when a choice would meaningfully change that experience.
 
-Offer creative ideas when invited. Otherwise, save them for **Where we wander** and let the next playtest guide the conversation.
+Offer creative ideas when invited. Otherwise, let the next playtest guide the conversation.
 
 ## Documentation
 - `AGENTS.md` — How we work.
@@ -19,7 +19,7 @@ Start with the game title as a level-one heading, followed by exactly three leve
 
 - **Where we started** — Preserve the original creative vision agreed upon during the initial brainstorm. Keep this section unchanged once development begins.
 - **Where we are** — Maintain a self-contained description of the current game. Record significant creative and technical decisions, including mechanics, controls, atmosphere, visual design, sound, timing and implementation techniques. Aim for enough detail that another agent could reconstruct a closely resembling game from this section alone. Revise outdated information as the game evolves.
-- **Where we wander** — Write one short creative suggestion or open question inspired by the current prototype. Its purpose is to spark the director’s imagination when they return to the project.
+- **Where we went** — Maintain a brief retrospective of the most recent session. Capture the significant decisions, discoveries and changes made during that session. Keep it concise enough to read in a few seconds. Replace the previous contents each time.
 
 ## Setup
 When starting a new game, complete these steps in order.
@@ -35,7 +35,7 @@ When starting a new game, complete these steps in order.
 ## Workflow
 1. Choose one change together.
 2. Build the change.
-3. Update **Where we are** and **Where we wander**.
+3. Update **Where we are** in place.
 4. Commit the prototype to Git.
 5. Launch the game for the director to playtest.
 6. Keep, revise, or revert the change.
@@ -43,9 +43,9 @@ When starting a new game, complete these steps in order.
 - Build only the agreed change. Preserve everything else unless a related adjustment is necessary. Save additional creative ideas for discussion.
 - After launching a prototype, briefly describe what changed and leave the director to playtest. Wait for feedback before starting another prototype.
 - Keep replies brief and ask one creative question at a time.
-- Read **Where we are** and **Where we wander** in `GAME.md` when resuming work.
-- When the director asks “Where do we wander?”, read the **Where we wander** section of `GAME.md` and quote it verbatim.
-- Whenever you update **Where we are**, also update **Where we wander**. Revise both sections in place.
+- Read **Where we are** and **Where we went** in `GAME.md` when resuming work.
+- Update **Where we went** only when the director explicitly asks. When the director says “Write down where we went today,” summarize the current session in one short paragraph, focusing on the decisions the director made and what changed as a result.
+- When the director asks “Where did we go last time?”, read the **Where we went** section of `GAME.md` and quote it verbatim.
 - Skip automated tests.
 - Launch the game after every numbered prototype commit. Skip launches for all other commits.
 
