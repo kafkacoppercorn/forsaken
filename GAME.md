@@ -15,7 +15,7 @@
 
 ## Where we are
 
-**Prototype 62 — End title** follows a monk trying to find his way back to God.
+**Prototype 63 — A clearer end title** follows a monk trying to find his way back to God.
 Follow twelve lights across a shifting cathedral floor to reach the altar.
 The monk moves one tile at a time and turns 90 degrees. Hold a direction to
 chain movements. Each animated step or turn ends aligned to the grid.
@@ -65,8 +65,9 @@ He hears “Welcome home, my child.” His gaze slowly rises past the rose windo
 as the screen fades to white over six seconds.
 
 **End title** — After one second of white, “Forsaken” appears centered above
-“Kafka Coppercorn” for four seconds. Both lines use the release page’s Jacquard 12
-in dark blue on white, rasterized at 32 and 14 pixels in `src/ending.lua`.
+“KAFKA COPPERCORN” for four seconds. The black Jacquard 12 title spans 73 × 12
+pixels starting at (27,48). The credit uses the standard PICO-8 uppercase
+font in dark gray at (32,72), leaving twelve white rows between the lines.
 The card gives way to the replay choices automatically.
 
 **Replay** — Yellow ripples spread continuously from the center of the white screen
