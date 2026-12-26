@@ -15,7 +15,7 @@
 
 ## Where we are
 
-**Prototype 66 — A simpler pause menu** follows a monk trying to find his way back to God.
+**Prototype 67 — One pause option** follows a monk trying to find his way back to God.
 Follow twelve lights across a shifting cathedral floor to reach the altar.
 The monk moves one tile at a time and turns 90 degrees. Hold a direction to
 chain movements. Each animated step or turn ends aligned to the grid.
@@ -77,7 +77,7 @@ behind the two choices, with “(no checkpoints)” under Hard Mode.
 Press C or Z to restart in normal mode or X
 for Hard Mode. The same twelve lights guide the monk, but a fall in Hard
 Mode resets all progress and starts another hard attempt in the tunnel.
-PICO-8’s built-in “Restart cart” starts the game over. During a hard attempt,
-“Exit hard mode” starts a normal journey and preserves the Slow floor setting.
+Slow floor is the only custom pause option in either mode. PICO-8’s built-in
+“Restart cart” starts a new journey in normal mode with Slow floor off.
 
 ## Where we went

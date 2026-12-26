@@ -22,13 +22,6 @@ end
 
 function new_journey(hard)
   hard_mode=hard
-  if hard then
-    menuitem(1,"exit hard mode",function()
-      new_journey(false)
-    end)
-  else
-    menuitem(1)
-  end
   reset_view()
 end
 
@@ -49,7 +42,7 @@ function ending_choices()
 end
 
 function floor_menu()
-  menuitem(2,"slow floor: "..(floor_period==60 and "on" or "off"),function()
+  menuitem(1,"slow floor: "..(floor_period==60 and "on" or "off"),function()
     floor_period=floor_period==60 and 30 or 60
     floor_menu()
     return true
