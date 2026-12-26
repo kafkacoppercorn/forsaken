@@ -22,7 +22,7 @@ Beyond the tangle of vines, an organ plays to an empty hall. High above, a rose 
 | ↑ / ↓ | Step forward or backward. Hold to keep walking. |
 | ← / → | Turn a quarter turn in the cathedral. |
 | X | Glance down at the next stone. Hold to keep looking down. |
-| Z | Switch the floor between one-second and two-second intervals. |
+| Pause menu | Turn on **Slow floor** to make the floor change every two seconds instead of every second. |
 
 ## How to play
 

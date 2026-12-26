@@ -1,5 +1,4 @@
 function reset_view()
-  speed_notice=0
   px,py=12.5,37.5
   facing=0
   phase=0
@@ -45,23 +44,12 @@ function ending_choices()
   print("(no checkpoints)",32,72,5)
 end
 
-function toggle_speed()
-  floor_period=floor_period==60 and 30 or 60
-  speed_notice=30
-  changed=true
-end
-
-function speed_icon()
-  local spread=floor_period==30 and 3 or 0
-  for x=62-spread,62+spread,6 do
-    for y=-3,3 do
-      local tip=x+4-abs(y)
-      rectfill(x-1,6+y,tip+1,8+y,0)
-    end
-    for y=-3,3 do
-      line(x,7+y,x+4-abs(y),7+y,10)
-    end
-  end
+function floor_menu()
+  menuitem(2,"slow floor: "..(floor_period==60 and "on" or "off"),function()
+    floor_period=floor_period==60 and 30 or 60
+    floor_menu()
+    return true
+  end)
 end
 
 function _init()
@@ -70,6 +58,7 @@ function _init()
   title_end=title_frame+180
   choice_frame=title_end+32
   floor_period=30
+  floor_menu()
   load_voices()
   held={}
   build()
@@ -85,10 +74,6 @@ function _update()
   local pressed=btn(4) and not held[4]
   local x_pressed=btn(5) and not held[5]
   held[4],held[5]=btn(4),btn(5)
-  if speed_notice>0 then
-    speed_notice-=1
-    if speed_notice==0 then changed=true end
-  end
   if home and ending_frame>=choice_frame then
     ripple+=1
     if ripple==96 then ripple-=54 end
@@ -96,7 +81,6 @@ function _update()
     if pressed or x_pressed then new_journey(x_pressed) end
     return
   end
-  if pressed and not home and fall==0 and hatch==0 and station<#path then toggle_speed() end
   -- Keep streaming through the fall and the fade to black.
   play_audio()
   if hatch>0 then
@@ -168,7 +152,6 @@ function _update()
       elseif lid==27 and px==15.5 and py==37.5 then
         hatch=1
         queued=nil
-        speed_notice=0
       end
     end
     if station==#path then lid=0 end
@@ -216,7 +199,6 @@ function _draw()
         rectfill(0,0,edge,127,0)
         rectfill(127-edge,0,127,127,0)
       end
-      if speed_notice>0 and fall==0 then speed_icon() end
       if fall>10 then
         fillp((mist[19-fall]&0xffff)|0x0.8)
         rectfill(0,0,127,127,0)

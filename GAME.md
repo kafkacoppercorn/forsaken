@@ -15,7 +15,7 @@
 
 ## Where we are
 
-**Prototype 64 — A longer farewell** follows a monk trying to find his way back to God.
+**Prototype 65 — Slow floor** follows a monk trying to find his way back to God.
 Follow twelve lights across a shifting cathedral floor to reach the altar.
 The monk moves one tile at a time and turns 90 degrees. Hold a direction to
 chain movements. Each animated step or turn ends aligned to the grid.
@@ -44,9 +44,10 @@ both row and column, so the monk must turn at least once on every leg.
 A glint points toward a light hidden behind a pillar or out of view. Each light
 stops held movement. Release and press again to continue.
 
-**Moving floor** — The floor changes every second by default. Press C or Z to switch
-between one and two seconds without restarting the current cycle.
-A gold play symbol briefly indicates two seconds and fast-forward indicates one.
+**Moving floor** — The floor changes every second by default. Turn on “Slow floor”
+in the pause menu for a two-second interval. The menu stays open to show the
+new setting. Switching preserves progress through the current cycle, and
+the setting carries over between journeys until the cartridge restarts.
 Each moving stone has a 65% chance of being up.
 Black vertical seams separate the exposed sides of the stones.
 The illuminated stone stays raised and still until the light moves on.
