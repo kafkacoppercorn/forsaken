@@ -6,11 +6,11 @@ Beyond the tangle of vines, an organ plays to an empty hall. High above, a rose 
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/readme/tunnel.png" width="100%" alt="The amber Forsaken title hangs in a tunnel overgrown with vines."></td>
+    <td width="50%"><img src="assets/readme/tunnel.png" width="100%" alt="Forsaken hangs in amber blackletter across a tunnel overgrown with vines."></td>
     <td width="50%"><img src="assets/readme/nave.png" width="100%" alt="The rose window flares gold between the pillars of the nave."></td>
   </tr>
   <tr>
-    <td><img src="assets/readme/entrance.gif" width="100%" alt="Walking through the vines into the cathedral as the rose window lights up."></td>
+    <td><img src="assets/readme/entrance.gif" width="100%" alt="Walking through the amber letters into the cathedral as the rose window lights up."></td>
     <td><img src="assets/readme/crossing.gif" width="100%" alt="Looking down to time a crossing over the shifting stones into a shaft of light."></td>
   </tr>
 </table>
