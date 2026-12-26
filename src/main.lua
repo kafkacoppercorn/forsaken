@@ -22,9 +22,13 @@ end
 
 function new_journey(hard)
   hard_mode=hard
-  menuitem(1,hard and "exit hard mode" or "restart journey",function()
-    new_journey(false)
-  end)
+  if hard then
+    menuitem(1,"exit hard mode",function()
+      new_journey(false)
+    end)
+  else
+    menuitem(1)
+  end
   reset_view()
 end
 
