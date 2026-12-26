@@ -67,7 +67,8 @@ end
 function _init()
   fade_frames=180
   title_frame=fade_frames+30
-  choice_frame=title_frame+120
+  title_end=title_frame+180
+  choice_frame=title_end+32
   floor_period=30
   load_voices()
   held={}
@@ -143,7 +144,7 @@ function _update()
     if ending_frame<=fade_frames then
       horizon=ending_horizon+(245-ending_horizon)*(ending_frame/title_frame)
       changed=true
-    elseif ending_frame==title_frame or ending_frame==choice_frame then
+    elseif ending_frame==title_frame or ending_frame>=title_end then
       changed=true
     end
     return
@@ -194,10 +195,17 @@ function _draw()
       draw_hatch()
     elseif ending_frame>=fade_frames then
       cls(7)
-      if ending_frame>=choice_frame then
+      -- Fade through white, one step of the 4x4 pattern per frame.
+      if ending_frame>=title_end+16 then
         ending_choices()
+        if ending_frame<choice_frame then
+          fade_to_white((choice_frame-ending_frame)/16)
+        end
       elseif ending_frame>=title_frame then
         ending_title()
+        if ending_frame>title_end then
+          fade_to_white((ending_frame-title_end)/16)
+        end
       end
     else
       view()
