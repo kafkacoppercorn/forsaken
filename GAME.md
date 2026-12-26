@@ -15,13 +15,16 @@
 
 ## Where we are
 
-**Prototype 67 — One pause option** follows a monk trying to find his way back to God.
+**Prototype 68 — One title from entrance to ending** follows a monk trying to find his way back to God.
 Follow twelve lights across a shifting cathedral floor to reach the altar.
 The monk moves one tile at a time and turns 90 degrees. Hold a direction to
 chain movements. Each animated step or turn ends aligned to the grid.
 
 **Entrance** — The monk starts against the back wall, facing the
-distant amber Forsaken lettering. Dense green vines cover both walls, the low
+distant amber Forsaken lettering. The tunnel and end screen share the same
+73 × 12 Jacquard 12 lettering. In the tunnel it spans the passage at y=35,
+with a gold top, orange middle and brown base. It starts at native pixel size
+and grows in perspective as the monk approaches. Dense green vines cover both walls, the low
 ceiling and the entire floor. Movement here is forward and backward only.
 Walk through the letters and into the hall. A drone gives way to an organ hymn. Once the monk clears the tunnel, he hears “Follow the light.”
 On the first landing in the nave, the rose window flares white and gold

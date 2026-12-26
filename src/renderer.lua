@@ -66,7 +66,9 @@ function corridor_title(fx,fy,eye)
   end
 
   -- the transparent lettering spans the open passage at y=35.
-  -- both the viewer and the title are inside the straight tunnel.
+  -- One screen pixel per letter pixel at the starting distance.
+  local density=64/2.5
+  local h=title_height/density
   for col=0,127 do
     local side=(col-63.5)/64
     local ry=fy+fx*side
@@ -74,10 +76,10 @@ function corridor_title(fx,fy,eye)
       local d=(35-py)/ry
       if d>=0.0625 then
         local x=px+d*(fx-fy*side)
-        local u=flr((x-12.5)*24+title_width/2)
+        local u=flr((x-12.5)*density+title_width/2+0.001)
         if u>=0 and u<title_width then
           local s=64/d
-          sspr(40+u,96,1,title_height,col,horizon+(eye-1.32)*s,1,s*0.68)
+          sspr(40+u,96,1,title_height,col,horizon+(eye-0.98-h/2)*s,1,flr(s*h+0.5))
         end
       end
     end
