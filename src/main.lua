@@ -95,7 +95,7 @@ function _update()
     return
   end
   if pressed and not home and fall==0 and hatch==0 and station<#path then toggle_speed() end
-  -- Keep streaming through the fall and the fade to red.
+  -- Keep streaming through the fall and the fade to black.
   play_audio()
   if hatch>0 then
     travel_hatch()
@@ -103,7 +103,7 @@ function _update()
   end
   if fall>0 then
     fall+=1
-    -- Hold red through the third laugh and its echo.
+    -- Hold black through the third laugh and its echo.
     if fall>45 then
       if hard_mode then
         reset_view()
@@ -184,7 +184,7 @@ end
 function _draw()
   if changed then
     if fall>=18 then
-      cls(8)
+      cls(0)
     elseif hatch>=11 and hatch<33 then
       draw_hatch()
     elseif ending_frame>=fade_frames then
@@ -202,7 +202,7 @@ function _draw()
       if speed_notice>0 and fall==0 then speed_icon() end
       if fall>10 then
         fillp((mist[19-fall]&0xffff)|0x0.8)
-        rectfill(0,0,127,127,8)
+        rectfill(0,0,127,127,0)
         fillp()
       end
       if ending_frame>0 then fade_to_white(ending_frame/fade_frames) end

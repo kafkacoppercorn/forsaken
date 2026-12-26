@@ -15,7 +15,7 @@
 
 ## Where we are
 
-**Prototype 60 — The next stone** follows a monk trying to find his way back to God.
+**Prototype 61 — Fade to black** follows a monk trying to find his way back to God.
 Follow twelve lights across a shifting cathedral floor to reach the altar.
 The monk moves one tile at a time and turns 90 degrees. Hold a direction to
 chain movements. Each animated step or turn ends aligned to the grid.
@@ -54,7 +54,7 @@ Pillars stay fixed. The monk's stone and both ends of a step stay safe.
 Tap X in the cathedral to glance down at the next stone, or hold X to
 keep looking down while walking. The floor keeps moving.
 
-**Falling** — The screen fades to red as the monk falls and stays red through the
+**Falling** — The screen fades to black as the monk falls and stays black through the
 third laugh and its echo. In normal mode the monk returns to the last
 light or the nave entrance.
 
