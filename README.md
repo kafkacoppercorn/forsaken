@@ -38,4 +38,4 @@ pico8 -run forsaken.p8
 
 ## From maze to cathedral
 
-Forsaken began with two colored landmarks in a looping stone maze. [Follow the journey through all 60 prototypes](PROTOTYPES.md).
+Forsaken began with two colored landmarks in a looping stone maze. [Trace its evolution in the Git history](https://github.com/kafkacoppercorn/forsaken/commits/main/).

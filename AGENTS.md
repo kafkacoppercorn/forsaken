@@ -10,7 +10,6 @@ Offer creative ideas when invited. Otherwise, let the next playtest guide the co
 ## Documentation
 - `AGENTS.md` — How we work.
 - `GAME.md` — What we are building.
-- `PROTOTYPES.md` — How we got here. Created during release preparation.
 - `README.md` — How we introduce the game to the world.
 - `references/` — What inspired the game.
 - Git commit bodies — Why we made those decisions.
@@ -63,7 +62,7 @@ When starting a new game, complete these steps in order.
 ## Prepare for release
 **First release** — Start only when the director says the game is finished and asks to prepare it for release. Complete each step in order.
 
-**Subsequent releases** — When preparing an update to an already published game, preserve previously approved artwork, typography, licensing and documentation unless changes are necessary or requested. Append new prototypes to `PROTOTYPES.md` in the established voice. Update the README where applicable. Rebuild the release and present it to the director for approval before publishing.
+**Subsequent releases** — When preparing an update to an already published game, preserve previously approved artwork, typography, licensing and documentation unless changes are necessary or requested. Update the README where applicable. Rebuild the release and present it to the director for approval before publishing.
 
 1. **Cover art** — Create and present the cover art to the director. Iterate based on their feedback until they explicitly approve it. Save the approved artwork as a PICO-8 cartridge label in `assets/cover.p8`.
 
@@ -72,21 +71,13 @@ When starting a new game, complete these steps in order.
    - If they provide their own font, use the supplied file and preserve any accompanying license.
    - Save the font and license in `build/release/fonts/`. Replace the previous pair when changing fonts. This folder is ignored by Git, so restore the files before building from a clean checkout. Use a single font file in `.woff2`, `.woff`, `.ttf` or `.otf` format.
 
-3. **Prototype retrospective** — Generate `PROTOTYPES.md` from the complete Git history. Review each numbered prototype commit, its message and the actual changes it introduced. Write the document as a cohesive retrospective with a consistent voice throughout.
-   - Begin with `# Game title prototypes`.
-   - Give each prototype a heading in the format `## Prototype NN — Short title`, matching its Git commit subject.
-   - Follow each heading with a blank line and one short, thoughtfully written paragraph describing what changed.
-   - Keep the prose concise, evocative and accessible. Focus on the experience of playing the game. Leave the reasoning behind decisions in Git.
-   - Include every numbered prototype in chronological order, including rejected experiments.
-   - Present the document to the director for review. If they are dissatisfied, ask what they would like changed about the writing and revise accordingly. Continue until the director explicitly approves the document.
+3. **README** — Create `README.md` for the public repository. Give visitors a compelling introduction to the game, written in a voice that reflects its character. Avoid unnecessary spoilers. Present the README to the director and iterate based on their feedback until explicitly approved.
 
-4. **README** — Create `README.md` for the public repository. Give visitors a compelling introduction to the game, written in a voice that reflects its character. Avoid unnecessary spoilers. Present the README to the director and iterate based on their feedback until explicitly approved.
+4. **Build release** — Run `scripts/finalize/finalize` to export only the latest numbered prototype commit.
 
-5. **Build release** — Run `scripts/finalize/finalize` to export only the latest numbered prototype commit. Keep the full history in `PROTOTYPES.md`.
+5. **Present release** — Share `build/release/index.html` with the director. Iterate based on their feedback and rebuild the release as necessary until the director explicitly approves publication.
 
-6. **Present release** — Share `build/release/index.html` with the director. Iterate based on their feedback and rebuild the release as necessary until the director explicitly approves publication.
-
-7. **Publish release** — Run `scripts/publish/publish` to publish the contents of `build/release/` to the `gh-pages` branch. Verify that the deployment is successful and share the public URL with the director.
+6. **Publish release** — Run `scripts/publish/publish` to publish the contents of `build/release/` to the `gh-pages` branch. Verify that the deployment is successful and share the public URL with the director.
 
 ## Files
 - `forsaken.p8` loads the Lua files. Preserve its voice, graphics, map and music data.
