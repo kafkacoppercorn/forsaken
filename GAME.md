@@ -15,7 +15,7 @@
 
 ## Where we are
 
-**Prototype 61 — Fade to black** follows a monk trying to find his way back to God.
+**Prototype 62 — End title** follows a monk trying to find his way back to God.
 Follow twelve lights across a shifting cathedral floor to reach the altar.
 The monk moves one tile at a time and turns 90 degrees. Hold a direction to
 chain movements. Each animated step or turn ends aligned to the grid.
@@ -63,6 +63,11 @@ until the twelfth light raises the floor. The stairs and landing stay still.
 Four large ivory candles flicker above a plain velvet altar runner.
 He hears “Welcome home, my child.” His gaze slowly rises past the rose window toward the vaulted ceiling
 as the screen fades to white over six seconds.
+
+**End title** — After one second of white, “Forsaken” appears centered above
+“Kafka Coppercorn” for four seconds. Both lines use the release page’s Jacquard 12
+in dark blue on white, rasterized at 32 and 14 pixels in `src/ending.lua`.
+The card gives way to the replay choices automatically.
 
 **Replay** — Yellow ripples spread continuously from the center of the white screen
 behind the two choices, with “(no checkpoints)” under Hard Mode.

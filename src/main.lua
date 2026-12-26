@@ -66,7 +66,8 @@ end
 
 function _init()
   fade_frames=180
-  choice_frame=fade_frames+30
+  title_frame=fade_frames+30
+  choice_frame=title_frame+120
   floor_period=30
   load_voices()
   held={}
@@ -139,8 +140,12 @@ function _update()
   end
   if home then
     ending_frame+=1
-    horizon=ending_horizon+(245-ending_horizon)*(ending_frame/choice_frame)
-    if ending_frame<=fade_frames or ending_frame==choice_frame then changed=true end
+    if ending_frame<=fade_frames then
+      horizon=ending_horizon+(245-ending_horizon)*(ending_frame/title_frame)
+      changed=true
+    elseif ending_frame==title_frame or ending_frame==choice_frame then
+      changed=true
+    end
     return
   end
   if entered and station<#path then
@@ -189,7 +194,11 @@ function _draw()
       draw_hatch()
     elseif ending_frame>=fade_frames then
       cls(7)
-      if ending_frame>=choice_frame then ending_choices() end
+      if ending_frame>=choice_frame then
+        ending_choices()
+      elseif ending_frame>=title_frame then
+        ending_title()
+      end
     else
       view()
       if hatch>=33 and hatch<40 then
