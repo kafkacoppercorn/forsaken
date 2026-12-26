@@ -35,7 +35,3 @@ pico8 -run forsaken.p8
 
 ### Inside the browser
 [Play Forsaken in your browser](https://kafkacoppercorn.github.io/forsaken/).
-
-## From maze to cathedral
-
-Forsaken began with two colored landmarks in a looping stone maze. [Trace its evolution in the Git history](https://github.com/kafkacoppercorn/forsaken/commits/main/).
