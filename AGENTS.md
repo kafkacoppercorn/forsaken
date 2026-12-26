@@ -82,7 +82,7 @@ When starting a new game, complete these steps in order.
 
 4. **README** — Create `README.md` for the public repository. Give visitors a compelling introduction to the game, written in a voice that reflects its character. Avoid unnecessary spoilers. Present the README to the director and iterate based on their feedback until explicitly approved.
 
-5. **Build release** — Run `scripts/finalize/finalize`.
+5. **Build release** — Run `scripts/finalize/finalize` to export only the latest numbered prototype commit. Keep the full history in `PROTOTYPES.md`.
 
 6. **Present release** — Share `build/release/index.html` with the director. Iterate based on their feedback and rebuild the release as necessary until the director explicitly approves publication.
 

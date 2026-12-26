@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@GAME@</title>
+  <style>
+    @font-face {font-family:"GameTitle"; src:url("@FONT_URL@"); font-display:swap}
+    * {box-sizing:border-box}
+    html {color-scheme:dark; background:#0d0b11; scrollbar-gutter:stable both-edges}
+    body {margin:0; color:#eee0c8; font:16px/1.5 system-ui,sans-serif}
+    main {width:min(512px,94%,max(320px,100svh - 160px)); margin:clamp(12px,4vh,48px) auto}
+    h1 {margin:0 0 16px; text-align:center; font:400 clamp(36px,8vw,60px)/1.1 "GameTitle", Georgia, serif; color:#ffcf80; overflow-wrap:anywhere}
+    :focus-visible {outline:2px solid #ffcf80; outline-offset:2px}
+    iframe {display:block; width:100%; height:auto; aspect-ratio:1; border:none; box-sizing:content-box; padding:0}
+    #player {position:relative; padding-bottom:calc(100% + 44px)}
+    #player iframe {position:absolute; inset:0; height:100%}
+    @media (pointer:coarse) {#player {padding-bottom:150%}}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>@GAME@</h1>
+    <div id="player">
+      <iframe title="@GAME@" src="game.html" allow="autoplay; gamepad" allowfullscreen></iframe>
+    </div>
+  </main>
+</body>
+</html>
